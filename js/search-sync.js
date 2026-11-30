@@ -53,9 +53,9 @@
           if (address) item.address = {'@type':'PostalAddress', streetAddress: address, addressCountry: 'KR'};
           item.menu = model.origin + '/menu/';
           item.parentOrganization = {'@id': model.origin + '/#organization'};
-          const hours = text(card.querySelector('[data-search-hours]'));
-          if (hours) {
-            const schedule = model.hours(hours);
+          const hoursNode = card.querySelector('[data-search-hours], [data-cms^="store."][data-cms$=".hours"]');
+          if (hoursNode) {
+            const schedule = model.hours(text(hoursNode));
             if (schedule.length) item.openingHoursSpecification = schedule;
             else delete item.openingHoursSpecification;
           }

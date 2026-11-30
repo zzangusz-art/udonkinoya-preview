@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.udonkinoya.com/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/"/>
@@ -151,7 +151,7 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/franchise/cost/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/cost/"/>
@@ -307,7 +307,7 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/en/franchise/cost/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/cost/"/>
@@ -447,7 +447,7 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/ja/franchise/cost/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/cost/"/>
@@ -491,11 +491,64 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+<url><loc>https://www.udonkinoya.com/store/jungangdae/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/sinchon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/sinnonhyeon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/sillim/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/mia/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/wangsimni/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/bangbae/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/seongsu/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/daehakro/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/kondae/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/jamsil/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/sangam/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gangnam/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/geumcheon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/dogok/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/hufs/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/samseong/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/yongdu/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/boramae/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/geumjeong/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/ilsan/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/yonginyeokbuk/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/paju/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gimpohyundai/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/ingye/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/pangyo/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gimpogurae/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/anyang/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/seohyeon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/yangpyeong/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gwacheon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/goyangterminal/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/jeongja/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gwanggyosanghyeon/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/yeongjong/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/chungju/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/chungnamuniv/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/daegu/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/gwangan/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/bifc2/</loc><lastmod>2026-11-30</lastmod></url>
+<url><loc>https://www.udonkinoya.com/store/jeju/</loc><lastmod>2026-11-30</lastmod></url>
   <url>
     <loc>https://www.udonkinoya.com/blog/</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/japanese-food-franchise/</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/no-premium-store-renewal/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/compact-bar-startup/</loc>
