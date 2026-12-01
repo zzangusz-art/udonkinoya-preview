@@ -11,7 +11,7 @@
 if (!document.getElementById('atelier-script')) {
   var atelierScript = document.createElement('script');
   atelierScript.id = 'atelier-script';
-  atelierScript.src = new URL('atelier.js', document.currentScript.src).href;
+  atelierScript.src = new URL('atelier.js?v=19148799', document.currentScript.src).href;
   document.head.append(atelierScript);
 }
 
@@ -22,13 +22,13 @@ if (!window.KinoyaRuntimeReady) {
     if (!window.__kinoyaFirebaseBridgeInstalled) {
       var bridge = document.createElement('script');
       bridge.async = false;
-      bridge.src = new URL('firebase-bridge.js?v=consult-save-20261120', curSrc).href;
+      bridge.src = new URL('firebase-bridge.js?v=e74db0ab', curSrc).href;
       document.head.append(bridge);
     }
     var script=document.createElement('script');
     // Run the runtime after the bridge so its first table read can reach Firebase.
     script.async = false;
-    script.src=new URL('site-runtime.js',curSrc).href;
+    script.src=new URL('site-runtime.js?v=0981db97',curSrc).href;
     script.onload=function(){resolve(window.KinoyaRuntime);};script.onerror=function(){reject(new Error('공통 API를 불러오지 못했습니다.'));};document.head.append(script);
   });
 }
@@ -37,7 +37,7 @@ if (!window.KinoyaRuntimeReady) {
 if (!window.KinoyaLogo && !document.getElementById('logo-first-script')) {
   var logoScript = document.createElement('script');
   logoScript.id = 'logo-first-script';
-  logoScript.src = new URL('logo-first.js', document.currentScript.src).href;
+  logoScript.src = new URL('logo-first.js?v=4173e319', document.currentScript.src).href;
   logoScript.async = true;
   document.head.appendChild(logoScript);
 }
@@ -46,7 +46,7 @@ if (!window.KinoyaLogo && !document.getElementById('logo-first-script')) {
 if (document.querySelector('.hero > .hero-video') && !document.getElementById('hero-video-fit-script')) {
   var videoFitScript = document.createElement('script');
   videoFitScript.id = 'hero-video-fit-script';
-  videoFitScript.src = new URL('hero-video-fit.js', document.currentScript.src).href;
+  videoFitScript.src = new URL('hero-video-fit.js?v=6fe7ac8c', document.currentScript.src).href;
   videoFitScript.async = true;
   document.head.appendChild(videoFitScript);
 }
@@ -55,7 +55,7 @@ if (document.querySelector('.hero > .hero-video') && !document.getElementById('h
 if (document.getElementById('nav') && !document.getElementById('nav-state-script')) {
   var navStateScript = document.createElement('script');
   navStateScript.id = 'nav-state-script';
-  navStateScript.src = new URL('nav-state.js', document.currentScript.src).href;
+  navStateScript.src = new URL('nav-state.js?v=5d23c03e', document.currentScript.src).href;
   navStateScript.async = true;
   document.head.appendChild(navStateScript);
 }
@@ -454,7 +454,6 @@ function initKinoyaPage() {
         '문의·상담 구분': payload.startup_type || '미정',
         '문의 내용': payload.message || '(없음)',
         '접수 페이지': payload.source_page || window.location.pathname,
-        '유입 경로': payload.lead_source || '(기록 없음)',
         '접수 일시(KST)': submittedAt
       };
       return window.fetch(endpoint, {
@@ -491,15 +490,18 @@ function initKinoyaPage() {
         return;
       }
 
+      // 세느루 2026-12-01: Firestore 규칙은 정해진 10개 항목만 받는다(그 밖의 항목이 섞이면 저장 거부).
+      // 유입 경로는 별도 항목 대신 '문의 내용' 끝에 붙이고, 볼륨 저장(/api/consult)에는 따로도 보낸다.
+      var leadSourceText = (window.KinoyaLeadSource && window.KinoyaLeadSource.text()) || '';
+      var userMessage = consultForm.querySelector('[name="message"]') ? consultForm.querySelector('[name="message"]').value.trim() : '';
       var payload = {
         name: name,
         phone: phone,
         region: region,
         startup_type: startupType,
-        message: consultForm.querySelector('[name="message"]') ? consultForm.querySelector('[name="message"]').value.trim() : '',
+        message: [userMessage, leadSourceText ? '[유입] ' + leadSourceText : ''].filter(Boolean).join('\n\n').slice(0, 9000),
         consent: consent,
         source_page: window.location.pathname,
-        lead_source: (window.KinoyaLeadSource && window.KinoyaLeadSource.text()) || '',
         status: 'new'
       };
       var payloadKey = JSON.stringify(payload);
@@ -512,6 +514,14 @@ function initKinoyaPage() {
       consultSubmitting = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '전송 중...'; }
 
+      // 세느루 2026-12-01: 운영 서버 볼륨(/api/consult)에도 함께 저장 — 기존 저장(관리자 상담 목록)이 실패해도 접수가 남는다
+      var apiSave = window.KINOYA_PREVIEW ? Promise.resolve(false) : fetch('/api/consult', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({ form_name: 'consultation', lead_source: leadSourceText }, payload)),
+        keepalive: true
+      }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+
       fetch('/tables/consultations', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -520,6 +530,9 @@ function initKinoyaPage() {
         .then(function (res) {
           if (!res.ok) throw new Error('submit failed');
           return res.json();
+        })
+        .catch(function (err) {
+          return apiSave.then(function (ok) { if (!ok) throw err; });
         })
         .then(function () {
           consultForm.style.display = 'none';
@@ -720,6 +733,9 @@ function initKinoyaPage() {
     }
   }
   function logVisitorEvent(eventType, labelOrEventName, extraLabel) {
+    // 세느루 2026-12-01: Firestore 규칙상 방문 기록은 관리자만 쓸 수 있어 일반 방문자는 매번 403 이었다.
+    // 방문 집계는 운영 서버(/api/t, js/lead-kit.js)가 맡으므로 일반 방문에서는 보내지 않는다.
+    if (document.documentElement.dataset.kinoyaAdmin !== 'authorized') return;
     try {
       var payload = {
         session_id: getVisitorSessionId(),

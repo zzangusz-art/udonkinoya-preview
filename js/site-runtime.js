@@ -5,10 +5,10 @@
   const root = new URL('../', document.currentScript.src);
   if (!window.__kinoyaFirebaseBridgeInstalled && !window.adminFixture && !/\/tests\//i.test(location.pathname || '')) {
     const cfgScript = document.createElement('script');
-    cfgScript.src = new URL('firebase-config.js', root).href;
+    cfgScript.src = new URL('firebase-config.js?v=479ec93d', root).href;
     document.head.append(cfgScript);
     const bridgeScript = document.createElement('script');
-    bridgeScript.src = new URL('js/firebase-bridge.js?v=consult-save-20261120', root).href;
+    bridgeScript.src = new URL('js/firebase-bridge.js?v=e74db0ab', root).href;
     document.head.append(bridgeScript);
   }
   const inflightGet = new Map();

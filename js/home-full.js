@@ -63,7 +63,8 @@
   const base=new URL(page.path,root),holder=doc.createElement('div');
   [...main.children].forEach(child=>holder.append(doc.importNode(child,true)));
   holder.querySelectorAll('script,style,iframe,object,embed,base,meta,link').forEach(el=>el.remove());
-  if(page.id==='menu-preview')window.MenuCatalog?.render(holder);
+  if(page.id==='menu-preview'){try{window.MenuCatalog?.render(holder);}catch(e){console.warn('[home] 메뉴 카탈로그 그리기 실패 — 정적 메뉴로 표시',e);}}
+  holder.querySelectorAll('.lk-section,[data-lead-form],[data-cost-helper],.qa-brief').forEach(el=>el.remove()); // 하위 쪽의 상담 폼·질문형 요약은 홈에 중복으로 붙이지 않는다(홈 하단 폼 하나만)
   holder.querySelectorAll('.breadcrumb').forEach(el=>el.remove());
   if(page.id!=='final')holder.querySelectorAll('.final-cta').forEach(el=>el.remove());
   holder.querySelectorAll('h1').forEach(el=>{const heading=doc.createElement('h2');[...el.attributes].forEach(a=>heading.setAttribute(a.name,a.value));heading.classList.add('h-display');heading.innerHTML=el.innerHTML;el.replaceWith(heading);});
@@ -112,10 +113,14 @@
   const main=doc.querySelector('main');if(!main)return [];
   const results=await Promise.all(pages.map(async page=>{
    const existing=doc.getElementById(page.id);if(existing?.dataset.homeFull)return {id:page.id,ok:true};
-   try{const html=await request(new URL(page.path+'index.html',root));mount(doc,page,html);return {id:page.id,ok:true};}
+   // 세느루 2026-12-01: 순간적인 네트워크 실패·서버 재시작 때 한 구역이 통째로 빠지지 않게 두 번 더 시도한다
+   let html='',lastErr=null;
+   for(let attempt=0;attempt<3&&!html;attempt++){try{html=await request(new URL(page.path+'index.html',root));}catch(e){lastErr=e;if(attempt<2)await new Promise(r=>setTimeout(r,1200*(attempt+1)));}}
+   try{if(!html)throw lastErr||new Error('empty');mount(doc,page,html);return {id:page.id,ok:true};}
    catch(error){
+    console.warn('[home] '+page.label+' 구역을 불러오지 못해 기본 내용을 유지합니다.',error);
     let target=existing;if(!target){target=doc.createElement('section');target.id=page.id;target.className='section sec-off';main.append(target);}
-    notice(doc,target,page.label+' 전체 내용을 불러오지 못했습니다. 기존 내용은 유지합니다.',new URL(page.path,root));
+    notice(doc,target,page.label+' 내용은 개별 페이지에서 확인할 수 있습니다.',new URL(page.path,root));
     return {id:page.id,ok:false,error:error.message};
    }
   }));

@@ -15,7 +15,7 @@
  */
 (function () {
   const runtimeReady=window.KinoyaRuntimeReady || (window.KinoyaRuntime ? Promise.resolve(window.KinoyaRuntime) : new Promise(function(resolve,reject){
-    const script=document.createElement('script');script.src=new URL('site-runtime.js',document.currentScript.src).href;
+    const script=document.createElement('script');script.src=new URL('site-runtime.js?v=0981db97',document.currentScript.src).href;
     script.onload=()=>resolve(window.KinoyaRuntime);script.onerror=()=>reject(new Error('CMS 공통 API 로드 실패'));document.head.append(script);
   }));
   function applyValue(el, row) {

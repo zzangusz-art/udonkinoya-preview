@@ -57,6 +57,16 @@
   }
   captureSource();
 
+  /* ---------- 방문 집계(쿠키 없음): 운영 서버 볼륨에 하루 단위 쪽별·유입처별 숫자만 남긴다 ---------- */
+  if (!PREVIEW && /(^|\.)udonkinoya\.com$/.test(location.hostname)) {
+    try {
+      var ref = ''; try { if (document.referrer) ref = new URL(document.referrer).hostname; } catch (e) {}
+      var body = JSON.stringify({ p: location.pathname, r: ref === location.hostname ? '' : ref });
+      if (navigator.sendBeacon) navigator.sendBeacon(path('api/t'), new Blob([body], { type: 'application/json' }));
+      else fetch(path('api/t'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+    } catch (e) {}
+  }
+
   /* ---------- 4) 전환 측정 ---------- */
   function track(name, params) {
     params = params || {};
@@ -95,7 +105,7 @@
     window.fetch = function (input, opts) {
       var url = String(input && input.url || input || '');
       var method = String((opts && opts.method) || 'GET').toUpperCase();
-      if (/formsubmit\.co/.test(url) || (method !== 'GET' && /tables\//.test(url))) return Promise.resolve(new Response('{"preview":true}', { status: 503, headers: { 'Content-Type': 'application/json' } }));
+      if (/formsubmit\.co/.test(url) || (method !== 'GET' && /tables\/|\/api\//.test(url))) return Promise.resolve(new Response('{"preview":true}', { status: 503, headers: { 'Content-Type': 'application/json' } }));
       return nativeFetch.apply(this, arguments);
     };
   }
@@ -134,19 +144,22 @@
       '</div>';
   }
 
-  var notifyEmail = NOTIFY_DEFAULT;
-  if (!PREVIEW) {
-    try {
-      fetch(path('tables/site_content?search=contact.notify.email&limit=100')).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (j) {
-        var row = j && Array.isArray(j.data) && j.data.find(function (x) { return x && x.key === 'contact.notify.email' && !x.deleted; });
-        var v = row && typeof row.value === 'string' ? row.value.trim() : '';
-        if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) notifyEmail = v;
-      }).catch(function () {});
-    } catch (e) {}
+  // 알림 메일 주소(관리자 설정 contact.notify.email)는 제출할 때 조회한다 — 페이지를 열자마자 조회하면 CMS 연결 전이라 404 가 났다(2026-12-01)
+  var notifyEmail = NOTIFY_DEFAULT, notifyLooked = false;
+  function lookupNotify() {
+    if (notifyLooked || PREVIEW) return Promise.resolve(notifyEmail);
+    notifyLooked = true;
+    var t = new Promise(function (res) { setTimeout(res, 2500); });
+    var q = fetch(path('tables/site_content?search=contact.notify.email&limit=100')).then(function (r) { return r && r.ok ? r.json() : null; }).then(function (j) {
+      var row = j && Array.isArray(j.data) && j.data.find(function (x) { return x && x.key === 'contact.notify.email' && !x.deleted; });
+      var v = row && typeof row.value === 'string' ? row.value.trim() : '';
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) notifyEmail = v;
+    }).catch(function () {});
+    return Promise.race([q, t]).then(function () { return notifyEmail; });
   }
 
   function sendMail(p) {
-    return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(notifyEmail), {
+    return lookupNotify().then(function () { return fetch('https://formsubmit.co/ajax/' + encodeURIComponent(notifyEmail), {
       method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({
         _subject: '[우동키노야 빠른 창업상담] ' + p.name + '님 (' + p.startup_type + ' / ' + p.region + ')',
@@ -155,8 +168,11 @@
         '예상 예산': p.budget || '(미선택)', '문의 내용': p.message, '유입 경로': p.lead_source || '(기록 없음)',
         '접수 일시(KST)': new Date().toLocaleString('ko-KR', { timeZone: 'Asia/Seoul' })
       })
-    }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+    }).then(function (r) { return !!(r && r.ok); }).catch(function () { return false; }); });
   }
+  // Firestore 상담 규칙(kinoya_consultations)이 허용하는 항목만 — 그 밖의 항목이 섞이면 저장이 거부된다
+  var FS_KEYS = ['id', 'name', 'phone', 'region', 'startup_type', 'message', 'consent', 'source_page', 'status', 'created_at'];
+  function forFirestore(p) { var o = {}; FS_KEYS.forEach(function (k) { o[k] = p[k]; }); o.message = String(o.message || '').slice(0, 9000); return o; }
 
   function bind(host) {
     if (host.dataset.lkBound) return;
@@ -187,8 +203,13 @@
       busy = true;
       var btn = form.querySelector('.lk-submit');
       btn.disabled = true; btn.textContent = '보내는 중…';
-      fetch(path('tables/consultations'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p) })
-        .then(function (r) { if (!r.ok) throw new Error('save ' + r.status); return sendMail(p); })
+      // 운영 서버 볼륨(/api/consult)에도 함께 저장 — 둘 중 하나라도 저장되면 접수 완료
+      var apiSave = fetch(path('api/consult'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(p), keepalive: true })
+        .then(function (r) { return !!(r && r.ok); }).catch(function () { return false; });
+      fetch(path('tables/consultations'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(forFirestore(p)) })
+        .then(function (r) { if (!r.ok) throw new Error('save ' + r.status); })
+        .catch(function (err) { return apiSave.then(function (ok) { if (!ok) throw err; }); })
+        .then(function () { return sendMail(p); })
         .then(function (mailed) {
           form.hidden = true;
           host.querySelector('.lk-done').hidden = false;
