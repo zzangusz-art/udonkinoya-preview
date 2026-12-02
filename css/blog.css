@@ -1,4 +1,4 @@
-/* 우동키노야 창업 가이드(블로그) — 세느루 2026-11-26. 사이트 색상 변수(kinoya.css :root)를 따른다. */
+/* 우동키노야 창업 가이드(블로그) — 2026-11-26. 사이트 색상 변수(kinoya.css :root)를 따른다. */
 .blog-container{ max-width:780px; }
 .blog-article{ background:var(--off-white,#FAFCFF); color:var(--navy,#13202B); padding:48px 0 24px; }
 .blog-meta{ font-size:14px; opacity:.7; margin-bottom:24px; line-height:1.6; }

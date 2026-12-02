@@ -490,7 +490,7 @@ function initKinoyaPage() {
         return;
       }
 
-      // 세느루 2026-12-01: Firestore 규칙은 정해진 10개 항목만 받는다(그 밖의 항목이 섞이면 저장 거부).
+      // 2026-12-01: Firestore 규칙은 정해진 10개 항목만 받는다(그 밖의 항목이 섞이면 저장 거부).
       // 유입 경로는 별도 항목 대신 '문의 내용' 끝에 붙이고, 볼륨 저장(/api/consult)에는 따로도 보낸다.
       var leadSourceText = (window.KinoyaLeadSource && window.KinoyaLeadSource.text()) || '';
       var userMessage = consultForm.querySelector('[name="message"]') ? consultForm.querySelector('[name="message"]').value.trim() : '';
@@ -514,7 +514,7 @@ function initKinoyaPage() {
       consultSubmitting = true;
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '전송 중...'; }
 
-      // 세느루 2026-12-01: 운영 서버 볼륨(/api/consult)에도 함께 저장 — 기존 저장(관리자 상담 목록)이 실패해도 접수가 남는다
+      // 2026-12-01: 운영 서버 볼륨(/api/consult)에도 함께 저장 — 기존 저장(관리자 상담 목록)이 실패해도 접수가 남는다
       var apiSave = window.KINOYA_PREVIEW ? Promise.resolve(false) : fetch('/api/consult', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -733,7 +733,7 @@ function initKinoyaPage() {
     }
   }
   function logVisitorEvent(eventType, labelOrEventName, extraLabel) {
-    // 세느루 2026-12-01: Firestore 규칙상 방문 기록은 관리자만 쓸 수 있어 일반 방문자는 매번 403 이었다.
+    // 2026-12-01: Firestore 규칙상 방문 기록은 관리자만 쓸 수 있어 일반 방문자는 매번 403 이었다.
     // 방문 집계는 운영 서버(/api/t, js/lead-kit.js)가 맡으므로 일반 방문에서는 보내지 않는다.
     if (document.documentElement.dataset.kinoyaAdmin !== 'authorized') return;
     try {

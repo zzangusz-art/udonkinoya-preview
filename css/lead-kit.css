@@ -1,4 +1,4 @@
-/* 우동키노야 창업 리드 키트 (세느루, 2026-11-26) — js/lead-kit.js 와 함께 쓴다. 사이트 색상 변수(kinoya.css :root)를 따른다. */
+/* 우동키노야 창업 리드 키트 (2026-11-26) — js/lead-kit.js 와 함께 쓴다. 사이트 색상 변수(kinoya.css :root)를 따른다. */
 .lk-section{ padding:72px 0; background:var(--ivory,#F2F5F9); }
 .lk-section .container{ max-width:880px; }
 .lk-card{ background:#fff; border:1px solid var(--line-light,rgba(19,32,43,.16)); border-radius:14px; padding:28px; color:var(--navy,#13202B); box-shadow:0 10px 30px rgba(19,32,43,.06); }

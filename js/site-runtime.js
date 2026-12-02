@@ -22,7 +22,7 @@
     if (!(media ? ['http:', 'https:'] : ['http:', 'https:', 'tel:', 'mailto:']).includes(url.protocol)) throw new Error('허용되지 않는 주소 형식입니다.');
     return media ? lighter(url).href : url.href;
   }
-  // 세느루 2026-11-26: CMS 가 원본 주소를 내려줘도 경량본을 쓴다.
+  // 2026-11-26: CMS 가 원본 주소를 내려줘도 경량본을 쓴다.
   // ① Genspark 에 올려 둔 첫 화면 영상(33.4MB) → 사이트 자체 압축본 images/hero-main.mp4(5.1MB)
   // ② 같은 이름의 .webp 가 있는 PNG 사진 → .webp (tools/image-optimize-2026-11-26.json)
   const MEDIA_SWAP = { 'public.gensparkspace.com/api/files/s/cmnGGbIo': 'images/hero-main.mp4', 'www.genspark.ai/api/files/s/cmnGGbIo': 'images/hero-main.mp4' };

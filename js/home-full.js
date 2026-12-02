@@ -113,7 +113,7 @@
   const main=doc.querySelector('main');if(!main)return [];
   const results=await Promise.all(pages.map(async page=>{
    const existing=doc.getElementById(page.id);if(existing?.dataset.homeFull)return {id:page.id,ok:true};
-   // 세느루 2026-12-01: 순간적인 네트워크 실패·서버 재시작 때 한 구역이 통째로 빠지지 않게 두 번 더 시도한다
+   // 2026-12-01: 순간적인 네트워크 실패·서버 재시작 때 한 구역이 통째로 빠지지 않게 두 번 더 시도한다
    let html='',lastErr=null;
    for(let attempt=0;attempt<3&&!html;attempt++){try{html=await request(new URL(page.path+'index.html',root));}catch(e){lastErr=e;if(attempt<2)await new Promise(r=>setTimeout(r,1200*(attempt+1)));}}
    try{if(!html)throw lastErr||new Error('empty');mount(doc,page,html);return {id:page.id,ok:true};}
