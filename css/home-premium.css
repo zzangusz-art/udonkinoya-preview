@@ -46,7 +46,6 @@
  .kinoya-home .nav-mobile-toggle{display:flex!important;width:44px;height:44px;padding:12px;color:#f2f5f9}
  .kinoya-home .nav-mobile-panel{display:flex!important;inset:76px 0 0;justify-content:flex-start;padding:24px max(24px,calc((100vw - 700px)/2)) 100px;overflow-y:auto;overscroll-behavior:contain}
  .kinoya-home .nav-mobile-panel a{font-size:20px;padding:12px 0;width:100%;min-height:48px;line-height:1.4;border-bottom:1px solid rgba(230,207,158,.18)}
- .kinoya-home .nav-mobile-panel .lang-switch{width:auto;padding:12px 16px;font-size:14px}
 }
 @media(max-width:768px){
  .kinoya-home .hero,html[lang="ko"] .kinoya-home .hero{background:#0d1720!important;color:#f2f5f9!important;min-height:auto!important;padding:76px 0 40px!important;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
@@ -55,11 +54,8 @@
  .kinoya-home .hero > .hero-inner{padding:24px 24px 0!important}
 }
 @media(max-width:600px){
- .kinoya-home .nav,.kinoya-home .nav.is-scrolled{min-height:72px;padding:12px 16px;gap:12px}
- .kinoya-home .nav-logo,.kinoya-home .nav-logo img{width:120px;height:40px;max-height:40px}
  .kinoya-home .nav>.nav-cta{font-size:12px;padding:8px 12px;min-height:44px}
- .kinoya-home .nav-mobile-panel{top:72px}
- html[lang="ko"] .kinoya-home .hero{min-height:auto!important;padding:72px 0 36px!important;align-items:stretch}
+ html[lang="ko"] .kinoya-home .hero{min-height:auto!important;padding:76px 0 36px!important;align-items:stretch}
  .kinoya-home .hero-inner{padding:24px 24px 0!important}
  .kinoya-home .hero-overlay{display:none!important}
  .kinoya-home .hero-headline{font-size:clamp(44px,12vw,64px);margin-bottom:24px}
@@ -79,10 +75,9 @@
 /* Override the older Korean three-row navigation with a true single flex row. */
 @media(max-width:1150px){
  html[lang="ko"] .kinoya-home .nav,html[lang="ko"] .kinoya-home .nav.is-scrolled{display:flex;grid-template-columns:none;grid-template-rows:none;gap:12px;padding:12px 24px;min-height:76px;overflow:visible;justify-content:flex-start}
- html[lang="ko"] .kinoya-home .nav-logo{width:145px;margin:0 auto 0 0;grid-area:auto;align-self:center}
- html[lang="ko"] .kinoya-home .nav-logo img{width:145px;height:44px;max-height:44px}
+ html[lang="ko"] .kinoya-home .nav-logo{margin:0 auto 0 0;grid-area:auto;align-self:center}
 }
-@media(max-width:600px){
- html[lang="ko"] .kinoya-home .nav,html[lang="ko"] .kinoya-home .nav.is-scrolled{min-height:72px;padding:12px 16px;gap:12px}
- html[lang="ko"] .kinoya-home .nav-logo,html[lang="ko"] .kinoya-home .nav-logo img{width:120px;height:40px;max-height:40px}
+/* 휴대폰 로고 높이: 다른 쪽(kinoya.css 900px 이하)과 같게 */
+@media(max-width:900px){
+ html[lang="ko"] .kinoya-home .nav-logo img{height:44px;max-height:44px}
 }

@@ -27,33 +27,39 @@ body {
   line-height: 1.8;
 }
 
-.guide-header {
-  background: var(--guide-navy);
-  color: var(--guide-cream);
-  border-bottom: 1px solid var(--guide-border-dark);
-  padding-block: 20px;
+/* 상단 바는 다른 쪽과 같은 공통 메뉴(kinoya.css·atelier.css, 2026-12-07). 화면에 고정되므로 첫 구역 위 여백에 그 높이(88px, 좁은 화면 76px)를 더한다 */
+body > header {
+  line-height: 1.65;
 }
 
-.guide-logo span {
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--guide-cream-muted);
+.nav a:hover,
+.nav-mobile-panel a:hover {
+  text-decoration: none;
 }
 
-.guide-header nav a {
-  font-size: 13px;
+/* 공통 스타일이 바꾸는 문단 간격·줄 높이를 이 쪽 값으로 되돌린다 */
+:where(.guide-hero, .guide-layout, .guide-footer) p {
+  margin-block: 1em;
 }
 
-.guide-header .guide-cta {
-  background: var(--guide-gold);
-  color: var(--guide-navy);
-  border-radius: 4px;
+body :is(.guide-hero, .guide-layout, .guide-footer) p {
+  line-height: 1.8 !important;
+}
+
+body .guide-policy p:not(.guide-kicker) {
+  line-height: 1.85 !important;
+}
+
+body .guide-hero p.guide-intro,
+body .guide-answer p.answer-text,
+body .guide-answer p.guide-note {
+  line-height: 1.9 !important;
 }
 
 .guide-hero {
   background: var(--guide-navy);
   color: var(--guide-cream);
-  padding: 80px 32px;
+  padding: 168px 32px 80px;
 }
 
 .guide-hero h1 {
@@ -165,9 +171,15 @@ body {
   font-size: 13px;
 }
 
+@media (max-width: 1280px) {
+  .guide-hero {
+    padding-top: 156px;
+  }
+}
+
 @media (max-width: 700px) {
   .guide-hero {
-    padding: 48px 24px;
+    padding: 124px 24px 48px;
   }
   .guide-answer,
   .guide-policy {
@@ -179,11 +191,5 @@ body {
   .guide-layout {
     gap: 24px;
     padding-block: 32px;
-  }
-  .guide-header nav a {
-    font-size: 12px;
-  }
-  .guide-logo span {
-    display: none;
   }
 }

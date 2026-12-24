@@ -8,7 +8,7 @@
     cfgScript.src = new URL('firebase-config.js?v=479ec93d', root).href;
     document.head.append(cfgScript);
     const bridgeScript = document.createElement('script');
-    bridgeScript.src = new URL('js/firebase-bridge.js?v=e74db0ab', root).href;
+    bridgeScript.src = new URL('js/firebase-bridge.js?v=2cb408e6', root).href;
     document.head.append(bridgeScript);
   }
   const inflightGet = new Map();

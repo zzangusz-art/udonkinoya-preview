@@ -37,9 +37,14 @@
     return template.innerHTML;
   }
   function warmPhotos(rows) {
+    // 2026-12-21 메뉴 쪽이 아니면(메인 등) 첫 화면을 다 받은 뒤에 미리 받는다 — 첫 화면 사진·로고와 다투지 않게
+    if (!/\/menu\/?$/.test(location.pathname) && document.readyState !== 'complete') { window.addEventListener('load', () => warmPhotos(rows), {once: true}); return; }
     Object.keys(rows).forEach(key => {
       if (!PHOTO_KEY.test(key) || !rows[key]?.value) return;
-      const url = validImage(String(rows[key].value));
+      // 관리자 업로드 사진(/files/…)은 2026-12-02 부터 우리 서버가 바로 내준다(이전: Firestore 캐시 전에는 미리 받지 않음)
+      const raw = String(rows[key].value);
+      if (/^\/?files\//.test(raw) && window.__kinoyaFirebaseBridgeInstalled && !(window.__kinoyaGetCachedFileDataUrl && window.__kinoyaGetCachedFileDataUrl(raw))) return;
+      const url = validImage(raw);
       if (!url || warmed.has(url)) return;
       warmed.add(url);
       const image = new Image();

@@ -1,0 +1,133 @@
+/* 2026-12-01 — 요약형 홈
+   1) 첫 화면(.kv): 영상이 먼저 화면을 채우고, 아래로 내리면 문구가 차례로 나타난다(js/hero-sequence.js)
+   2) 대표 메뉴 6장 줄
+   3) 영상 구역은 한 줄만(전체는 유튜브 채널) */
+
+/* ── 1) 첫 화면 ───────────────────────────────────────── */
+.kv{position:relative;height:250vh;height:250svh;background:#0b1219;color:#f2f5f9}
+.kv.is-static{height:auto}
+.kv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
+.kv.is-static .kv-stage{position:relative;min-height:100vh;min-height:100svh}
+.kv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:#0b1219}
+.kv-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(8,14,20,.84) 0%,rgba(8,14,20,.58) 42%,rgba(8,14,20,.12) 100%),linear-gradient(0deg,rgba(8,14,20,.72) 0%,rgba(8,14,20,0) 58%);
+  opacity:clamp(.06,calc(var(--kv-p,1) * 2.4),1);transition:opacity .25s linear}
+.kv-copy{position:relative;z-index:2;width:100%;padding-top:120px;padding-bottom:clamp(72px,13vh,128px);text-align:left}
+.kv-title{margin:0 0 22px;font-size:clamp(44px,6.2vw,88px);font-weight:700;line-height:1.12;letter-spacing:-.035em;word-break:keep-all;color:#fff}
+.kv-sub{margin:0 0 10px;max-width:620px;font-size:clamp(17px,1.45vw,20px);font-weight:500;line-height:1.6;letter-spacing:-.01em;color:#f2f5f9;word-break:keep-all}
+.kv-desc{margin:0 0 34px;max-width:560px;font-size:15px;line-height:1.75;color:rgba(242,245,249,.74);word-break:keep-all}
+.kv-cta{display:flex;flex-wrap:wrap;gap:10px}
+.kv-btn{display:inline-flex;align-items:center;height:52px;padding:0 24px;border:1px solid rgba(255,255,255,.42);border-radius:6px;font-size:15px;font-weight:600;color:#fff;background:transparent;transition:background .2s,border-color .2s}
+.kv-btn:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.7)}
+.kv-btn-main{background:#f4efe4;border-color:#f4efe4;color:#0d1720}
+.kv-btn-main:hover{background:#fff;border-color:#fff}
+.kv-btn:focus-visible{outline:2px solid #f4efe4;outline-offset:3px}
+
+/* 시퀀스: 스크립트가 켜 준 뒤에만 숨긴다(스크립트 없음·움직임 줄이기 → 처음부터 모두 보임) */
+.kv.is-seq [data-seq]{opacity:0;transform:translate3d(0,26px,0);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.kv.is-seq [data-seq].is-in{opacity:1;transform:none}
+.kv.is-seq [data-seq]:not(.is-in){pointer-events:none}
+
+/* 아래로 내리라는 표시 — 문구가 나오기 시작하면 사라짐 */
+.kv-cue{position:absolute;left:50%;bottom:26px;z-index:2;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.82);transition:opacity .4s}
+.kv-cue i{display:block;width:1px;height:46px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0));transform-origin:top;animation:kv-cue 1.9s ease-in-out infinite}
+@keyframes kv-cue{0%{transform:scaleY(0);opacity:1}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
+.kv.is-started .kv-cue,.kv.is-static .kv-cue{opacity:0}
+
+/* 영상 위 로고(2026-12-02): 영상이 돌 때마다 앞부분에 페이드 인·아웃(js/hero-sequence.js 가 is-on). 밝은 물거품 장면에서도 보이게 뒤에 옅은 그림자 */
+.kv-logo{position:absolute;left:50%;top:45%;z-index:2;width:min(340px,40vw);transform:translate(-50%,-50%) scale(.97);opacity:0;pointer-events:none;transition:opacity 1.2s ease,transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.kv-logo::before{content:'';position:absolute;inset:-70% -40%;z-index:-1;background:radial-gradient(closest-side,rgba(8,14,20,.52),rgba(8,14,20,0))}
+.kv-logo img{display:block;width:100%;height:auto;filter:drop-shadow(0 2px 14px rgba(0,0,0,.35))}
+.kv-logo.is-on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.kv.is-started .kv-logo,.kv.is-static .kv-logo{opacity:0;transition-duration:.45s}
+@media (max-width:768px){.kv-logo{width:min(236px,60vw);top:38%}}
+@media (prefers-reduced-motion: reduce){.kv-cue i{animation:none}}
+
+@media (max-width:768px){
+  .kv{height:210vh;height:210svh}
+  .kv-shade{background:linear-gradient(0deg,rgba(8,14,20,.92) 0%,rgba(8,14,20,.62) 46%,rgba(8,14,20,.08) 80%)}
+  /* 모바일 하단 메뉴(약 66px)·목차 버튼 위로 문구가 오도록 */
+  .kv-copy{padding-left:20px;padding-right:20px;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+  .kv-title{font-size:clamp(38px,11vw,54px);margin-bottom:16px}
+  .kv-sub{font-size:16px}
+  .kv-desc{font-size:14px;margin-bottom:26px}
+  .kv-btn{height:48px;padding:0 18px;font-size:14px}
+  .kv-cue{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ── 2) 대표 메뉴 6장 ─────────────────────────────────── */
+.home-menu-strip{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 20px}
+.home-menu-strip a{display:grid;gap:6px;color:inherit;text-decoration:none}
+.home-menu-strip img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#e7ecf3;margin-bottom:8px;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.home-menu-strip a:hover img{transform:scale(1.015)}
+.home-menu-strip strong{font-size:17px;font-weight:700;letter-spacing:-.02em;color:#13202b}
+.home-menu-strip span{font-size:14px;line-height:1.6;color:#4a5866;word-break:keep-all}
+@media (max-width:900px){.home-menu-strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px}.home-menu-strip strong{font-size:15px}.home-menu-strip span{font-size:13px}}
+
+/* ── 3) 홈 영상 구역: 쇼츠 한 줄 + 최신 영상 한 줄만 ───────── */
+html[data-home-layout="compact"] #videos-rows .video-row:nth-child(n+2){display:none}
+
+/* ── 4) 모바일: 숫자 세 개는 한 줄로(설명은 숨김, 같은 내용이 면 구역·쪽에 있음) ── */
+@media (max-width:768px){
+  html[data-home-layout="compact"] #numbers .numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  html[data-home-layout="compact"] #numbers .number-card{padding:18px 8px;text-align:center}
+  html[data-home-layout="compact"] #numbers .num-value{font-size:22px}
+  html[data-home-layout="compact"] #numbers .num-label{font-size:12px;margin-top:4px}
+  html[data-home-layout="compact"] #numbers .num-desc{display:none}
+  html[data-home-layout="compact"] #numbers .p-lead{margin-bottom:24px!important}
+}
+
+/* ── 5) 창업 안내 한눈에(2026-12-02) — 내용은 빌드가 src/data.mjs 에서 채운다 ── */
+.fg{background:var(--ivory,#F2F5F9);color:var(--navy,#13202B)}
+.fg-head{max-width:760px;margin:0 0 32px}
+.fg-head .eyebrow{color:var(--broth,#8A6236)}
+.fg-title{margin:8px 0 12px;font-size:clamp(28px,3.2vw,40px);font-weight:700;line-height:1.3;letter-spacing:-.02em;word-break:keep-all}
+.fg-lead{margin:0;font-size:16px;line-height:1.75;color:#3b4855;word-break:keep-all}
+.fg-table-wrap{background:#fff;border:1px solid var(--line-light,rgba(19,32,43,.14));border-radius:14px;overflow:hidden}
+.fg-table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+.fg-table caption{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.fg-table thead th{padding:14px 20px;background:var(--navy,#13202B);color:#fff;font-size:13.5px;font-weight:600;text-align:left}
+.fg-table tbody th,.fg-table td{padding:20px;border-top:1px solid rgba(19,32,43,.08);vertical-align:top;text-align:left;word-break:keep-all}
+.fg-table tbody tr:first-child th,.fg-table tbody tr:first-child td{border-top:0}
+.fg-table tbody th{width:19%;font-size:16.5px;font-weight:700}
+.fg-table td:nth-child(2){width:25%;color:#3b4855}
+.fg-amt{width:23%}
+.fg-amt b{display:block;white-space:nowrap;font-size:clamp(18px,1.45vw,21px);font-weight:800;letter-spacing:-.01em;color:var(--navy,#13202B)}
+.fg-amt small{display:block;margin-top:2px;font-size:13px;color:var(--broth,#8A6236)}
+.fg-table td:last-child{color:#3b4855;font-size:14.5px}
+.fg-notes{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin:14px 2px 34px;font-size:14px;color:#3b4855}
+.fg-notes p{margin:0}
+.fg-notes b{margin-right:10px;color:var(--navy,#13202B)}
+.fg-badge{padding:8px 14px;border-radius:999px;background:var(--navy,#13202B);color:#fff!important;font-weight:600}
+.fg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.fg-card{background:#fff;border:1px solid var(--line-light,rgba(19,32,43,.14));border-radius:14px;padding:24px 24px 22px}
+.fg-card h3{margin:0 0 12px;font-size:18px;font-weight:700}
+.fg-card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.fg-card li{position:relative;padding-left:16px;font-size:15px;line-height:1.6;color:#2c3a46;word-break:keep-all}
+.fg-card li::before{content:'';position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--broth,#8A6236)}
+.fg-small{margin:12px 0 0;font-size:13.5px;line-height:1.6;color:#5b6773;word-break:keep-all}
+.fg-proof{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:16px 0 0;padding:18px 22px;border-left:3px solid var(--broth,#8A6236);background:#fff;border-radius:0 12px 12px 0}
+.fg-proof p{margin:0;font-size:16px}.fg-proof b{font-weight:700}
+.fg-proof small{font-size:13px;color:#5b6773}
+.fg-cta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:28px 0 0}
+.fg-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:10px;border:1px solid var(--navy,#13202B);color:var(--navy,#13202B);background:#fff;font-size:15px;font-weight:700;text-decoration:none}
+.fg-btn:hover{background:#eef2f6}
+.fg-btn-main{background:var(--navy,#13202B);color:#fff}.fg-btn-main:hover{background:var(--navy-soft,#1D2F3D)}
+.fg-link{margin-left:6px;font-size:15px;font-weight:600;color:var(--navy,#13202B);text-decoration:underline;text-underline-offset:4px}
+.fg-disclaimer{margin:20px 0 0;font-size:13px;line-height:1.7;color:#5b6773;word-break:keep-all}
+.fg-disclaimer a{text-decoration:underline}
+@media (max-width:900px){.fg-grid{grid-template-columns:1fr}}
+@media (max-width:768px){
+  .fg-head{margin-bottom:22px}
+  .fg-lead{font-size:15px}
+  .fg-table-wrap{background:none;border:0;border-radius:0;overflow:visible}
+  .fg-table thead{display:none}
+  .fg-table,.fg-table tbody,.fg-table tr,.fg-table th,.fg-table td{display:block;width:auto!important}
+  .fg-table tr{margin-bottom:12px;padding:18px 18px 6px;background:#fff;border:1px solid var(--line-light,rgba(19,32,43,.14));border-radius:14px}
+  .fg-table tbody th{padding:0 0 10px;border:0;font-size:17px}
+  .fg-table td{padding:10px 0;border-top:1px dashed rgba(19,32,43,.12)}
+  .fg-table td::before{content:attr(data-th);display:block;margin-bottom:2px;font-size:12.5px;font-weight:600;color:var(--broth,#8A6236)}
+  .fg-table tbody tr:first-child td{border-top:1px dashed rgba(19,32,43,.12)}
+  .fg-notes{margin-bottom:24px;flex-direction:column;align-items:flex-start}
+  .fg-btn{flex:1 1 100%}
+}

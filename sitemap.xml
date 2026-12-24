@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.udonkinoya.com/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/"/>
@@ -141,7 +142,7 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/franchise/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/"/>
@@ -151,7 +152,7 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/franchise/cost/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/cost/"/>
@@ -161,13 +162,53 @@
   </url>
   <url>
     <loc>https://www.udonkinoya.com/franchise/faq/</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/faq/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.udonkinoya.com/en/franchise/faq/"/>
     <xhtml:link rel="alternate" hreflang="ja" href="https://www.udonkinoya.com/ja/franchise/faq/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/faq/"/>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/franchise/conversion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/conversion/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/conversion/"/>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/franchise/beginner/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/beginner/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/beginner/"/>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/franchise/japanese/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/japanese/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/japanese/"/>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/franchise/noodle/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/noodle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/noodle/"/>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/franchise/apply/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/franchise/apply/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.udonkinoya.com/franchise/apply/"/>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/people/</loc>
@@ -534,56 +575,442 @@
 <url><loc>https://www.udonkinoya.com/store/jeju/</loc><lastmod>2026-11-30</lastmod></url>
   <url>
     <loc>https://www.udonkinoya.com/blog/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/restaurant-cost-ratio/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/restaurant-cost-ratio.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/kinoya-headquarters/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kinoya-headquarters.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/zaru-soba/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/zaru-soba.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/restaurant-store-search/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/restaurant-store-search.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/mall-food-court-startup/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/mall-food-court-startup.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/ilsan-udon/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/ilsan-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-tsuyu/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-tsuyu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-shop-sales/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-shop-sales.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/office-district-restaurant/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/office-district-restaurant.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/gangnam-udon/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/gangnam-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/university-area-restaurant/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/university-area-restaurant.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-price-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-price-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/winter-hot-udon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/winter-hot-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/busan-udon/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/busan-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-side-menu/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-side-menu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/kinoya-store-hours/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kinoya-store-hours.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/restaurant-startup-training/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/restaurant-startup-training.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/noodle-supply-vs-homemade/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/noodle-supply-vs-homemade.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/pangyo-udon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/pangyo-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/beef-kake-udon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/beef-kake-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-set-menu/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-set-menu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/curry-udon-guide/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/curry-udon-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/seongsu-udon/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/seongsu-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/eel-bukkake-udon/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/eel-bukkake-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/kitsune-kake-udon/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kitsune-kake-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/disclosure-how-to-read/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/disclosure-how-to-read.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/shrimp-bukkake-udon/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/shrimp-bukkake-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/jeongja-udon/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/jeongja-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/mentaiko-udon/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/mentaiko-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/kinoya-consult-prep/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kinoya-consult-prep.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/euljiro-udon/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/euljiro-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/couple-restaurant-startup/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/couple-restaurant-startup.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/maze-udon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/maze-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/cold-udon/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/cold-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/handmade-pork-katsu/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/handmade-pork-katsu.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/gyudon-guide/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/gyudon-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/office-lunch-udon/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/office-lunch-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/franchise-contract-checklist/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/franchise-contract-checklist.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/tempura-udon/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/tempura-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/magok-udon/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/magok-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-noodle-texture/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-noodle-texture.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/hapjeong-udon/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/hapjeong-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/what-is-kake-udon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/what-is-kake-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/restaurant-startup-item/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/restaurant-startup-item.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/yongsan-udon/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/yongsan-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/franchise-area-analysis/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/franchise-area-analysis.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/zaru-udon-guide/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/zaru-udon-guide.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/japanese-food-franchise/</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/japanese-food-franchise.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/guri-udon/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/guri-udon.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/franchise-hq-support/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/franchise-hq-support.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/solo-restaurant-startup/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/solo-restaurant-startup.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/kinoya-menu-guide/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kinoya-menu-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/what-is-bukkake-udon/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/what-is-bukkake-udon.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/no-premium-store-renewal/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/no-premium-store-renewal.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/udon-startup-guide/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-startup-guide.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.udonkinoya.com/blog/about-udonkinoya/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/about-udonkinoya.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/compact-bar-startup/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/compact-bar-startup.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/udon-franchise-checklist/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-franchise-checklist.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/aged-udon-noodle/</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/aged-udon-noodle.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/udon-startup-cost/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/udon-startup-cost.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/kinoya-disclosure/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/kinoya-disclosure.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.udonkinoya.com/blog/business-conversion/</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <image:image><image:loc>https://www.udonkinoya.com/images/blog/business-conversion.jpg</image:loc></image:image>
   </url>
 </urlset>

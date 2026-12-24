@@ -11,7 +11,7 @@
 if (!document.getElementById('atelier-script')) {
   var atelierScript = document.createElement('script');
   atelierScript.id = 'atelier-script';
-  atelierScript.src = new URL('atelier.js?v=19148799', document.currentScript.src).href;
+  atelierScript.src = new URL('atelier.js?v=25a064b5', document.currentScript.src).href;
   document.head.append(atelierScript);
 }
 
@@ -22,13 +22,13 @@ if (!window.KinoyaRuntimeReady) {
     if (!window.__kinoyaFirebaseBridgeInstalled) {
       var bridge = document.createElement('script');
       bridge.async = false;
-      bridge.src = new URL('firebase-bridge.js?v=e74db0ab', curSrc).href;
+      bridge.src = new URL('firebase-bridge.js?v=2cb408e6', curSrc).href;
       document.head.append(bridge);
     }
     var script=document.createElement('script');
     // Run the runtime after the bridge so its first table read can reach Firebase.
     script.async = false;
-    script.src=new URL('site-runtime.js?v=0981db97',curSrc).href;
+    script.src=new URL('site-runtime.js?v=a871295f',curSrc).href;
     script.onload=function(){resolve(window.KinoyaRuntime);};script.onerror=function(){reject(new Error('공통 API를 불러오지 못했습니다.'));};document.head.append(script);
   });
 }
@@ -55,7 +55,7 @@ if (document.querySelector('.hero > .hero-video') && !document.getElementById('h
 if (document.getElementById('nav') && !document.getElementById('nav-state-script')) {
   var navStateScript = document.createElement('script');
   navStateScript.id = 'nav-state-script';
-  navStateScript.src = new URL('nav-state.js?v=5d23c03e', document.currentScript.src).href;
+  navStateScript.src = new URL('nav-state.js?v=80a3f107', document.currentScript.src).href;
   navStateScript.async = true;
   document.head.appendChild(navStateScript);
 }
@@ -704,14 +704,15 @@ function initKinoyaPage() {
   }
 
   /* ---------- Analytics event hooks (no-op if no analytics loaded) ---------- */
-  function track(eventName, params) {
+  // 2026-12-02: 이름을 trackEvent 로 — 같은 함수 안의 var track(매장 슬라이더 요소)이 덮어써 [data-event] 클릭마다 TypeError 가 났다
+  function trackEvent(eventName, params) {
     if (window.gtag) { window.gtag('event', eventName, params || {}); }
     if (window.dataLayer) { window.dataLayer.push(Object.assign({ event: eventName }, params || {})); }
     logVisitorEvent('click', eventName, (params && params.label) || '');
   }
   document.querySelectorAll('[data-event]').forEach(function (el) {
     el.addEventListener('click', function () {
-      track(el.getAttribute('data-event'), { label: el.getAttribute('data-label') || '' });
+      trackEvent(el.getAttribute('data-event'), { label: el.getAttribute('data-label') || '' });
     });
   });
 

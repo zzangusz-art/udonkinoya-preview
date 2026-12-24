@@ -100,7 +100,10 @@
   if(page.id==='menu-preview')doc.dispatchEvent(new CustomEvent('home-menu-mounted',{detail:{element:target}}));
   return target;
  }
+ // 2026-12-01: <html data-home-layout="compact"> 이면 홈은 요약형 — 하위 쪽을 붙이지 않고, 링크도 실제 쪽 그대로 둔다
+ const compact=doc=>doc.documentElement.dataset.homeLayout==='compact';
  function rewriteLinks(doc){
+  if(compact(doc))return;
   // Preserve language links and intentional new-tab standalone links.
   doc.querySelectorAll('a[href]:not([data-home-standalone])').forEach(a=>{
    if(a.closest('.lang-switch-group'))return;
@@ -110,6 +113,7 @@
   });
  }
  async function prepare(doc,options={}){
+  if(compact(doc)){doc.documentElement.dataset.homeContentState='ready';return [];}
   const main=doc.querySelector('main');if(!main)return [];
   const results=await Promise.all(pages.map(async page=>{
    const existing=doc.getElementById(page.id);if(existing?.dataset.homeFull)return {id:page.id,ok:true};
@@ -138,6 +142,7 @@
  }
  function element(doc,tag,text,cls){const el=doc.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;}
  async function collections(doc){
+  if(compact(doc)){window.HomeCopy?.refresh(doc);return;} // 요약형 홈: FAQ 3개는 정적(관리자 편집값 연결), 뉴스·자료실·전체 매장은 각 쪽에서
   await Promise.all([
    (async()=>{
     const host=doc.getElementById('faq-preview'),list=host?.querySelector('.faq-list');if(!list)return;
@@ -237,7 +242,7 @@
    (async()=>{
     const list=doc.getElementById('resources-list'),empty=doc.getElementById('resources-empty');if(!list)return;
     list.classList.add('home-dynamic-content');
-    const fallbackBrochure=[{category:'회사소개서 · 브로슈어',title:'우동키노야 회사소개서 (브로슈어)',description:'우동키노야 브랜드 소개 및 합리적 창업 안내 브로슈어 (PDF · kinoya_company.pdf)',link_type:'url',file_url:'https://downloads.udonkinoya.com/resources/kinoya_company.pdf',file_name:'kinoya_company.pdf'}];
+    const fallbackBrochure=[{category:'회사소개서 · 브로슈어',title:'우동키노야 회사소개서 (브로슈어)',description:'우동키노야 브랜드 소개 및 합리적 창업 안내 브로슈어 (PDF · kinoya_company.pdf)',link_type:'url',file_url:'https://www.udonkinoya.com/resources/kinoya_company.pdf',file_name:'kinoya_company.pdf'}];
     try{let items=await rows('resources');if(!items.length)items=fallbackBrochure;empty.style.display='none';
      items.forEach(item=>{const row=element(doc,'article',null,'resource-item'),info=element(doc,'div',null,'resource-info');if(fallbackBrochure.includes(item))row.dataset.defaultResource='true';if(item.category)info.append(element(doc,'div',item.category,'resource-category'));info.append(element(doc,'h3',item.title||'','resource-title'));if(item.description)info.append(element(doc,'p',item.description,'resource-desc'));row.append(info);const file=item.link_type==='file',href=safeURL(item.file_url||(file?item.file_data:''),root,file);if(href){const a=element(doc,'a','다운로드','resource-download');a.href=href;a.download=item.file_name||item.title||'kinoya_company.pdf';if(!file){a.target='_blank';a.rel='noopener';}row.append(a);}list.append(row);});
     }catch(e){empty.style.display='none';fallbackBrochure.forEach(item=>{const row=element(doc,'article',null,'resource-item'),info=element(doc,'div',null,'resource-info');if(fallbackBrochure.includes(item))row.dataset.defaultResource='true';info.append(element(doc,'div',item.category,'resource-category'),element(doc,'h3',item.title,'resource-title'),element(doc,'p',item.description,'resource-desc'));const a=element(doc,'a','다운로드','resource-download');a.href=item.file_url;a.target='_blank';a.rel='noopener';a.download=item.file_name;row.append(info,a);list.append(row);});}

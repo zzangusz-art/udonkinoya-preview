@@ -6,7 +6,383 @@
   <atom:link href="https://www.udonkinoya.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <description>우동 창업비용·업종전환·소형 매장 창업을 본사 공개 자료로 정리합니다.</description>
   <language>ko</language>
-  <lastBuildDate>Tue, 01 Dec 2026 08:06:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 24 Dec 2026 10:34:53 GMT</lastBuildDate>
+  <item>
+    <title>식당 원가율, 우동 매장에서 확인할 숫자와 구조</title>
+    <link>https://www.udonkinoya.com/blog/restaurant-cost-ratio/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/restaurant-cost-ratio/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    <category>식당 원가율</category>
+    <description>식당 원가율은 매출에서 재료비가 차지하는 몫입니다. 우동키노야 본사 자료의 목표 원가율 33~34%를 어떻게 읽을지, 면 공급·식재료 표준화가 원가 관리에 주는 영향, 메뉴 가격 구조, 인건비·임대료와의 차이를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동키노야 본사, 연락처와 하는 일 정리</title>
+    <link>https://www.udonkinoya.com/blog/kinoya-headquarters/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/kinoya-headquarters/</guid>
+    <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동키노야 본사</category>
+    <description>우동키노야 본사는 경기도 고양시 일산서구에 있는 주식회사 고객감동입니다. 대표번호·팩스·이메일, 정보공개서 등록 정보, 본사 조직과 분야별 담당, 본사와 매장의 역할 분담, 문의 유형별 연락처를 공개 자료 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>자루소바, 메밀 40% 소바 맛과 세트 고르는 법</title>
+    <link>https://www.udonkinoya.com/blog/zaru-soba/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/zaru-soba/</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    <category>자루소바</category>
+    <description>자루소바는 차갑게 헹군 메밀면을 쯔유에 찍어 먹는 메뉴입니다. 우동키노야 자루소바 9,500원의 메밀 40% 구성, 자루우동과 소스 차이, 먹는 순서, 자루소바 + 돈카츠 세트와 튀김 사이드 조합을 메뉴판 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>식당 점포 구하기, 창업비용 밖의 돈과 점포 조건</title>
+    <link>https://www.udonkinoya.com/blog/restaurant-store-search/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/restaurant-store-search/</guid>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+    <category>식당 점포 구하기</category>
+    <description>식당 점포 구하기는 창업비용에 들어가지 않는 보증금·권리금·별도공사부터 따져야 합니다. 우동키노야 창업비용 페이지와 매장 페이지 자료로 점포 비용 구조, 설비 조건, 입지 유형별 사례, 본사에 맡길 일과 직접 볼 일을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>쇼핑몰 식당 창업, 몰 입점 우동 매장에서 보는 운영 조건</title>
+    <link>https://www.udonkinoya.com/blog/mall-food-court-startup/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/mall-food-court-startup/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    <category>쇼핑몰 식당 창업</category>
+    <description>쇼핑몰 식당 창업을 검토할 때 영업시간·휴무·주차가 어떻게 정해지는지 우동키노야 몰 입점 매장 네 곳과 터미널 매장의 매장 페이지 자료로 비교했습니다. 거리 매장과의 차이, 상담 때 확인할 것과 참고 비용도 담았습니다.</description>
+  </item>
+  <item>
+    <title>일산 우동, 일산차병원점과 고양터미널점 비교</title>
+    <link>https://www.udonkinoya.com/blog/ilsan-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/ilsan-udon/</guid>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+    <category>일산 우동</category>
+    <description>일산 우동을 찾는다면 우동키노야 일산차병원점(마두역)과 고양터미널점(백석역) 두 곳이 있습니다. 매장 페이지 기준 위치·영업시간·주차, 가까운 파주 아울렛 매장, 처음 고를 메뉴와 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동 쯔유, 붓는 쯔유와 찍는 쯔유 메뉴 구분법</title>
+    <link>https://www.udonkinoya.com/blog/udon-tsuyu/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-tsuyu/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 쯔유</category>
+    <description>우동 쯔유가 무엇이고 우동키노야 메뉴 가운데 어디에 쓰이는지 정리했습니다. 붓카케·자루우동·자루소바·니꾸 카케우동의 쯔유 쓰임새, 쯔유 대신 다른 소스를 쓰는 메뉴와의 비교 표, 고르는 법을 2026년 12월 메뉴판 기준으로 담았습니다.</description>
+  </item>
+  <item>
+    <title>우동집 매출, 공개된 숫자를 구분해 읽는 법</title>
+    <link>https://www.udonkinoya.com/blog/udon-shop-sales/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-shop-sales/</guid>
+    <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동집 매출</category>
+    <description>우동집 매출 자료를 볼 때 일 최고매출, 한 달 매출, 업종전환 전후 월평균, 정보공개서 연평균 매출이 각각 무엇을 뜻하는지 우동키노야 공개 자료로 나눠 정리했습니다. 숫자마다 기준과 한계를 함께 적었습니다.</description>
+  </item>
+  <item>
+    <title>오피스 상권 식당, 직장인 매장 6곳의 시간과 휴무</title>
+    <link>https://www.udonkinoya.com/blog/office-district-restaurant/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/office-district-restaurant/</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <category>오피스 상권 식당</category>
+    <description>오피스 상권 식당을 준비할 때 볼 점을 우동키노야 직장인 상권 매장 6곳의 매장 페이지로 정리했습니다. 주말 휴무와 주말 영업의 차이, 평일·주말 시간 분리, 홀+닷지 결합형 매장과 비용, 상담 전 확인할 것을 담았습니다.</description>
+  </item>
+  <item>
+    <title>강남역 우동, 강남역점과 주변 매장 4곳 비교</title>
+    <link>https://www.udonkinoya.com/blog/gangnam-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/gangnam-udon/</guid>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+    <category>강남역 우동</category>
+    <description>강남역 우동은 우동키노야 강남역점에서 22:00까지 먹을 수 있습니다. 매장 페이지 기준 강남역점 위치와 시간, 가까운 강남신논현역점·강남도곡점·삼성점·방배카페골목점의 영업시간과 휴무 차이, 메뉴 고르는 법을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>대학가 식당 창업, 대학 앞 우동집 6곳에서 본 운영</title>
+    <link>https://www.udonkinoya.com/blog/university-area-restaurant/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/university-area-restaurant/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>대학가 식당 창업</category>
+    <description>대학가 식당 창업을 검토할 때 볼 점을 우동키노야 대학가 매장 6곳의 매장 페이지로 정리했습니다. 영업시간·휴무 패턴, 1층과 2층 입지, 건대점·중앙대점 리뉴얼 비용 사례, 10평대 바석형과의 관계를 담았습니다.</description>
+  </item>
+  <item>
+    <title>우동 가격, 8,000원부터 15,900원까지 예산별 정리</title>
+    <link>https://www.udonkinoya.com/blog/udon-price-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-price-guide/</guid>
+    <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 가격</category>
+    <description>우동 가격을 우동키노야 메뉴판 기준으로 예산별로 정리했습니다. 8,000원 기본 우동부터 15,900원 장어튀김 붓카케까지 가격대별 메뉴, 칸별 가격 범위, 1만원 안쪽 단품, 둘이 갈 때 예산 잡는 법을 담았습니다.</description>
+  </item>
+  <item>
+    <title>겨울 우동, 따뜻한 메뉴 5가지와 온으로 되는 메뉴</title>
+    <link>https://www.udonkinoya.com/blog/winter-hot-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/winter-hot-udon/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>겨울 우동</category>
+    <description>겨울 우동으로 고를 수 있는 우동키노야의 따뜻한 메뉴를 정리했습니다. 카케 칸 5가지의 국물·토핑·가격 차이, 온으로도 나오는 붓카케 2가지, 추운 날 어울리는 정식과 사이드를 2026년 12월 메뉴판 기준으로 담았습니다.</description>
+  </item>
+  <item>
+    <title>부산 우동, 서면·광안리·BIFC2 매장 비교</title>
+    <link>https://www.udonkinoya.com/blog/busan-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/busan-udon/</guid>
+    <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+    <category>부산 우동</category>
+    <description>부산 우동을 우동키노야에서 먹으려면 서면점, 부산광안점, BIFC2 스퀘어가든점 세 곳을 고르면 됩니다. 매장 페이지 기준 위치와 역 출구, 영업시간, 휴무 차이와 메뉴 고르는 법을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동 사이드 메뉴, 가격과 우동에 어울리는 고르기</title>
+    <link>https://www.udonkinoya.com/blog/udon-side-menu/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-side-menu/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 사이드 메뉴</category>
+    <description>우동 사이드 메뉴를 우동키노야 메뉴판 기준으로 정리했습니다. 간장 계란밥 3,500원부터 가츠산도 10,000원까지 10가지 가격, 토핑 우동과 사이드 튀김의 차이, 냉·온 우동별 조합, 돈카츠 비교, 음료 4가지를 담았습니다.</description>
+  </item>
+  <item>
+    <title>우동키노야 매장 영업시간, 지점별로 다른 이유</title>
+    <link>https://www.udonkinoya.com/blog/kinoya-store-hours/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/kinoya-store-hours/</guid>
+    <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동키노야 매장 영업시간</category>
+    <description>우동키노야 매장 영업시간은 매장 페이지 기준 11:00~21:00, 브레이크 타임 15:00~17:00 형식이 가장 많습니다. 10:30 개점·22:00 마감 매장, 요일별 정기휴무, 쇼핑몰 휴무일을 따르는 매장을 나눠 정리했습니다.</description>
+  </item>
+  <item>
+    <title>외식 창업 교육, 2주 과정에서 무엇을 배우나</title>
+    <link>https://www.udonkinoya.com/blog/restaurant-startup-training/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/restaurant-startup-training/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>외식 창업 교육</category>
+    <description>외식 창업 교육을 우동키노야 기준으로 정리했습니다. 조리교육·매장운영교육·현장실습 2주와 점주 포함 2인 구성, 메뉴판으로 본 조리 범위, 가맹 100호점까지 교육비 40% 지원, 교육 뒤 이어지는 본사 지원과 확인할 질문을 담았습니다.</description>
+  </item>
+  <item>
+    <title>우동 면 공급 방식, 직접 제면과 본사 공급의 차이</title>
+    <link>https://www.udonkinoya.com/blog/noodle-supply-vs-homemade/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/noodle-supply-vs-homemade/</guid>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 면 공급 방식</category>
+    <description>우동 면 공급 방식은 매장이 직접 반죽하는 자가제면과 본사가 숙성·패킹까지 마친 면을 받는 방식으로 나뉩니다. 우동키노야의 48시간 숙성·약 80cm 원팩 공정, 매장 주방 설비, 모델별 창업비용, 계약 전 확인할 점을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>판교 우동, 판교파미어스몰점 찾아가는 법</title>
+    <link>https://www.udonkinoya.com/blog/pangyo-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/pangyo-udon/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <category>판교 우동</category>
+    <description>판교 우동은 판교 제2테크노밸리 파미어스몰 2층 우동키노야 판교파미어스몰점에서 먹을 수 있습니다. 영업시간과 몰 휴무 확인법, 쇼핑몰 안 다른 매장과의 차이, 가까운 정자역점·서현점 시간, 기본 메뉴 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>소고기 우동, 니꾸 카케우동 맛과 가격 비교</title>
+    <link>https://www.udonkinoya.com/blog/beef-kake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/beef-kake-udon/</guid>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+    <category>소고기 우동</category>
+    <description>소고기 우동을 우동키노야에서 찾으면 니꾸(소고기) 카케우동 13,000원입니다. 우삼겹을 비법 쯔유로 졸인 구성, 카케 5가지 가격, 같은 우삼겹을 쓰는 규동·규동 세트와의 차이, 곁들일 사이드를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동 세트 메뉴, 구성별 가격과 고르는 법</title>
+    <link>https://www.udonkinoya.com/blog/udon-set-menu/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-set-menu/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 세트 메뉴</category>
+    <description>우동 세트 메뉴는 우동키노야 메뉴판 정식 칸의 6가지입니다. 규동 + 우동 14,500원, 돈카츠가 들어간 5가지는 14,900원이며, 짝 메뉴의 단품 가격과 면 종류, 사이드·음료를 더할 때 겹치는 점을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>카레우동, 24시간 저온숙성 카레 우동의 맛과 가격</title>
+    <link>https://www.udonkinoya.com/blog/curry-udon-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/curry-udon-guide/</guid>
+    <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+    <category>카레우동</category>
+    <description>카레우동을 찾는다면 우동키노야 카레우동(12,500원)의 14가지 향신료·24시간 저온숙성 카레와 48시간 숙성면, 메뉴에 적힌 토핑 이름, 돈카츠 정식과 사이드 가격을 메뉴판 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>성수 우동, 성수점 위치와 메뉴 고르는 법</title>
+    <link>https://www.udonkinoya.com/blog/seongsu-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/seongsu-udon/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>성수 우동</category>
+    <description>성수 우동을 찾는다면 성수동 카페거리 인근 우동키노야 성수점의 주소와 영업시간, 가까운 왕십리점·건대점과의 시간 차이, 시그니처 메뉴 가격을 매장 페이지와 메뉴판 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>장어 우동, 장어튀김 붓카케우동 먹는 법과 가격</title>
+    <link>https://www.udonkinoya.com/blog/eel-bukkake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/eel-bukkake-udon/</guid>
+    <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+    <category>장어 우동</category>
+    <description>장어 우동을 찾는다면 우동키노야 30cm 장어튀김 붓카케우동(15,900원)의 구성과 1일 15그릇 한정 표시, 비슷한 가격대 메뉴 비교, 장어 메뉴가 인기로 소개된 신용산본점 정보를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>키츠네우동이란? 유부 카케우동 먹는 법과 가격</title>
+    <link>https://www.udonkinoya.com/blog/kitsune-kake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/kitsune-kake-udon/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>키츠네우동</category>
+    <description>키츠네우동은 달콤한 유부를 통째로 올린 따뜻한 우동입니다. 우동키노야 키츠네(유부) 카케우동 9,000원을 기본 카케우동과 비교하고, 카케 메뉴 가격과 곁들일 사이드를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>정보공개서 보는 법, 창업 전 확인할 항목 정리</title>
+    <link>https://www.udonkinoya.com/blog/disclosure-how-to-read/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/disclosure-how-to-read/</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+    <category>정보공개서 보는 법</category>
+    <description>정보공개서 보는 법을 등록번호·등록일 확인, 부담금 항목 나눠 읽기, 가맹점 현황과 평균 매출 해석 순서로 정리했습니다. 우동키노야 정보공개서 요약을 예로 들어 설명합니다.</description>
+  </item>
+  <item>
+    <title>단새우 우동, 단새우 붓카케우동 고르는 법</title>
+    <link>https://www.udonkinoya.com/blog/shrimp-bukkake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/shrimp-bukkake-udon/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>단새우 우동</category>
+    <description>단새우 우동을 찾는다면 우동키노야 단새우 붓카케우동(12,000원)의 구성과 냉·온 표시, 같은 가격대 명란 메뉴와의 차이, 새우가 들어간 다른 메뉴를 메뉴판 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>정자역 우동, 정자역점 찾아가기와 메뉴 고르기</title>
+    <link>https://www.udonkinoya.com/blog/jeongja-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/jeongja-udon/</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+    <category>정자역 우동</category>
+    <description>정자역 우동을 찾는다면 3번 출구 근처 우동키노야 정자역점의 위치와 영업시간, 서현점과의 시간 차이, 메뉴 가격, 창업 자료에 실린 13평 22석 매장 사례를 정리했습니다.</description>
+  </item>
+  <item>
+    <title>명란 우동, 참기름 붓카케와 명란버터의 차이</title>
+    <link>https://www.udonkinoya.com/blog/mentaiko-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/mentaiko-udon/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <category>명란 우동</category>
+    <description>명란 우동은 짭조름한 명란을 면에 비벼 먹는 우동입니다. 차가운 참기름 명란 붓카케우동과 따뜻한 명란버터우동의 맛 차이, 비비는 법, 어울리는 사이드와 우동키노야 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동키노야 가맹 상담 전에 준비할 것과 질문 목록</title>
+    <link>https://www.udonkinoya.com/blog/kinoya-consult-prep/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/kinoya-consult-prep/</guid>
+    <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동키노야 가맹 상담</category>
+    <description>우동키노야 가맹 상담은 전화 1551-8748과 홈페이지 신청서로 받을 수 있습니다. 희망 지역, 예산, 점포 조건을 정리하는 방법과 상담에서 꼭 물어볼 질문, 상담 뒤 할 일을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>을지로 우동, 우동키노야 을지로점 가는 길과 시간</title>
+    <link>https://www.udonkinoya.com/blog/euljiro-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/euljiro-udon/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <category>을지로 우동</category>
+    <description>을지로 우동집을 찾는다면 을지로3가·을지로4가 인근 우동키노야 을지로점의 주소, 전화, 영업시간, 브레이크타임, 일요일 휴무를 확인하세요. 평일 점심과 저녁에 맞는 메뉴와 가격도 담았습니다.</description>
+  </item>
+  <item>
+    <title>부부 창업 아이템, 둘이 식당을 열기 전에 정할 것</title>
+    <link>https://www.udonkinoya.com/blog/couple-restaurant-startup/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/couple-restaurant-startup/</guid>
+    <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+    <category>부부 창업 아이템</category>
+    <description>부부 창업 아이템을 고를 때는 두 사람이 빠짐없이 일해도 버틸 수 있는 구조인지 봐야 합니다. 역할과 근무 시간, 생활비, 교육을 나누는 방법을 2인 교육이 있는 우동 매장 예로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>마제우동 뜻과 비벼 먹는 법, 마제소바와 차이</title>
+    <link>https://www.udonkinoya.com/blog/maze-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/maze-udon/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>마제우동</category>
+    <description>마제(まぜ)는 '섞다'라는 뜻으로, 마제우동은 다진 고기 소스와 계란, 파를 우동면에 비벼 먹는 국물 없는 우동입니다. 비비는 순서, 마제소바·붓카케우동과 다른 점, 우동키노야 마제우동과 정식 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>냉우동 종류와 고르는 법, 겨울에도 찾는 이유</title>
+    <link>https://www.udonkinoya.com/blog/cold-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/cold-udon/</guid>
+    <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+    <category>냉우동</category>
+    <description>냉우동은 삶은 면을 찬물에 헹궈 차갑게 먹는 우동입니다. 끼얹어 먹는 붓카케와 찍어 먹는 자루 가운데 고르는 기준, 토핑별 차이, 우동키노야 냉우동 메뉴와 가격을 한 번에 비교했습니다.</description>
+  </item>
+  <item>
+    <title>수제 돈카츠 고르는 법, 등심(로스)·안심(히레) 차이</title>
+    <link>https://www.udonkinoya.com/blog/handmade-pork-katsu/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/handmade-pork-katsu/</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <category>수제 돈카츠</category>
+    <description>수제 돈카츠는 고기 부위와 숙성, 튀김옷에 따라 맛이 달라집니다. 등심(로스)·안심(히레)·치즈카츠 차이와 먹는 순서, 우동키노야 48시간 숙성 한돈 수제돈카츠와 우동 정식 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>규동 뜻과 맛있게 먹는 법, 우동 곁들이는 조합</title>
+    <link>https://www.udonkinoya.com/blog/gyudon-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/gyudon-guide/</guid>
+    <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+    <category>규동</category>
+    <description>규동(牛丼)은 '소고기 덮밥'이라는 뜻으로, 얇은 소고기를 양념에 조려 밥에 올린 일본식 덮밥입니다. 불고기덮밥·가츠동과 다른 점, 맛있게 먹는 법, 우동키노야 규동과 규동 + 우동 정식 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>직장인 점심 메뉴로 우동이 편한 이유와 고르는 법</title>
+    <link>https://www.udonkinoya.com/blog/office-lunch-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/office-lunch-udon/</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <category>직장인 점심 메뉴</category>
+    <description>직장인 점심 메뉴를 고를 때는 나오는 속도, 혼자 앉기 편한 자리, 오후의 속 편함을 함께 봐야 합니다. 우동이 점심에 맞는 이유와 예산·상황별 메뉴 조합, 대기를 줄이는 방법을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>가맹 계약 체크리스트, 서명 전에 볼 서류 순서</title>
+    <link>https://www.udonkinoya.com/blog/franchise-contract-checklist/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/franchise-contract-checklist/</guid>
+    <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+    <category>가맹 계약 체크리스트</category>
+    <description>가맹 계약 체크리스트를 정보공개서, 견적서, 별도공사, 지원 조건, 계약서 순서로 정리했습니다. 상담에서 들은 말을 서류로 확인하는 방법과 서명 전에 본사에 물어볼 질문을 담았습니다.</description>
+  </item>
+  <item>
+    <title>덴푸라우동 고르는 법, 새우·닭·장어 튀김 비교</title>
+    <link>https://www.udonkinoya.com/blog/tempura-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/tempura-udon/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>덴푸라우동</category>
+    <description>덴푸라우동은 새우나 채소 튀김을 우동에 곁들이는 메뉴입니다. 국물형과 붓카케형의 차이, 튀김을 바삭하게 먹는 순서, 우동키노야 덴푸라·토리텐·장어튀김 붓카케우동 가격을 비교했습니다.</description>
+  </item>
+  <item>
+    <title>마곡 우동, 우동키노야 마곡점 평일·주말 영업시간</title>
+    <link>https://www.udonkinoya.com/blog/magok-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/magok-udon/</guid>
+    <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+    <category>마곡 우동</category>
+    <description>마곡 우동집을 찾는다면 발산역·마곡역 인근 우동키노야 마곡점의 주소와 전화, 평일·주말 영업시간, 브레이크타임, 주차 안내를 확인하세요. 점심과 저녁에 고르기 좋은 메뉴와 가격도 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동 면 식감은 무엇이 정할까? 굵기·숙성·삶기</title>
+    <link>https://www.udonkinoya.com/blog/udon-noodle-texture/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-noodle-texture/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동 면 식감</category>
+    <description>우동 면 식감은 굵기, 반죽 숙성, 삶는 시간, 헹굼에서 갈립니다. 쫄깃한 면과 부드러운 면이 어떻게 달라지는지, 매장에서 식감을 비교하는 방법을 48시간 숙성면을 예로 들어 설명합니다.</description>
+  </item>
+  <item>
+    <title>합정 우동, 우동키노야 합정점 위치와 영업시간</title>
+    <link>https://www.udonkinoya.com/blog/hapjeong-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/hapjeong-udon/</guid>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <category>합정 우동</category>
+    <description>합정 우동집을 찾는다면 합정역 메세나폴리스 지하 1층 우동키노야 합정점의 주소, 전화, 영업시간, 주차 안내를 확인하세요. 카레 전문점에서 업종전환한 사례도 본사 자료 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>카케우동(가케우동) 뜻과 고르는 법, 키츠네·카레 응용</title>
+    <link>https://www.udonkinoya.com/blog/what-is-kake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/what-is-kake-udon/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>카케우동</category>
+    <description>카케우동(가케우동)은 '붓다'라는 뜻의 일본어 카케에서 온 이름으로, 뜨거운 국물에 우동면을 말아 내는 기본 국물 우동입니다. 국물 우동 고르는 법, 키츠네·니꾸·카레 응용, 우동키노야 카케 메뉴와 가격을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>외식 창업 아이템, 고르기 전에 따져볼 5가지 기준</title>
+    <link>https://www.udonkinoya.com/blog/restaurant-startup-item/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/restaurant-startup-item/</guid>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <category>외식 창업 아이템</category>
+    <description>외식 창업 아이템을 고를 때 유행보다 먼저 따져야 할 조리 난이도, 필요 인력, 회전 구조, 초기 비용, 본사 공급 범위를 확인 질문과 함께 정리하고 우동 전문점을 예로 들었습니다.</description>
+  </item>
+  <item>
+    <title>용산 우동, 우동키노야 신용산본점 위치·영업시간</title>
+    <link>https://www.udonkinoya.com/blog/yongsan-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/yongsan-udon/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>용산 우동</category>
+    <description>용산 우동을 찾는다면 신용산역·용산역 인근 우동키노야 신용산본점의 주소, 전화, 영업시간, 휴무, 많이 찾는 메뉴와 가격을 매장 안내 기준으로 확인하세요.</description>
+  </item>
+  <item>
+    <title>프랜차이즈 상권분석, 예비 점주가 볼 것과 물어볼 것</title>
+    <link>https://www.udonkinoya.com/blog/franchise-area-analysis/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/franchise-area-analysis/</guid>
+    <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+    <category>프랜차이즈 상권분석</category>
+    <description>프랜차이즈 상권분석은 본사 보고서를 받는 것으로 끝나지 않습니다. 유동 인구, 점심 수요, 좌석 회전, 점포 조건, 별도공사까지 예비 점주가 직접 확인할 것과 본사에 물어볼 질문을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>자루우동 뜻과 먹는 법, 찍어 먹는 우동과 자루소바 차이</title>
+    <link>https://www.udonkinoya.com/blog/zaru-udon-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/zaru-udon-guide/</guid>
+    <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+    <category>자루우동</category>
+    <description>자루우동은 소쿠리를 뜻하는 일본어 자루(ざる)에서 온 이름으로, 차갑게 헹군 우동면을 쯔유에 찍어 먹는 우동입니다. 쯔유와 깨소스로 먹는 법, 자루소바와 차이, 우동키노야 자루우동·자루소바 가격을 정리했습니다.</description>
+  </item>
   <item>
     <title>일식 프랜차이즈 창업, 우동 전문점을 고를 때 볼 것</title>
     <link>https://www.udonkinoya.com/blog/japanese-food-franchise/</link>
@@ -16,12 +392,68 @@
     <description>돈카츠·초밥·라멘·우동 가운데 일식 프랜차이즈를 고를 때 비교할 조리 난이도, 핵심 재료 공급, 매장 크기, 메뉴 구성을 정리하고 우동 전문점의 운영 구조를 설명합니다.</description>
   </item>
   <item>
+    <title>구리 우동, 우동키노야 구리본점 위치·영업시간 안내</title>
+    <link>https://www.udonkinoya.com/blog/guri-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/guri-udon/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>구리 우동</category>
+    <description>구리 우동집을 찾는다면 우동키노야 구리본점의 주소, 전화, 영업시간, 휴무, 좌석을 확인하세요. 본점의 과거 일 최고매출 사례를 어떻게 읽어야 하는지도 본사 자료 기준으로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>프랜차이즈 본사 지원, 본사가 할 일과 점주가 할 일</title>
+    <link>https://www.udonkinoya.com/blog/franchise-hq-support/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/franchise-hq-support/</guid>
+    <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+    <category>프랜차이즈 본사 지원</category>
+    <description>프랜차이즈 본사 지원은 브랜드마다 범위가 다릅니다. 재료 공급, 상권분석, 교육, 슈퍼바이징 가운데 본사가 맡는 일과 점주가 맡는 일을 나누고, 계약 전에 확인할 항목을 우동키노야 예로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>1인 외식 창업, 혼자·둘이 운영할 때 먼저 볼 것</title>
+    <link>https://www.udonkinoya.com/blog/solo-restaurant-startup/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/solo-restaurant-startup/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <category>1인 외식 창업</category>
+    <description>1인 외식 창업은 사람 수보다 주문 뒤 공정 수가 먼저입니다. 혼자 또는 둘이 운영하는 매장에서 조리 단계, 바석 좌석 구조, 점심 피크 대응, 역할 분담과 휴무를 어떻게 정하는지 우동 매장 예로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동키노야 메뉴와 가격, 처음 가면 무엇을 고를까</title>
+    <link>https://www.udonkinoya.com/blog/kinoya-menu-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/kinoya-menu-guide/</guid>
+    <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동키노야 메뉴</category>
+    <description>우동키노야 메뉴를 시그니처, 붓카케·자루 냉우동, 따뜻한 카케우동, 정식, 사이드로 나눠 홈페이지 게시 가격 그대로 정리하고 처음 갈 때 고르기 좋은 조합을 소개합니다.</description>
+  </item>
+  <item>
+    <title>붓카케우동 뜻과 먹는 법, 카케·자루우동과 차이</title>
+    <link>https://www.udonkinoya.com/blog/what-is-bukkake-udon/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/what-is-bukkake-udon/</guid>
+    <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+    <category>붓카케우동</category>
+    <description>붓카케(ぶっかけ)는 '끼얹다'라는 뜻으로, 붓카케우동은 삶은 면에 진한 쯔유를 끼얹어 비벼 먹는 우동입니다. 카케·자루우동과 차이, 맛있게 먹는 순서, 우동키노야 붓카케 메뉴와 가격을 정리했습니다.</description>
+  </item>
+  <item>
     <title>무권리 점포 창업, 리뉴얼로 초기 비용을 줄이는 방법</title>
     <link>https://www.udonkinoya.com/blog/no-premium-store-renewal/</link>
     <guid isPermaLink="true">https://www.udonkinoya.com/blog/no-premium-store-renewal/</guid>
     <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
     <category>무권리 점포 창업</category>
     <description>권리금 없는 점포를 골라 기존 식당 설비를 살려 리뉴얼하면 초기 비용이 얼마나 드는지, 우동키노야 리뉴얼 오픈 사례 3곳과 점포를 볼 때 확인할 점을 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동창업, 처음 알아볼 때 확인할 순서 5가지</title>
+    <link>https://www.udonkinoya.com/blog/udon-startup-guide/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/udon-startup-guide/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동창업</category>
+    <description>우동창업을 처음 알아볼 때 창업 방식 고르기, 참고 투자비와 별도 비용, 본사와 매장의 역할, 교육, 상담 준비를 어떤 순서로 확인하면 좋은지 우동키노야 공개 자료를 예로 정리했습니다.</description>
+  </item>
+  <item>
+    <title>우동키노야는 어떤 브랜드인가요? 면·메뉴·매장·창업</title>
+    <link>https://www.udonkinoya.com/blog/about-udonkinoya/</link>
+    <guid isPermaLink="true">https://www.udonkinoya.com/blog/about-udonkinoya/</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+    <category>우동키노야</category>
+    <description>우동키노야는 48시간 저온숙성면을 본사가 만들어 공급하는 우동 전문 브랜드이자 프랜차이즈입니다. 숙성면의 특징, 대표 메뉴와 가격, 주요 매장, 창업 방식별 참고 비용을 한 번에 정리했습니다.</description>
   </item>
   <item>
     <title>소자본 외식 창업, 10평대 바석 우동집이 맞는 사람</title>

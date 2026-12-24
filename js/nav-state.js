@@ -55,7 +55,8 @@
         }
       });
     }
-    const links = [...document.querySelectorAll('.nav-menu a, .nav-mobile-panel a, .nav > .nav-cta')];
+    const links = [...document.querySelectorAll('.nav-menu a, .nav-mobile-panel a:not(.lang-switch), .nav > .nav-cta')];
+    // EN/JA buttons point at this same page, so they must not win the match below.
     // On detail pages pick the longest matching destination (e.g. FAQ rather than Franchise).
     let best = active;
     if (!home && active) {

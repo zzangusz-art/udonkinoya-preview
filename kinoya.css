@@ -819,7 +819,7 @@ main [id]{ scroll-margin-top: 110px; }
   aspect-ratio: 4/5;
   background:
     linear-gradient(180deg, rgba(15,20,28,0.35), rgba(15,20,28,0.7)),
-    url('images/store-guri-counter.jpg');
+    url('images/store-guri-counter.webp');
   background-size: cover;
   background-position: center;
   position:relative;
@@ -1041,7 +1041,7 @@ main [id]{ scroll-margin-top: 110px; }
   aspect-ratio: 4/3;
   background:
     linear-gradient(180deg, rgba(15,20,28,0.55), rgba(15,20,28,0.85)),
-    url('images/store-guri-noodle-aging.jpg');
+    url('images/store-guri-noodle-aging.webp');
   background-size: cover;
   background-position: center;
   position: relative;
@@ -1310,7 +1310,7 @@ main [id]{ scroll-margin-top: 110px; }
   color: var(--ivory);
   background:
     linear-gradient(180deg, rgba(15,20,28,0.88), rgba(15,20,28,0.96)),
-    url('images/store-guri-exterior.jpg');
+    url('images/store-guri-exterior.webp');
   background-size: cover;
   background-position: center;
   text-align:center;
@@ -1439,7 +1439,7 @@ main [id]{ scroll-margin-top: 110px; }
   background-image:
     linear-gradient(180deg, rgba(16,24,35,0.74) 0%, rgba(22,33,47,0.48) 48%, rgba(16,24,35,0.78) 100%),
     radial-gradient(circle at 68% 42%, rgba(22,33,47,0.16) 0%, rgba(15,22,32,0.70) 78%),
-    url('images/system-kitchen-bg.png');
+    url('images/system-kitchen-bg.webp');
   background-size: cover;
   background-position: center 28%;
   background-repeat: no-repeat;

@@ -58,13 +58,14 @@
       el._atelierCountRaf = requestAnimationFrame(tick);
     };
     const countTargets = document.querySelectorAll('.hero-facts strong, .num-value');
-    if ('IntersectionObserver' in window && countTargets.length) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches; // 움직임 줄이기를 켠 사람에게는 숫자를 세지 않고 바로 보인다
+    if (!calm && 'IntersectionObserver' in window && countTargets.length) {
       const io = new IntersectionObserver(entries => {
         entries.forEach(entry => { if (entry.isIntersecting) countElement(entry.target); });
       }, { threshold: 0.3 });
       countTargets.forEach(el => io.observe(el));
     }
-    document.querySelectorAll('.hero-facts > div, .number-card').forEach(box => {
+    if (!calm) document.querySelectorAll('.hero-facts > div, .number-card').forEach(box => {
       box.addEventListener('mouseenter', () => {
         const num = box.querySelector('strong, .num-value');
         if (num) countElement(num);
