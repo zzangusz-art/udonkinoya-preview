@@ -1,0 +1,139 @@
+/* 홈 화면 (2026-12-28). 첫 화면(.kv)은 css/home-compact.css 그대로 두고 그 아래 구역만 다룬다. 공통 조각(k-*)은 css/ui-kit.css
+   1) 숫자  2) 숙성면 사진  3) 메뉴 줄·메뉴 창  4) 매장 찾기·매장 사진  5) 브랜드 이야기  6) 매출 사례  7) 네 가지 창업 모델·창업 안내  8) FAQ  9) 유튜브  10) 협력사  11) 영문·일문 홈 */
+
+/* 첫 화면의 좌우 여백과 줄 바꿈은 예전 그대로(공통 규칙이 바뀌어도 첫 화면 글은 움직이지 않는다) */
+#top .kv-copy{ padding-inline:clamp(24px,4vw,64px) } #top .kv-copy :is(h1,p){ text-wrap:wrap } @media (max-width:768px){ #top .kv-copy{ padding-inline:24px } }
+
+/* #주소 로 들어왔을 때: 매장 사진은 떠 있는 상단 메뉴 밑까지 올리고, 위 여백이 없는 구역은 제목이 메뉴에 가리지 않게 내린다 */
+html:root:root main > #stores.hm-stores[id]{ scroll-margin-top:calc(-20px - var(--k-head)) } html:root:root main > #noodle[id]{ scroll-margin-top:calc(24px - var(--k-head)) } html:root:root main > :is(#franchise-guide,#franchise-guide + #faq-preview,.is-join)[id]{ scroll-margin-top:12px }
+
+/* 제목과 이전·다음 단추가 한 줄에 서는 작은 머리 */
+.hm-bar{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin:0 0 16px } .hm-bar h3{ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em } .hm-bar .k-rail-nav{ margin-left:auto }
+
+/* ── 1) 숫자 ── */
+#numbers .k-h{ margin-bottom:0 }
+#numbers .hm-nums{ margin:0; border-top:1px solid var(--k-ink) }
+#numbers .hm-nums > div{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,5fr); grid-template-rows:auto auto; align-content:center; column-gap:24px; min-height:104px; padding:16px 0; border-bottom:1px solid var(--k-line) }
+#numbers :is(dt,dd){ margin:0 } #numbers dt{ grid-column:2; grid-row:1; align-self:end; font-size:17px; font-weight:600; line-height:1.55; letter-spacing:-.02em } #numbers dd{ grid-column:2; grid-row:2; font-size:var(--t-body); line-height:1.6; color:var(--k-ink-2) }
+#numbers dd.k-num{ grid-column:1; grid-row:1/3; align-self:center; font-size:clamp(34px,3.4vw,48px); line-height:1.1; color:var(--k-ink) }
+
+/* ── 2) 숙성면: 글은 남색 바탕, 사진은 화면 오른쪽 끝까지 ── */
+#noodle{ position:relative; background:var(--k-night-2); color:#fff; overflow:hidden }
+#noodle .hm-noodle-p{ position:absolute; inset:0 0 0 max(41%,calc(50% - 130px)); isolation:isolate; background:var(--k-night) } #noodle .hm-noodle-p img{ display:block; width:100%; height:100%; object-fit:cover; object-position:36% 60% }
+#noodle .container{ position:relative; align-items:center; min-height:clamp(480px,38.5vw,600px); padding-block:var(--s-m) }
+#noodle .hm-noodle-t{ padding-right:clamp(16px,3vw,44px) } #noodle .k-h{ margin-bottom:20px } #noodle b{ font-weight:700; color:#fff } #noodle .k-link{ margin-top:16px }
+
+/* ── 3) 메뉴 ── */
+#menu-preview .hm-menu-h{ display:flex; flex-direction:column; align-items:flex-start } #menu-preview .k-h{ margin-bottom:12px }
+#menu-preview .k-rail-nav{ margin-top:auto } #menu-preview .hm-dishes{ --gap:20px; margin-block:0; margin-left:0; padding-left:0; list-style:none }
+.hm-dish{ display:block; width:clamp(280px,33vw,480px); color:var(--k-ink); text-decoration:none } .hm-dish .k-photo{ --ar:4/3; background:#e9e1cf } .hm-dish img{ transition:transform .6s var(--k-out) }
+.hm-dish b{ display:block; margin-top:14px; font-size:var(--t-lead); font-weight:600; line-height:1.45; letter-spacing:-.02em } .hm-dish > span:not(.k-photo){ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin-top:2px; font-size:16px; line-height:1.55; color:var(--k-ink-2) }
+.hm-dish strong{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:1; margin-top:6px; overflow:hidden; font-size:17px; font-weight:700; line-height:1.6; font-variant-numeric:tabular-nums } /* 돈카츠처럼 값이 여러 줄이면 첫 줄만, 나머지는 메뉴 창에서 */
+@media (hover:hover){ .hm-dish:hover img{ transform:scale(1.03) } }
+/* 메뉴 창 */
+.hm-dlg .k-dlg-in{ --w:920px } .hm-dlg .k-dlg-b{ padding:0 }
+.hm-dlg-in{ display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); min-height:min(430px,64vh) } .hm-dlg .k-photo{ height:100%; border-radius:0 } .hm-dlg .k-photo img{ position:absolute; inset:0; height:100%; aspect-ratio:auto; outline:0 }
+.hm-dlg-t{ display:flex; flex-direction:column; padding:4px 28px 24px }
+.hm-dlg-price{ margin:20px 0 0; border-top:1px solid var(--k-ink) } .hm-dlg-price > div{ display:flex; justify-content:space-between; gap:16px; padding:13px 0; border-bottom:1px solid var(--k-line); font-size:17px; line-height:1.5 } .hm-dlg-price dt{ color:var(--k-ink-2) } .hm-dlg-price dd{ margin:0; font-variant-numeric:tabular-nums; white-space:nowrap } .hm-dlg-price .is-won{ font-weight:700 }
+.hm-dlg-nav{ display:flex; align-items:center; gap:6px; margin-top:auto; padding-top:20px } .hm-dlg-nav .k-btn{ flex:1; padding:0 12px }
+.hm-dlg-nav button{ display:grid; place-items:center; flex:none; width:52px; height:52px; border:0; border-radius:12px; background:none; box-shadow:inset 0 0 0 1px var(--k-line-2); color:var(--k-ink); font-size:20px; cursor:pointer; transition:background-color .15s,color .15s,box-shadow .15s } .hm-dlg-nav button:hover{ background:var(--k-ai); box-shadow:none; color:#fff }
+
+/* ── 4) 매장 ── */
+#stores.hm-stores{ background:#fff }
+#stores .hm-find{ position:relative; min-height:clamp(560px,43vw,680px); padding-block:clamp(48px,6.4vw,100px) 40px; background:var(--k-night-2); overflow:hidden } /* 판은 위쪽에 붙여 둔다: 찾은 매장이 늘어도 적는 칸이 움직이지 않는다 */
+#stores .hm-find-p{ position:absolute; inset:0; isolation:isolate; background:var(--k-night-2) } #stores .hm-find-p :is(picture,img){ display:block; width:100%; height:100% } #stores .hm-find-p img{ object-fit:cover; object-position:0 38% }
+#stores .hm-find > .container{ position:relative; width:100% }
+#stores .hm-panel{ --g-a:.8; width:min(500px,100%); margin-left:auto; padding:30px 30px 28px; border-radius:20px } #stores .hm-panel h2{ margin:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:var(--k-ink) } #stores .hm-panel p{ margin:8px 0 0; font-size:16px; line-height:1.65; color:var(--k-ink-2) }
+#stores .k-field{ margin-top:18px } #stores .hm-panel .k-chips{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:12px } #stores .hm-panel .k-chip{ width:100%; padding:0 6px; justify-content:center; background:rgb(255 255 255/.72) } #stores .hm-panel .k-chip:hover{ background:#fff } #stores .hm-panel .k-chips[hidden]{ display:none }
+#stores .hm-found{ margin-top:10px } #stores .hm-found ul{ margin:0; padding:0; list-style:none } #stores .hm-found li{ display:flex; align-items:center; gap:4px; border-bottom:1px solid rgb(22 28 44/.14) }
+#stores .hm-found li > a{ flex:1; min-width:0; display:grid; align-content:center; min-height:58px; padding:6px 0; color:var(--k-ink); text-decoration:none } #stores .hm-found b{ font-size:17px; font-weight:600; line-height:1.45; letter-spacing:-.02em } #stores .hm-found mark{ background:none; color:var(--k-ai-2) } #stores .hm-found span mark{ font-weight:600 } #stores .hm-found ul:last-child > li:last-child{ border-bottom:0 } #stores .hm-found li span{ overflow:hidden; font-size:15px; line-height:1.5; color:var(--k-ink-2); white-space:nowrap; text-overflow:ellipsis } #stores .hm-found li > a:hover b{ color:var(--k-ai-2) }
+#stores .hm-found button{ display:grid; place-items:center; flex:none; width:44px; height:44px; border:0; border-radius:12px; background:none; color:var(--k-ink-2); font-size:20px; cursor:pointer; transition:background-color .15s,color .15s } #stores .hm-found button:hover{ background:rgb(31 46 102/.1); color:var(--k-ink) }
+#stores .hm-found .hm-msg{ margin:6px 0 0; color:var(--k-ink) } #stores .hm-found .k-link{ margin-top:4px }
+#stores .hm-found .hm-wait li{ display:block; padding:12px 0 } #stores .hm-wait i{ position:relative; display:block; height:15px; border-radius:7px; overflow:hidden } #stores .hm-wait i + i{ width:62%; margin-top:8px }
+#stores .hm-shops{ padding-block:var(--s-m) }
+#stores .hm-shop{ position:relative; display:block; width:216px; color:var(--k-ink); text-decoration:none } #stores .hm-shop .k-photo{ --ar:4/3; aspect-ratio:4/3; background:url("../images/logo-header.webp") center/58% auto no-repeat,repeating-linear-gradient(90deg,rgb(255 255 255/.03) 0 1px,transparent 1px 3px),var(--k-night-2) }
+#stores .hm-shop .k-photo:has(> img[src]:not([src=""]):not(.k-lost)){ background:var(--k-mist-2) } /* 상호 판은 사진이 없거나 못 받은 매장에만. 받는 동안은 다른 사진 칸과 같은 빈 색 */
+#stores .hm-shop img{ transition:transform .6s var(--k-out),opacity .4s } @media (hover:hover){ #stores .hm-shop:hover img{ transform:scale(1.03) } }
+#stores .hm-shop i{ position:absolute; left:8px; bottom:8px; z-index:1; padding:3px 9px; border-radius:4px; background:rgb(var(--k-night-rgb)/.8); color:#fff; font-size:13px; font-style:normal; line-height:1.5 }
+#stores .hm-shop b{ display:block; margin-top:12px; font-size:17px; font-weight:600; line-height:1.45; letter-spacing:-.02em } #stores .hm-shop > span:not(.k-photo){ display:block; font-size:15px; line-height:1.55; color:var(--k-ink-3) }
+
+/* ── 5) 브랜드 이야기 ── */
+#brand-story .k-photo{ --ar:542/501 } #brand-story .k-h{ margin-bottom:18px } #brand-story b{ font-weight:600; color:var(--k-ink) } #brand-story .k-link{ margin-top:16px }
+
+/* ── 6) 매출 사례 ── */
+html[data-home-layout="compact"]:root:root:root body #proof{ background:#fff!important } /* css/refresh.css 의 옛 바탕색을 이긴다 */
+#proof .k-h{ margin-bottom:18px } #proof .k-t + .k-t{ margin-top:4px } #proof .k-num{ margin-top:32px } #proof .k-num small{ font-size:var(--t-h2) } html:root .hm-by{ text-wrap:balance } .hm-by span{ display:inline-block } .hm-by{ margin:12px 0 0; font-size:17px; font-weight:600; line-height:1.6; letter-spacing:-.02em; color:var(--k-ink) } #proof .k-note{ margin-top:6px } .hm-links{ display:flex; flex-wrap:wrap; gap:0 28px; margin-top:14px }
+#proof .hm-proof-r{ display:grid; gap:12px; align-content:start } #proof .k-shot{ --ar:1080/500; box-shadow:0 0 0 1px var(--k-line) } #proof .hm-proof-s{ --ar:21/9; --op:50% 62% }
+
+/* ── 7) 네 가지 창업 모델 ── */
+#model .k-h{ align-items:end } #model .k-h > p{ max-width:33em; margin:0 }
+#model .hm-way > summary{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; min-height:84px; padding:14px 0 } #model .hm-way h3{ grid-column:1/5; margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em }
+#model .hm-way-for{ grid-column:5/9; font-size:16px; font-weight:400; line-height:1.6; color:var(--k-ink-2); text-wrap:pretty } #model .hm-way .is-val{ grid-column:9/12; margin:0; font-size:var(--t-h3); line-height:1.4; letter-spacing:-.03em } #model .is-val b{ display:block; font-weight:700 } #model .is-val small{ display:block; font-size:15px; font-weight:400; line-height:1.5; letter-spacing:-.01em; color:var(--k-ink-3) }
+#model .hm-way > summary::after{ grid-column:12; justify-self:end }
+#model .hm-way-b{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px; padding:4px 0 36px } #model .hm-way-b > figure{ grid-column:1/5; margin:0 } #model .hm-way-b > div{ grid-column:5/-1 }
+#model .hm-way-b .k-rows{ margin-top:18px; border-top-color:var(--k-line) } #model .k-rows small{ display:block; margin-top:2px; font-size:15px; line-height:1.6; color:var(--k-ink-3) } #model .k-rows > div{ grid-template-columns:112px minmax(0,1fr) } #model .hm-way-b .k-link{ margin-top:12px }
+.hm-pair{ display:grid; grid-template-columns:1fr 1fr; gap:4px; max-width:504px } .hm-pair .k-photo{ --ar:1 } .hm-pair i{ position:absolute; left:8px; bottom:8px; padding:3px 9px; border-radius:4px; background:rgb(var(--k-night-rgb)/.8); color:#fff; font-size:13px; font-style:normal; line-height:1.5 }
+.hm-way-n{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px 40px; margin-top:20px } .hm-way-n > div:first-child{ flex:1 1 440px } .hm-way-n .k-note{ margin:0 } .hm-way-up{ margin:0 0 10px; font-size:17px; font-weight:600; line-height:1.6; letter-spacing:-.02em; color:var(--k-ink) } .hm-way-n .k-note b{ margin-right:4px; font-weight:600; color:var(--k-ink) } .hm-way-n .k-term{ margin-block:-10px; padding-block:10px } .hm-way-n .k-btns{ margin:0 }
+/* 본사와 매장이 맡는 일 */
+#franchise-guide .k-h{ margin:0 } #franchise-guide .k-h > p{ font-size:16px; line-height:1.7 } .hm-roles{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px } .hm-roles > div{ padding-top:16px; border-top:1px solid var(--k-ink) } .hm-roles h3{ margin:0 0 6px; font-size:17px; font-weight:700; line-height:1.55; letter-spacing:-.02em }
+.hm-roles ul{ margin:0; padding:0; list-style:none } .hm-roles li{ padding:7px 0; font-size:16px; line-height:1.6; color:var(--k-ink-2) } .hm-roles .k-note{ margin-top:8px }
+.hm-more{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; margin-top:36px } .hm-more h3{ margin:0; font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.02em } #franchise-guide .k-note a{ color:var(--k-ai-2); text-underline-offset:3px }
+
+/* ── 8) FAQ ── */
+#model.k-sec{ padding-top:var(--s-m) } #franchise-guide.k-sec{ padding-bottom:var(--s-m) } #franchise-guide + #faq-preview{ padding-top:0 } #faq-preview .k-h{ margin-bottom:12px } html:not(.k-js):root:root body .faq-a{ max-height:none; visibility:visible } /* 스크립트가 꺼지면 답을 모두 펴 둔다 */
+
+/* ── 9) 유튜브 ── */
+#social{ background:var(--k-mist) } #social .k-h{ display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:32px; max-width:none; margin-bottom:28px } #social .k-h > p{ margin-top:8px } #social .hm-sns{ grid-column:2; grid-row:1/3; align-self:end } .hm-sns{ display:flex; flex-wrap:wrap; gap:0 24px; margin:0; padding:0; list-style:none }
+.hm-tube + .hm-tube{ margin-top:36px } .hm-tube:has(li[aria-hidden]) .k-rail-nav{ visibility:hidden } /* 목록을 받는 동안 자리 표시 수를 세지 않게 */ .hm-clips{ --gap:16px; margin-block:0; margin-left:0; padding-left:0; list-style:none } .hm-clip{ display:block; width:300px; color:var(--k-ink); text-decoration:none } .is-short .hm-clip{ width:180px }
+.hm-clip .k-photo{ --ar:16/9; aspect-ratio:var(--ar) } .is-short .hm-clip .k-photo{ --ar:9/16 }
+/* 재생 표시와 길이는 작은 이름표 하나로. 쇼츠는 그림 위쪽 검은 띠에 놓아 영상 속 자막을 가리지 않는다 */
+.hm-clip em{ position:absolute; right:8px; bottom:8px; display:inline-flex; align-items:center; gap:6px; min-height:26px; padding:0 9px; border-radius:4px; background:rgb(10 16 40/.82); color:#fff; font-size:13px; font-style:normal; line-height:1.5; font-variant-numeric:tabular-nums; transition:background-color .18s } .is-short .hm-clip em{ inset:8px auto auto 8px } .hm-clip em::before{ content:""; border-left:8px solid; border-block:5px solid transparent } .hm-clip:hover em{ background:var(--k-ai-2) }
+.hm-clip b{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; margin-top:12px; font-size:16px; font-weight:600; line-height:1.5; letter-spacing:-.02em } .hm-clip small{ display:block; margin-top:2px; font-size:14px; line-height:1.5; color:var(--k-ink-3) } .hm-clip:hover b{ color:var(--k-ai-2) }
+.hm-clip .k-sk-line{ margin-top:14px; background:var(--k-mist-2) } .hm-clip .k-sk-line + .k-sk-line{ width:60%; margin-top:8px }
+#social .k-note{ margin-top:28px } .hm-tube-no{ margin:0; font-size:var(--t-body); line-height:1.7; color:var(--k-ink-2) }
+/* 재생 창 */
+.hm-play .k-dlg-in{ --w:min(960px,calc((100dvh - 210px) * 16 / 9)) } .hm-play.is-short .k-dlg-in{ --w:min(420px,calc((100dvh - 230px) * 9 / 16)) } .hm-play .k-dlg-b{ padding:0 0 4px } .hm-play .k-dlg-t{ font-size:var(--t-lead) }
+.hm-play-v{ position:relative; aspect-ratio:16/9; background:#0a1028 center/cover no-repeat } .is-short .hm-play-v{ aspect-ratio:9/16 } .hm-play-v iframe{ position:absolute; inset:0; width:100%; height:100%; border:0 } .hm-play-f{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:6px 28px 10px; font-size:15px; color:var(--k-ink-3) }
+
+/* ── 10) 협력사 로고: 흐르지 않고 줄지어 놓는다 ── */
+#partner-logos-section .partner-logo-row{ overflow:visible } #partner-logos-section .partner-logo-track{ display:flex; flex-wrap:wrap; gap:16px 32px; width:auto; animation:none }
+
+/* ── 11) 영문·일문 홈 ── */
+@media (max-width:900px){ html:is([lang="en"],[lang="ja"]):root:root body{ padding-bottom:0 } } /* 휴대폰 하단 메뉴는 국문에만 있다. 자리를 비워 두면 푸터 아래에 흰 띠가 남는다 */
+@media (max-width:380px){ html:is([lang="en"],[lang="ja"]):root:root body .hero-cta-row a{ height:auto; min-height:56px; padding:8px 14px; line-height:1.3 } } html.k-big:is([lang="en"],[lang="ja"]):root:root body .hero-cta-row a{ height:auto; min-height:56px; padding:8px 14px; line-height:1.3 } /* 좁거나 글자를 키운 휴대폰에서 두 줄이 된 단추 글이 테두리를 넘지 않게 */
+html:not([lang="ko"]) #numbers .k-h{ padding-right:24px } html[lang="ja"]:root:root:root body main :is(h2,h3,.k-h > p,.is-lead,.faq-q,.hm-five li){ word-break:auto-phrase!important } @media (min-width:961px){ html:root:root[lang="ja"] #noodle .k-h > h2{ font-size:36px } } /* 일본어는 낱말 사이가 붙어 있어 마디에서 줄을 바꾼다 */ #numbers .k-num small{ font-size:20px } .hm-mist{ background:var(--k-mist) }
+.hm-trio{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; margin:0; padding:0; list-style:none } #stores .hm-trio .hm-shop{ width:auto }
+.hm-roles.is-2{ grid-template-columns:1fr 1fr }
+.hm-kinds{ margin:0; padding:0; border-top:1px solid var(--k-ink); list-style:none } .hm-kinds li{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); align-items:baseline; gap:4px 24px; padding:20px 0; border-bottom:1px solid var(--k-line) }
+.hm-kinds h3{ grid-column:1/5; margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em } .hm-kinds p{ grid-column:5/10; margin:0; font-size:var(--t-body); line-height:1.7; color:var(--k-ink-2) } .hm-kinds .k-note{ grid-column:10/-1; font-size:var(--t-small) }
+.hm-five{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; margin:0 0 28px; padding:0; list-style:none } .hm-five li{ padding-top:16px; border-top:1px solid var(--k-ink); font-size:17px; font-weight:600; line-height:1.6; letter-spacing:-.02em; color:var(--k-ink) }
+
+@media (max-width:960px){
+  #numbers .k-h{ margin-bottom:4px }
+  #noodle .hm-noodle-p{ position:relative; inset:auto } #noodle .hm-noodle-p img{ aspect-ratio:16/9; height:auto } #noodle .container{ min-height:0 } #noodle .hm-noodle-t{ padding:0; max-width:40rem }
+  #menu-preview .hm-menu-h{ flex-flow:row wrap; align-items:center; justify-content:space-between; gap:8px } #menu-preview .k-h{ flex:1 1 100% } #menu-preview .k-rail-nav{ margin:0 }
+  #proof .hm-proof-r{ margin-top:8px }
+  #model .hm-way > summary{ grid-template-columns:minmax(0,1fr) auto; row-gap:2px; min-height:72px } #model .hm-way :is(h3,.hm-way-for,.is-val){ grid-column:1; text-align:left } #model .hm-way > summary::after{ grid-column:2; grid-row:1/4; align-self:center } #model .hm-way .is-val{ margin-top:4px; font-size:17px } #model .is-val b{ display:inline } #model .is-val small{ display:inline-block; margin-left:8px } #model .is-val b + small{ margin-left:0 } #model .is-val b{ margin-right:8px }
+  #model .hm-way-b,#brand-story .k-cols{ grid-template-columns:minmax(0,5fr) minmax(0,7fr) } #model .hm-way-b > figure{ grid-column:1 } #model .hm-way-b > div{ grid-column:2 }
+  :is(#system,#turnover,#people) .k-h{ margin-bottom:0 } :is(#turnover,#people) .k-cols{ row-gap:14px } .hm-kinds li > *{ grid-column:1/-1!important } .hm-five{ grid-template-columns:1fr; gap:0; border-top:1px solid var(--k-ink) } .hm-five li{ padding:13px 0; border-top:0; border-bottom:1px solid var(--k-line) }
+}
+@media (max-width:760px){
+  #numbers .hm-nums > div{ grid-template-columns:132px minmax(0,1fr); column-gap:12px; min-height:92px; padding:12px 0 } #numbers dd.k-num{ grid-row:1; align-self:end } #numbers dt{ grid-column:1; grid-row:2; align-self:start; margin-top:2px; font-size:15px; color:var(--k-ink-2) } #numbers dd:last-child{ grid-row:1/3; align-self:center; font-size:16px; line-height:1.55 }
+  #noodle .hm-noodle-p img{ aspect-ratio:3/2; object-position:30% 50% } #noodle .container{ padding-block:28px 40px }
+  .hm-dish{ width:min(300px,78vw) }
+  #stores .hm-find{ display:block; min-height:0; padding:0; background:#fff; overflow:visible } #stores .hm-find-p{ position:relative } #stores .hm-find-p img{ aspect-ratio:3/2; height:auto; object-position:0 50% } #stores .hm-find > .container{ margin-top:-40px; padding-inline:12px } #stores .hm-panel{ --g-a:.86; width:auto; padding:22px 18px 20px }
+  #stores .hm-shops{ padding-block:32px var(--s-m) } #stores .hm-shop{ width:200px }
+  #proof .k-num{ margin-top:24px } #proof .hm-proof-s{ display:none }
+  .hm-roles{ grid-template-columns:1fr 1fr; gap:20px 16px } .hm-roles li{ padding:4px 0; line-height:1.55 } .hm-roles:not(.is-2) > div:last-child{ grid-column:1/-1 } .hm-roles:not(.is-2) > div:last-child ul{ display:grid; grid-template-columns:1fr 1fr; column-gap:16px } .hm-roles:not(.is-2) > div:last-child li:first-child{ grid-column:1/-1 }
+  .hm-roles.is-fold{ display:block; border-top:1px solid var(--k-ink) } .hm-roles.is-fold > div{ padding:0; border:0 } .hm-roles.is-fold h3{ margin:0 } .hm-roles.is-fold > div:last-child ul{ display:block }
+  #numbers .k-num small{ font-size:15px } .hm-trio{ grid-template-columns:1fr; gap:12px } #stores .hm-trio .hm-shop{ display:grid; grid-template-columns:128px minmax(0,1fr); grid-template-rows:1fr auto auto 1fr; column-gap:16px } #stores .hm-trio .k-photo{ grid-row:1/-1 } #stores .hm-trio b{ grid-row:2; margin:0 } #stores .hm-trio .hm-shop > span:not(.k-photo){ grid-row:3 }
+  .hm-more{ display:block; margin-top:28px } .hm-more h3{ margin-bottom:10px } .hm-more .k-chips{ flex-wrap:nowrap; margin-inline:calc(-1 * var(--k-gut)); padding-inline:var(--k-gut); overflow-x:auto; scrollbar-width:none } .hm-more .k-chips::-webkit-scrollbar{ display:none } .hm-more .k-chips > *{ flex:none }
+  #model .k-rows > div{ grid-template-columns:84px minmax(0,1fr) }
+  .hm-way-n .k-btns{ width:100% } .hm-way-n .k-btn{ flex:1; padding:0 12px }
+  #social .k-h{ display:block; margin-bottom:16px } .hm-sns{ gap:0 14px; margin-top:4px } .hm-sns .k-link{ gap:4px; font-size:15px } .is-short .hm-clip{ width:144px } .hm-clip{ width:272px }
+  .hm-dlg-in{ display:block; min-height:0 } .hm-dlg .k-photo{ height:auto } .hm-dlg .k-photo img{ position:static; aspect-ratio:4/3 } .hm-dlg-t{ padding:16px 20px 4px } .hm-dlg-nav{ padding-top:18px } .hm-play-f{ padding:6px 20px 4px } .is-short .hm-play-v{ width:min(100%,calc((100dvh - 236px) * 9 / 16)); margin-inline:auto }
+}
+/* 글자를 1.5배 넘게 키운 휴대폰(.k-big): 이름과 값을 위아래로 놓고, 큰 숫자가 자릿수 중간에서 갈라지지 않게 줄인다 */
+@media (max-width:760px){ .k-big #numbers .hm-nums > div{ display:block } .k-big #model .k-rows > div{ grid-template-columns:minmax(0,1fr) } .k-big #proof .k-num{ font-size:min(30px,7.6vw) } }
+@media (max-width:640px){ #model .hm-way-b,#brand-story .k-cols{ grid-template-columns:minmax(0,1fr) } #model .hm-way-b > *{ grid-column:1!important } #brand-story .k-photo{ --ar:5/4; --op:50% 12% } }
+@media (max-width:359px){ #menu-preview .k-rail-nav{ gap:4px } #menu-preview .k-rail-nav button{ width:44px } #menu-preview .k-rail-no{ min-width:48px } .hm-sns{ gap:0 14px } .hm-sns .k-link{ min-width:44px; justify-content:center } .hm-sns li:first-child .k-link{ justify-content:start } .hm-sns .k-link::after{ display:none } #numbers .hm-nums > div{ grid-template-columns:auto minmax(0,1fr); row-gap:4px } #numbers dt{ grid-column:2; grid-row:1; align-self:end; margin:0 0 4px } #numbers dd:last-child{ grid-column:1/-1; grid-row:2 } }

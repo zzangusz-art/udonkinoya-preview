@@ -68,7 +68,6 @@
  .kinoya-home .motion-control{left:24px;bottom:20px;font-size:12px;min-height:40px}
  .kinoya-home .discovery-nav{padding:0 20px}.kinoya-home .discovery-inner{grid-template-columns:minmax(0,1fr)}
  .kinoya-home .discovery-link,.kinoya-home .discovery-link:first-child{border:0;border-bottom:1px solid #d0dae5;padding:24px 4px}.kinoya-home .discovery-link:last-child{border-bottom:0}.kinoya-home .discovery-link strong{font-size:22px}
- html[lang="ko"] .kinoya-home main [id]{scroll-margin-top:90px}
  .kinoya-home .floating-cta{display:none}
  .kinoya-home .mobile-bottom-nav a{font-size:12px;min-height:58px}
 }

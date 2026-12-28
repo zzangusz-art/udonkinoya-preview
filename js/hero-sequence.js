@@ -19,6 +19,11 @@
 
   // 영상 위 로고(2026-12-02): 영상이 돌 때마다 앞부분 몇 초 동안 떠올랐다가 사라진다. 스크롤해 문구가 나오면 CSS 가 숨긴다.
   var logo = kv.querySelector('.kv-logo');
+  var pic = logo && logo.querySelector('img'), shade = logo && logo.querySelector('i');
+  if (pic && shade) { // 그림자 판은 로고 그림을 본뜬다. 관리자에서 로고를 바꾸거나 비우면 따라간다
+    var follow = function () { shade.hidden = !pic.getAttribute('src'); if (!shade.hidden) logo.style.setProperty('--logo', 'url("' + pic.src.replace(/["\\\n]/g, encodeURIComponent) + '")'); };
+    follow(); new MutationObserver(follow).observe(pic, { attributes: true, attributeFilter: ['src'] });
+  }
   if (logo && video && !reduce.matches) {
     var ON = [0.3, 4.3]; // 영상 시각(초) — 이 구간에서만 보임
     var sync = function () { var t = video.currentTime; logo.classList.toggle('is-on', t >= ON[0] && t < ON[1]); };

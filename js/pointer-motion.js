@@ -5,7 +5,7 @@ function initKinoyaPointerMotion() {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const hero = document.querySelector('main .hero');
   if (!hero) return;
-  const cards = [...document.querySelectorAll('main .number-card, main .model-card, main .final-card, main .miracle-visual')];
+  const cards = []; // 카드 기울이기는 쓰지 않는다. 첫 화면 영상만 마우스를 살짝 따라간다
   const states = [hero, ...cards].map(el => ({ el, hero: el === hero, x: 0, y: 0, a: 0, tx: 0, ty: 0, ta: 0, rect: null }));
   const pending = new Set();
   const properties = ['--motion-bg-x','--motion-bg-y','--motion-text-x','--motion-text-y','--motion-light-x','--motion-light-y','--motion-light','--motion-tilt-x','--motion-tilt-y'];

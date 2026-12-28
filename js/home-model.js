@@ -5,8 +5,8 @@
   'use strict';
   const modelRoot = new URL('../', document.currentScript.src);
   const titles = {header:'상단 로고 · 메뉴',top:'메인 영상 · 히어로',social:'소셜미디어',numbers:'숫자로 보는 키노야','brand-story':'브랜드 이야기',noodle:'키노야의 신념과 경쟁력',proof:'창업안내 전체',system:'운영 시스템',turnover:'회전율',model:'창업비용 · 창업모델',support:'본사 지원',stores:'매장 카드','partner-logos-section':'협력사',people:'사람들','menu-preview':'메뉴소개','faq-preview':'FAQ 전체','news-full':'뉴스','resources-full':'자료실',final:'창업상담',footer:'푸터 · 연락처',floating:'플로팅 상담',bottom:'모바일 하단 메뉴',meta:'검색 · 공유 정보'};
-  // 2026-12-01: 요약형 홈 순서(첫 화면 → 숫자 → 브랜드 → 면 → 메뉴 → 매출 사례 → 창업 모델 → 매장 → 영상 → FAQ → 상담). 홈에 없는 구역은 건너뜀
-  const MENU_ORDER = ['top','numbers','brand-story','noodle','menu-preview','proof','model','franchise-guide','stores','social','partner-logos-section','faq-preview','people','system','turnover','support','news-full','resources-full','final'];
+  // 2026-12-28: 홈 순서(첫 화면 → 숫자 → 숙성면 → 메뉴 → 매장 → 브랜드 → 매출 사례 → 창업 모델 → 창업 안내 → FAQ → 영상 → 협력사 → 상담). site/index.html 의 순서와 같아야 한다. 홈에 없는 구역은 건너뜀
+  const MENU_ORDER = ['top','numbers','noodle','menu-preview','stores','brand-story','proof','model','franchise-guide','faq-preview','social','partner-logos-section','people','system','turnover','support','news-full','resources-full','final'];
   const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
   function resolveLayout(layout, ids) {
     layout = layout && typeof layout === 'object' ? layout : {};
@@ -52,10 +52,10 @@
       while (el && el !== root) { p.unshift(Array.prototype.indexOf.call(el.parentNode.childNodes,el)); el = el.parentNode; }
       return p.join('_');
     }
-    // Add photo slots to all 11 original and repeated store cards, without removing their badges.
-    doc.querySelectorAll('.store-slider-track .news-card').forEach((card,i) => {
-      const thumb = card.querySelector('.news-thumb'); if (!thumb || thumb.querySelector('img')) return;
-      const img = doc.createElement('img'); img.alt = (card.querySelector('.title') || card).textContent.trim() + ' 사진'; img.loading='lazy';
+    // Add photo slots to all 11 store cards, without removing their badges.
+    doc.querySelectorAll('.hm-shop-l .hm-shop').forEach((card,i) => {
+      const thumb = card.querySelector('.k-photo'); if (!thumb || thumb.querySelector('img')) return;
+      const img = doc.createElement('img'); img.alt = (card.querySelector('b') || card).textContent.trim() + ' 사진'; img.loading='lazy';
       img.setAttribute('data-cms', 'home.store.' + (i % 11 + 1) + '.photo'); img.setAttribute('data-cms-type','img');
       img.style.cssText='width:100%;height:100%;object-fit:cover;position:absolute;inset:0;visibility:hidden;';
       thumb.prepend(img);
@@ -108,7 +108,7 @@
           kBtn.dataset.mapType = 'kakao';
           kBtn.dataset.cmsHref = 'store.' + num + '.kakao_map_url';
           kBtn.setAttribute('data-cms-label', labelName + ' 카카오맵');
-          kBtn.textContent = '🗺 카카오맵';
+          kBtn.textContent = '카카오맵';
           actions.append(kBtn);
         }
         if (!actions.querySelector('[data-map-type="tmap"]')) {
@@ -119,7 +119,7 @@
           tBtn.dataset.mapType = 'tmap';
           tBtn.dataset.cmsHref = 'store.' + num + '.tmap_url';
           tBtn.setAttribute('data-cms-label', labelName + ' 티맵');
-          tBtn.textContent = '🧭 티맵';
+          tBtn.textContent = '티맵';
           actions.append(tBtn);
         }
       }
@@ -234,9 +234,6 @@
       const resolved=resolveLayout(layout, sections.map(el=>el.id));
       arrange(sections, resolved.order);
       sections.forEach(el=>el.classList.toggle('home-section-hidden',!!resolved.hidden[el.id]));
-      // Synchronize marquee duplicate cards after edits, preserving their accessibility exclusion.
-      const cards=doc.querySelectorAll('.store-slider-track .news-card');
-      for(let i=11;i<cards.length;i++){cards[i].innerHTML=cards[i%11].innerHTML;cards[i].setAttribute('href',cards[i%11].getAttribute('href'));}
       if(window.HomeFull)HomeFull.rewriteLinks(doc);
       if(window.HomeCopy)HomeCopy.apply(doc,rows);
       if(window.__kinoyaHydrateFiles)window.__kinoyaHydrateFiles();

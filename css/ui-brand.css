@@ -1,0 +1,180 @@
+/* 브랜드스토리(br-) · 키노야의 신념과 경쟁력(nd-) · 우동키노야 사람들(pp-) 본문. 색·글자·여백과 공통 조각은 css/ui-kit.css 에 있다 */
+
+@media (max-width:960px){ :is(#qna,#patent,#roles,#origin) > .container.k-cols > .k-h{ margin-bottom:0 } }
+/* 주소나 탭으로 온 자리: 안쪽 여백이 없는 구역, 제목 아래 목록, 위에 붙는 사진 아래만 따로 맞춘다. 나머지는 공통 규칙 */
+html[lang] main > .br-legacy[id]{ scroll-margin-top:0 } @media (max-width:960px){ html[lang] main #faq{ scroll-margin-top:150px } html[lang] main #numbers{ scroll-margin-top:calc(clamp(210px,33svh,360px) - 40px) } }
+
+
+
+html:root:root body .faq-item.is-open > .faq-a:not([style]){ max-height:none } /* 처음부터 열어 둔 답은 연 뒤에 늘어나지 않게 */
+/* 관리자에서 사진을 비우면 깨진 그림이 보이지 않게 하고, 사진 이름표와 확대 표시도 함께 뺀다 */
+.nd-shot:has(> img[hidden]) figcaption,.br-who:has(img[hidden]),.pp-one:has(img[hidden]) .pp-plus,.nd-no:has(> span:empty){ display:none } .pp-one:has(img[hidden]) .k-photo{ aspect-ratio:4/5 }
+
+/* ── 키노야의 신념과 경쟁력 ─────────────────────────
+   네 단계: 넓은 화면은 왼쪽 사진이 서 있고 오른쪽 글이 지나간다. 960px 이하는 사진이 위에 붙는다.
+   사진 바꾸기와 면 한 가닥은 js/ui-brand.js. 스크립트가 꺼지면 사진 네 장과 글이 모두 그대로 보인다 */
+.nd-shot{ position:relative; margin:0; overflow:hidden; border-radius:var(--k-r-p); background:#e6dfce }
+.nd-shot img{ display:block; width:100%; height:100%; object-fit:cover; object-position:var(--op,50% 50%); transform:scale(var(--z,1)); transform-origin:var(--zo,50% 50%) }
+.nd-shot img[data-cms-type="img"]{ visibility:visible!important; animation:none!important }
+:is(.nd-shot,.br-legacy-p) figcaption{ position:absolute; left:14px; bottom:14px; padding:5px 12px; border-radius:99px; background:rgb(var(--k-night-rgb)/.72); color:#fff; font-size:14px; line-height:1.5 }
+html:not(.k-js) .nd-stage{ display:grid; grid-template-columns:1fr 1fr; gap:8px } html:not(.k-js) .nd-shot{ aspect-ratio:4/3 }
+html.k-js .nd-shot{ position:absolute; inset:0 0 var(--strip,0px) } html.k-js .nd-shot:not(.is-on){ clip-path:inset(100% 0 0) }
+@media (prefers-reduced-motion:no-preference){ html.k-js .nd-shot{ clip-path:inset(0); transition:clip-path .7s var(--k-out) } }
+
+.nd-steps{ margin:0; padding:0; list-style:none }
+html:root:root body .nd-step > h3{ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) }
+.nd-step > .k-t{ max-width:26em; margin-top:8px; color:var(--k-ink) }
+.nd-fact{ margin-top:26px } .nd-fact .k-label{ margin-bottom:10px } .nd-fact .k-num{ white-space:normal; overflow-wrap:anywhere } /* 관리자에서 값을 길게 적으면 다음 줄로 */
+.nd-d{ max-width:30em; margin:14px 0 0; font-size:var(--t-body); line-height:1.7; color:var(--k-ink-2) }
+/* 눈금: 위는 시간(반죽부터 포장까지), 아래는 길이(0~80cm). --p 만큼 채워진다 */
+.nd-scale{ max-width:480px; margin-top:22px } .nd-ends{ display:flex; justify-content:space-between; margin-top:6px; font-size:14px; line-height:1.5; color:var(--k-ink-2); font-variant-numeric:tabular-nums } .nd-ends i{ font-style:normal }
+.nd-bar{ display:block; height:8px; border-radius:4px; background:linear-gradient(var(--k-ai) 0 0) 0 0/calc(var(--p,1)*100%) 100% no-repeat #ddd3bd }
+.nd-strand{ display:block; width:100%; height:24px; overflow:visible; fill:none; stroke:var(--k-ai); stroke-width:2; stroke-linecap:round; clip-path:inset(-4px calc((1 - var(--p,1))*100%) -4px 0) } .nd-strand path{ vector-effect:non-scaling-stroke }
+.nd-ticks{ display:block; height:11px; margin-top:2px; border-top:1px solid var(--k-ink); background:linear-gradient(90deg,var(--k-ink) 1px,transparent 0) 0 0/calc((100% - 1px)/8) 100% }
+.is-ruler .nd-ends i{ display:flex; justify-content:center; width:0; white-space:nowrap } .is-ruler .nd-ends i:first-child{ justify-content:flex-start } .is-ruler .nd-ends i:last-child{ justify-content:flex-end }
+.nd-cook{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:6px; margin:22px 0 0; padding:0; list-style:none } .nd-cook .k-shot{ --ar:1/1 } .nd-cook .k-shot::before,.nd-cook .k-shot::after{ display:none } .nd-cook span{ display:block; margin-top:6px; font-size:14px; font-weight:500; line-height:1.5; letter-spacing:-.04em; color:var(--k-ink); white-space:nowrap } @media (max-width:350px){ .nd-cook span{ font-size:13px } }
+/* 면 한 가닥 */
+.nd-line{ position:absolute; overflow:visible; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none } .nd-line .is-bed{ stroke:#d9cfb8 } .nd-line .is-ink{ stroke:var(--k-ai) }
+
+@media (min-width:961px){
+  .nd-cols{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px }
+  .nd-h{ grid-column:8/-1; margin-bottom:clamp(48px,5vw,72px) }
+  .nd-stage{ grid-column:1/7; grid-row:1/span 2; align-self:start } html.k-js .nd-stage{ position:sticky; top:96px; height:min(640px,calc(100vh - 136px)) }
+  .nd-walk{ position:relative; grid-column:7/-1; padding-left:calc((100% - 120px)/6 + 24px) }
+  .nd-step:not(:last-child){ min-height:min(48vh,408px); padding-bottom:48px }
+  .nd-line.is-down{ left:0; top:0; width:calc((100% - 120px)/6 + 24px); height:100% } .nd-line.is-down .is-ink{ clip-path:inset(-4px -20px calc(100% - var(--tip,100%)) -20px) }
+  .nd-line.is-flat{ display:none }
+}
+@media (max-width:960px){
+  .nd-h{ margin-bottom:26px }
+  html.k-js .nd-stage{ --strip:26px; position:sticky; top:0; z-index:5; height:calc(clamp(210px,33svh,360px) + var(--strip)); margin-inline:calc(-1*var(--k-gut)); background:var(--k-cloth) }
+  html.k-js .nd-shot{ border-radius:0 } .nd-shot img{ object-position:var(--mop,var(--op,50% 50%)); transform:scale(var(--mz,var(--z,1))); transform-origin:var(--mzo,var(--zo,50% 50%)) } .nd-shot figcaption{ left:var(--k-gut) }
+  .nd-walk{ padding-top:20px } .nd-step:not(:last-child){ min-height:290px; padding-bottom:52px }
+  html:root main .nd-walk button{ scroll-margin-top:calc(clamp(210px,33svh,360px) + 44px) } /* 탭 키로 옮겨 갈 때 위에 붙은 사진에 가리지 않게 */
+  .nd-line.is-down{ display:none }
+  .nd-line.is-flat{ left:0; bottom:4px; width:100%; height:18px } .nd-line.is-flat .is-ink{ clip-path:inset(-4px calc((1 - var(--p,1))*100%) -4px 0) }
+}
+@media (min-width:600px) and (max-width:960px) and (max-height:500px){ /* 옆으로 눕힌 휴대폰: 위에 붙으면 글 자리가 좁아 사진을 왼쪽에 세운다 */
+  .nd-cols{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:32px } .nd-h{ grid-column:1/-1 } .nd-walk{ padding-top:0 }
+  html.k-js .nd-stage{ top:76px; align-self:start; height:calc(100vh - 156px); margin-inline:0 } html.k-js .nd-shot{ border-radius:var(--k-r-p) } .nd-shot figcaption{ left:14px }
+  html[lang] main #numbers{ scroll-margin-top:16px } html:root main .nd-walk button{ scroll-margin-top:84px }
+}
+
+@media (min-width:901px) and (max-width:1100px){ .br-story{ padding-right:14px } .nd-scale{ margin-right:14px } } /* 오른쪽에 떠 있는 단추에 글 끝이 닿지 않게 */
+
+/* 본사와 매장이 하는 일 */
+.nd-tech-h.is-top{ align-items:start; margin-bottom:0 } .nd-tech-h:not(.is-top){ align-items:end } .nd-tech-h .k-t.is-lead + .k-t{ margin-top:10px } html[lang="en"] .nd-tech-h .is-lead br{ display:none } @media (max-width:640px){ html[lang="en"] .nd-tech-h h2 br{ display:none } }
+.nd-tech-h{ gap:12px 24px; margin-bottom:clamp(32px,4vw,56px) } html:root:root body .nd-tech-h h2{ margin:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:inherit }
+.nd-flow{ --ln:calc(var(--t-h3)*1.45 + 138px); display:grid; grid-template-columns:minmax(0,1fr) clamp(76px,8vw,112px) minmax(0,1fr) } .nd-flow-g{ min-width:0 }
+html:root:root body .nd-flow h3{ margin:0 0 28px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:#fff }
+.nd-flow ol{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; list-style:none } .nd-flow li{ position:relative }
+.nd-flow svg{ display:block; width:88px; height:88px; margin-left:-8px; fill:none; stroke:var(--k-cream); stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round }
+.nd-flow b{ display:block; margin-top:44px; padding-right:10px; font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.02em; color:#fff }
+.nd-flow :is(li,.nd-flow-x)::before{ content:""; position:absolute; left:0; right:0; top:110px; height:2px; background:var(--k-cream); transform-origin:0 50% } .nd-flow li::after{ content:""; position:absolute; left:30px; top:105px; width:12px; height:12px; border-radius:50%; background:var(--k-night-2); box-shadow:inset 0 0 0 2px var(--k-cream) }
+.nd-flow-x{ position:relative; margin:0 } .nd-flow .nd-flow-x::before{ top:var(--ln) } .nd-flow-x::after{ content:""; position:absolute; right:16px; top:calc(var(--ln) - 4px); width:10px; height:10px; border:solid var(--k-cream); border-width:2px 2px 0 0; transform:rotate(45deg) }
+.nd-flow-x span{ position:absolute; left:0; right:0; top:calc(var(--ln) - 38px); text-align:center; font-size:15px; font-weight:600; line-height:1.5; color:var(--k-cream) }
+@media (min-width:761px) and (prefers-reduced-motion:no-preference){ /* 본사에서 매장 쪽으로 한 번 이어진다 */
+  html.k-js .nd-flow:not(.is-seen) :is(li,.nd-flow-x)::before{ transform:scaleX(0) } .nd-flow :is(li,.nd-flow-x)::before{ transition:transform .2s linear }
+  .nd-flow li:nth-child(2)::before{ transition-delay:.2s } .nd-flow li:nth-child(3)::before{ transition-delay:.4s } .nd-flow .nd-flow-x::before{ transition-delay:.6s }
+  .nd-flow-x + .nd-flow-g li::before{ transition-delay:.8s } .nd-flow-x + .nd-flow-g li:nth-child(2)::before{ transition-delay:1s } .nd-flow-x + .nd-flow-g li:nth-child(3)::before{ transition:transform .3s var(--k-out) 1.2s }
+}
+@media (max-width:760px){ /* 휴대폰: 본사 줄, 공급, 매장 줄 순서로 쌓는다 */
+  .nd-flow{ --ln:0px; display:block } html:root:root body .nd-flow h3{ margin-bottom:14px }
+  .nd-flow svg{ width:68px; height:68px; margin-left:-6px } .nd-flow b{ margin-top:32px; font-size:16px; line-height:1.45 }
+  .nd-flow .nd-flow-g li::before{ top:81px } .nd-flow .nd-flow-g li::after{ left:22px; top:76px } .nd-flow .nd-flow-g li:last-child::before{ right:26px }
+  .nd-flow-x{ --x:calc(200%/3 + 27px); height:58px; margin:14px 0 6px } .nd-flow .nd-flow-x::before{ left:var(--x); right:auto; top:0; width:2px; height:56px } .nd-flow-x::after{ left:calc(var(--x) - 4px); right:auto; top:45px; transform:rotate(135deg) } .nd-flow-x span{ left:calc(var(--x) + 18px); right:auto; top:16px }
+}
+.nd-patent .k-term{ position:relative } .nd-patent .k-term::before{ content:""; position:absolute; inset:-9px -8px } /* 손가락으로 누르기 좋게 자리만 넓힌다 */
+.nd-tech .k-note{ margin-top:clamp(24px,2.4vw,34px) }
+
+/* 특허출원 */
+.nd-patent{ margin-top:clamp(36px,4.2vw,60px); padding-top:clamp(32px,3.4vw,48px); border-top:1px solid var(--k-line-on) } html:root:root body .nd-patent h3{ margin:0 0 10px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:#fff }
+.nd-pt{ margin:0 } .nd-pt > div{ display:grid; grid-template-columns:minmax(140px,.3fr) 1fr; gap:4px 24px; padding:20px 0; border-bottom:1px solid var(--k-line-on) } .nd-pt > div:first-child{ padding-top:0 }
+.nd-pt :is(dt,dd){ margin:0; font-size:var(--t-body); line-height:1.65 } .nd-pt dt{ color:var(--k-on-2) } .nd-pt dd strong{ display:block; font-weight:600; color:#fff } .nd-no{ display:block; margin-top:2px; font-size:var(--t-small); color:#fff } .nd-no i{ margin-right:12px; font-style:normal; color:var(--k-on-2) }
+@media (max-width:640px){ .nd-pt > div{ grid-template-columns:minmax(0,1fr) } }
+
+/* ── 브랜드스토리 ───────────────────────────────
+   긴 이야기는 세 부분으로 나누고 세 번째 문단 뒤를 접어 둔다. 접는 것은 js/ui-brand.js 가 하므로 스크립트가 꺼지면 모두 펼쳐져 있다 */
+@media (min-width:761px){ .page-header.has-hem .ph-photo img{ --py:1% } } /* 붉은 옛 간판이 위에서 잘리지 않게 */
+.br-side{ margin-bottom:0 } .br-side > .br-who{ margin-top:28px } .br-who img[data-cms-type="img"]{ visibility:visible!important; animation:none!important }
+.br-story > h3,html:root:root body .br-story h3{ margin:0 0 12px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) }
+html:root:root body .br-story h3:not(:first-child),html:root:root body .br-more > h3{ margin-top:44px }
+.br-story .k-t{ color:var(--k-ink) } .br-more > p{ max-width:36em; margin:0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink) } .br-more > p + p{ margin-top:1em } .br-more b{ font-weight:700 }
+/* 스크립트가 켜지기 전부터 접힌 모양으로 그려, 연 뒤에 아래 구역이 밀리지 않게 한다. 58px 는 뒤이어 붙는 단추 자리. 스크립트를 못 받으면 4초 뒤에 글을 편다 */
+html.k-js #br-more:not([data-on]){ padding-bottom:58px } @keyframes br-open{ to{ height:auto; margin-top:1em; visibility:visible } }
+html.k-js:root:root body #br-more:not([data-on]) > p:nth-of-type(n+3),html.k-js:root:root body #br-more:not([data-on]) > p:nth-of-type(n+3) ~ *{ height:0; margin:0; overflow:hidden; visibility:hidden; animation:br-open 1ms 4s forwards }
+.br-more > .br-in{ margin:32px 0 0 } .br-more > [hidden]{ margin:0!important; padding:0 } .br-more-b{ margin-top:14px } .br-more-b::after{ -webkit-mask-image:var(--k-chev); mask-image:var(--k-chev) } .br-more-b:hover::after{ transform:translateY(3px) } .br-more-b[aria-expanded="true"]::after{ transform:rotate(180deg) }
+/* 연표: 문을 연 날, 6개월, 1년이 같은 간격이고 선은 그 뒤로 이어진다 */
+.br-line{ margin-top:clamp(32px,3.6vw,48px) } .br-line ol{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0; padding:0; list-style:none } .br-line li{ position:relative; padding:30px 16px 0 0 } .br-line li:last-child{ padding-right:0 }
+.br-line li::before{ content:""; position:absolute; left:0; right:0; top:6px; height:2px; background:var(--k-ai); transform-origin:0 50% } .br-line li::after{ content:""; position:absolute; left:0; top:0; width:14px; height:14px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 2px var(--k-ai) } .br-line li:last-child::after{ background:var(--k-ai) }
+.br-line strong{ display:block; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink); font-variant-numeric:tabular-nums }
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  html.k-js .br-line:not(.is-seen) li::before{ transform:scaleX(0) } .br-line li::before{ transition:transform .3s linear } .br-line li:nth-child(2)::before{ transition-delay:.3s } .br-line li:nth-child(3)::before{ transition:transform .5s var(--k-out) .6s }
+}
+@media (max-width:900px){
+  .br-line ol{ display:block } .br-line li{ padding:0 0 22px 34px } .br-line li:last-child{ padding-bottom:0 }
+  .br-line li::before{ left:6px; right:auto; top:12px; bottom:-8px; width:2px; height:auto } .br-line li:last-child::before{ display:none } .br-line li::after{ top:5px }
+}
+/* 브랜드 원칙 */
+.br-oath .k-cols{ align-items:center } html:root:root body .br-oath h2{ margin:0; font-size:var(--t-turn); font-weight:800; line-height:1.3; letter-spacing:-.04em; color:#fff } .br-oath .k-t.is-lead{ margin-top:22px } .br-oath .k-t.is-lead + .k-t{ margin-top:6px } .br-oath .k-link{ margin-top:18px }
+.br-facts{ margin:0 } .br-facts > div{ padding:18px 0; border-bottom:1px solid var(--k-line-on) } .br-facts > div:first-child{ border-top:1px solid var(--k-line-on) } .br-facts :is(dt,dd){ margin:0 } .br-facts dt{ font-size:var(--t-label); font-weight:600; line-height:1.5; color:var(--k-on-2) }
+.br-facts strong{ display:block; margin:2px 0 4px; font-size:clamp(26px,2.4vw,34px); font-weight:800; line-height:1.2; letter-spacing:-.04em; color:#fff; font-variant-numeric:tabular-nums } .br-facts > div:nth-child(2) strong{ color:var(--k-gold) } .br-facts dd > span{ display:block; font-size:var(--t-small); line-height:1.6; color:var(--k-on-2) }
+@media (min-width:721px) and (max-width:960px){ .br-origin > .k-cols{ grid-template-columns:minmax(0,5fr) minmax(0,8fr); column-gap:32px } } /* 태블릿: 넓은 화면처럼 제목과 사진은 왼쪽, 이야기는 오른쪽 */
+@media (min-width:641px) and (max-width:720px){ /* 작은 원본 사진이 화면 폭으로 늘어나지 않게 제목 옆에 둔다 */
+  .br-side{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,340px); gap:24px; align-items:start; max-width:none } .br-side > .br-who{ margin-top:0 } .br-who .k-photo{ --ar:4/3!important; --op:50% 14%!important }
+}
+@media (min-width:641px) and (max-width:960px){
+  .br-facts{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 24px; margin-top:12px } .br-facts > div,.br-facts > div:first-child{ border:0; border-top:1px solid var(--k-line-on) }
+}
+@media (max-width:640px){ /* 휴대폰: 숫자는 왼쪽, 이름과 설명은 오른쪽 */
+  .br-who .k-photo{ --ar:4/3!important; --op:50% 14%!important }
+  :is(.br-oath,.nd-tech) .k-t.is-lead br{ display:none } html[lang="en"] .br-facts strong{ min-width:146px }
+  .br-oath .br-facts{ margin-top:8px } .br-facts > div{ display:grid; grid-template-columns:fit-content(56%) minmax(0,1fr); align-items:start; padding:16px 0 } .br-facts dd{ display:contents } .br-facts dt{ grid-column:2; line-height:1.4 } .br-facts strong{ grid-area:1/1/3/2; min-width:112px; margin:0; padding-right:12px; line-height:1.1; overflow-wrap:anywhere } .br-facts dd > span{ grid-column:2; line-height:1.55 }
+}
+/* 앞으로의 목표: 사진은 화면 왼쪽 끝까지, 글은 오른쪽 */
+.br-legacy{ display:grid; grid-template-columns:minmax(0,58fr) minmax(0,42fr); min-height:clamp(480px,43vw,640px); background:var(--k-cloth); color:var(--k-ink) } .br-legacy-p{ position:relative; margin:0 } .br-legacy-p img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:22% 42% }
+.br-legacy-t{ align-self:center; padding:var(--s-m) var(--k-edge) var(--s-m) clamp(36px,5vw,84px) } html:root:root body .br-legacy h2{ margin:0 0 16px; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:var(--k-ink) } .br-links{ display:grid; justify-items:start; margin:20px 0 0 } @media (max-width:360px){ .br-links{ row-gap:10px } } .br-legacy .k-link{ color:var(--k-wood) }
+@media (max-width:860px){ .br-legacy{ display:block; min-height:0 } .br-legacy-p img{ position:static; height:auto; aspect-ratio:4/3 } .br-legacy-t{ padding:30px var(--k-gut) 40px } }
+
+/* ── 우동키노야 사람들 ───────────────────────────
+   넓은 화면에서 경영진은 사진 옆에, 전문가 네 사람은 사진 아래에 소개를 둔다. 960px 이하는 모두 사진 옆이다.
+   누르면 큰 사진과 소개가 창으로 열린다(js/ui-brand.js) */
+.pp-top{ margin-bottom:clamp(32px,4.4vw,60px) } html:root:root body .pp-top h2{ margin:0; font-size:var(--t-turn); font-weight:800; line-height:1.3; letter-spacing:-.04em; color:var(--k-ink) } .pp-top .k-t{ max-width:34em } .pp-top .k-t + .k-t{ margin-top:10px } .pp-top .pp-word{ color:var(--k-ink); font-weight:600 }
+.pp-set{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,3.4vw,40px) 24px } .pp-set + .pp-set{ margin-top:clamp(40px,4.6vw,68px) }
+html:root:root body .pp-set > h3{ grid-column:1/-1; margin:0 0 calc(20px - clamp(28px,3.4vw,40px)); padding-top:14px; border-top:1px solid var(--k-ink); font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) }
+.pp-one{ position:relative; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:auto auto auto 1fr; column-gap:24px } .pp-one > :is(h4,p){ grid-column:2 } .pp-one .k-photo{ --ar:4/5; grid-area:1/1/5/2; align-self:start }
+@media (min-width:961px){
+  .pp-set.is-lead .pp-one{ grid-template-rows:1fr auto auto auto } .pp-set.is-lead h4{ align-self:end } html:root:root body .pp-set.is-lead h4{ font-size:var(--t-h2) } .pp-set.is-lead .pp-role{ font-size:var(--t-body) }
+  .pp-set:not(.is-lead){ grid-template-columns:repeat(4,minmax(0,1fr)) } .pp-set:not(.is-lead) .pp-one{ display:block } .pp-set:not(.is-lead) .k-photo{ margin-bottom:16px }
+}
+.pp-one .k-photo img{ transform:scale(var(--z,1)); transform-origin:var(--zo,50% 40%); transition:transform .6s var(--k-out) } .pp-one .k-photo img[data-cms-type="img"]{ visibility:visible!important; animation:none!important }
+html:root:root body .pp-one h4{ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em; color:var(--k-ink) } .pp-one p{ margin:0 } .pp-role{ font-size:var(--t-small); font-weight:600; line-height:1.6; color:var(--k-ink) } .pp-one .pp-d{ max-width:24em; margin-top:8px; font-size:var(--t-body); line-height:1.65; color:var(--k-ink-2) }
+.pp-cat{ font-size:var(--t-small); color:var(--k-ink-3) } html.k-js .pp-cat{ display:none } /* 분야 이름은 창 안의 고르는 단추에 쓴다 */
+.pp-open{ position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:var(--k-r-p); background:none; cursor:pointer; -webkit-tap-highlight-color:transparent } .pp-open:focus-visible{ outline:3px solid var(--k-ai-2); outline-offset:4px }
+.pp-one .pp-plus{ position:absolute; right:12px; bottom:12px; display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:rgb(var(--k-night-rgb)/.72); color:#fff; transition:background-color .2s } .pp-plus .k-i{ width:20px; height:20px }
+@media (hover:hover){ .pp-one:hover .k-photo img{ transform:scale(calc(var(--z,1)*1.03)) } .pp-one:hover .pp-plus{ background:var(--k-ai) } }
+.pp-team .k-note{ margin-top:clamp(28px,3vw,40px) }
+@media (min-width:641px) and (max-width:960px){ .pp-one{ grid-template-columns:minmax(0,5fr) minmax(0,7fr); column-gap:18px } }
+@media (max-width:640px){
+  .pp-set{ display:block } html:root:root body .pp-set > h3{ margin:0; padding:14px 0 0 } .pp-set + .pp-set{ margin-top:34px }
+  .pp-one{ grid-template-columns:112px minmax(0,1fr); column-gap:18px; padding:18px 0; border-bottom:1px solid var(--k-line) } .pp-one:last-child{ border-bottom:0 }
+  html:root:root body .pp-one h4{ padding-top:4px } .pp-one .pp-d{ margin-top:6px; font-size:var(--t-small); line-height:1.6 } .pp-one .pp-plus{ right:6px; bottom:6px; width:28px; height:28px; border-radius:12px } .pp-plus .k-i{ width:16px; height:16px }
+  .pp-team .k-note{ margin-top:20px }
+}
+/* 창: 왼쪽 큰 사진, 오른쪽 소개와 여섯 사람 고르기 */
+.pp-dlg .k-dlg-in{ --w:880px } .pp-dlg .k-dlg-h{ position:absolute; right:10px; top:10px; z-index:3; min-height:0; padding:0 } .pp-dlg .k-dlg-b{ padding:0 }
+.pp-v{ display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr) } .pp-v-p{ position:relative; overflow:hidden; aspect-ratio:4/5; background:var(--k-mist-2); touch-action:pan-y } .pp-v-p img{ position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; object-position:50% 20% }
+.pp-v-n{ position:absolute; right:14px; bottom:14px; z-index:2; display:flex; gap:6px } .pp-v-n button{ display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:12px; background:rgb(var(--k-night-rgb)/.72); color:#fff; cursor:pointer; transition:background-color .2s,transform .16s var(--k-out) } .pp-v-n .k-i{ width:22px; height:22px } .pp-v-n button:active{ transform:scale(.96) } @media (hover:hover){ .pp-v-n button:hover{ background:var(--k-ai) } }
+.pp-v-t{ display:flex; flex-direction:column; justify-content:space-between; gap:28px; min-width:0; padding:60px 36px 32px } .pp-v-t h2{ margin:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em } .pp-v-t .pp-role{ margin:2px 0 0; font-size:var(--t-body) } .pp-v-t .pp-d{ margin:18px 0 0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink) }
+.pp-pick{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; padding-top:20px; border-top:1px solid var(--k-line) } .pp-pick button{ padding:0; border:0; background:none; color:var(--k-ink-3); font:500 14px/1.5 var(--font); letter-spacing:-.03em; cursor:pointer }
+.pp-pick span{ display:block; margin-bottom:6px; border-radius:var(--k-r-p); overflow:hidden; box-shadow:0 0 0 0 var(--k-ai); transition:box-shadow .2s } .pp-pick img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; opacity:.62; transition:opacity .2s } .pp-pick [aria-current="true"]{ color:var(--k-ai); font-weight:700 } .pp-pick [aria-current="true"] span{ box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k-ai) } .pp-pick [aria-current="true"] img{ opacity:1 } @media (hover:hover){ .pp-pick button:hover img{ opacity:1 } }
+@media (max-width:640px){
+  .pp-dlg .k-dlg-h{ inset:0 0 auto; padding:24px 10px 8px; justify-content:flex-end } .pp-dlg .k-x{ background:rgb(255 255 255/.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--k-ink) } .pp-v-t{ flex:none; gap:20px; padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px)) } .pp-v-t .pp-d{ margin-top:12px; min-height:5.2em }
+  .pp-v{ display:flex; flex-direction:column; max-height:calc(min(88dvh,100dvh - 40px) - 16px) } .pp-v-p{ flex:0 1 auto; aspect-ratio:auto; height:min(104vw,44svh); min-height:170px } /* 화면이 낮으면 사진이 줄어 아래 고르는 단추까지 한눈에 들어온다 */
+}
+@media (max-width:640px) and (max-height:600px){ .pp-v-t{ gap:12px; padding-block:14px 14px } .pp-pick{ padding-top:14px } .pp-pick img{ aspect-ratio:1/1; object-position:50% 20% } }
+@media (min-width:641px) and (max-height:600px){ .pp-v-p{ aspect-ratio:auto } .pp-v-t{ gap:16px; padding:24px 20px 20px 24px } .pp-pick{ padding-top:14px } } /* 옆으로 눕힌 휴대폰 */
+/* 본사 조직이 맡은 일 */
+.pp-roles ul{ margin:0; padding:0; list-style:none } .pp-roles li{ display:grid; grid-template-columns:minmax(min-content,5fr) minmax(0,9fr); gap:6px 24px; padding:24px 0; border-top:1px solid #d9cfb8 } .pp-roles li:last-child{ border-bottom:1px solid #d9cfb8 } .pp-roles li:first-child{ border-top-color:var(--k-ink) }
+html:root:root body .pp-roles li :is(h2,h3){ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) } .pp-roles li p{ margin:0; font-size:var(--t-body); line-height:1.7; color:var(--k-ink-2) } .pp-roles .k-note{ margin-top:20px }
+@media (max-width:640px){ .pp-roles li{ display:block; padding:18px 0 } .pp-roles li p{ margin-top:4px } }

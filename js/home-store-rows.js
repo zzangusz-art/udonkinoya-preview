@@ -91,7 +91,7 @@
       bar.append(heading);
       const hint = doc.createElement('p');
       hint.className = 'home-store-hint';
-      hint.textContent = (code === 'nationwide' ? '경기 · 인천 · 충청 · 대구 · 부산 · 제주 | ' : '') + '좌우로 넘겨보세요. 자동으로 이동하며, 끝에서 반대 방향으로 돌아옵니다.';
+      hint.textContent = (code === 'nationwide' ? '경기 · 인천 · 충청 · 대구 · 부산 · 제주 | ' : '') + '좌우로 넘겨 볼 수 있습니다.';
       bar.after(hint);
     });
     window.HomeCopy?.refresh(doc);

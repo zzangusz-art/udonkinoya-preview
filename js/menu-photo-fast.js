@@ -37,6 +37,8 @@
     return template.innerHTML;
   }
   function warmPhotos(rows) {
+    // 메뉴 쪽은 사진 칸이 화면에 가까워졌을 때 받는다(css/ui-menu.css 의 content-visibility). 여기서 16장을 한꺼번에 받지 않는다
+    if (/\/menu\/?$/.test(location.pathname) && window.CSS && CSS.supports('content-visibility', 'auto')) return;
     // 2026-12-21 메뉴 쪽이 아니면(메인 등) 첫 화면을 다 받은 뒤에 미리 받는다 — 첫 화면 사진·로고와 다투지 않게
     if (!/\/menu\/?$/.test(location.pathname) && document.readyState !== 'complete') { window.addEventListener('load', () => warmPhotos(rows), {once: true}); return; }
     Object.keys(rows).forEach(key => {

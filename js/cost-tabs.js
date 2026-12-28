@@ -1,75 +1,49 @@
-/* 창업비용 쪽: 네 가지 창업 유형을 골라 보는 탭 (2026-12-24)
- * 스크립트가 없으면 네 묶음이 지금처럼 위에서 아래로 모두 보인다. 글은 하나도 지우지 않는다.
- * 다른 쪽에서 #concept-2030 처럼 들어오면 그 유형을 열고, 브라우저 찾기(Ctrl+F)로 찾은 글이 닫힌 묶음에 있으면 그 묶음을 연다. */
+/* 창업비용(2026-12-28): 위쪽 비용 도우미의 단추를 이름과 금액이 함께 보이는 탭으로 다듬고, 고른 모델의 내역 열기와 복사를 더한다.
+ * 도우미의 금액·상담 연결은 js/lead-kit.js 가 맡는다. 탭에 적는 금액은 아래 아코디언에 있는 글을 그대로 가져온다.
+ * 스크립트가 없으면 금액 목록과 아코디언이 그대로 보인다. */
 (function () {
   'use strict';
-  var box = document.querySelector('.cost-concept-tabs');
-  if (!box) return;
-  var tabs = Array.prototype.slice.call(box.querySelectorAll('a[href^="#"]'));
-  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('href').slice(1)); });
-  if (tabs.length < 2 || panels.some(function (p) { return !p; })) return;
-  var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var now = -1;
-
-  box.setAttribute('role', 'tablist');
-  box.classList.add('is-tabs');
-  tabs.forEach(function (t, i) {
-    t.id = t.id || 'cost-tab-' + (i + 1);
-    t.setAttribute('role', 'tab');
-    t.setAttribute('aria-controls', panels[i].id);
-    panels[i].setAttribute('role', 'tabpanel');
-    panels[i].setAttribute('aria-labelledby', t.id);
-    panels[i].classList.add('is-tab-panel');
-    panels[i].addEventListener('beforematch', function () { open(i); });
-    t.addEventListener('click', function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      e.preventDefault();
-      open(i, true);
+  var D = document, TO = { compact: 'concept-10', std30: 'concept-2030', renewal: 'concept-renewal', conversion: 'renewal' };
+  function run() {
+    var K = window.KUI, host = D.querySelector('.fc-calc [data-cost-helper]'), row = host && host.querySelector('.lk-models'), out = host && host.querySelector('.lk-result');
+    if (!K || !row || !out || row.dataset.fc) return; row.dataset.fc = '1';
+    var block = function (k) { return D.getElementById(TO[k]); };
+    // 아래 접는 줄에 적힌 금액. 관리자에서 고치면 그 값이 된다. '30평형'은 이름에 이미 있어 뺀다
+    var val = function (k) {
+      var d = block(k), v = d && d.querySelector('.is-val'); if (!v) return null;
+      var c = v.cloneNode(true); c.querySelectorAll('i').forEach(function (i) { i.remove(); }); c.querySelectorAll('[data-cms]').forEach(function (e) { e.removeAttribute('data-cms'); });
+      return c;
+    };
+    row.querySelectorAll('.lk-model').forEach(function (b) {
+      var c = val(b.dataset.k); if (!c) return;
+      b.dataset.name = b.textContent.trim();
+      b.innerHTML = '<b>' + b.innerHTML.replace(/^([^(]+)\(([^)]+)\)$/, '$1 <small>$2</small>').replace(/\)(?=[가-힣])/g, ')\u2060') + '</b><strong>' + c.innerHTML.trim() + '</strong>'; // 괄호 안 조건은 작게
     });
-  });
-  box.addEventListener('keydown', function (e) {
-    var to = { ArrowRight: now + 1, ArrowDown: now + 1, ArrowLeft: now - 1, ArrowUp: now - 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (to === undefined) { if (e.key === ' ') { e.preventDefault(); } return; }
-    e.preventDefault();
-    to = (to + tabs.length) % tabs.length;
-    open(to, true);
-    tabs[to].focus();
-  });
-
-  function open(i, remember) {
-    if (i !== now) {
-      now = i;
-      tabs.forEach(function (t, k) {
-        t.setAttribute('aria-selected', String(k === i));
-        t.tabIndex = k === i ? 0 : -1;
-        if (k === i) { panels[k].removeAttribute('hidden'); panels[k].style.opacity = ''; panels[k].style.transform = ''; }
-        else panels[k].setAttribute('hidden', 'until-found');
-      });
+    K.ink(row, { on: '.is-on' });
+    var acts = K.one('<div class="fc-calc-a"><button type="button" class="k-btn is-line">금액과 조건 복사</button><a class="k-link" href="#concept-10">항목별 내역 보기</a></div>'); out.after(acts);
+    var copy = acts.firstElementChild, link = acts.lastElementChild, txt = function (s) { var e = host.querySelector(s); return e ? e.textContent.trim() : ''; };
+    function sync() {
+      var on = row.querySelector('.is-on'), a = out.querySelector('.lk-amt'); if (!on || !a) return;
+      link.href = '#' + TO[on.dataset.k];
+      var c = val(on.dataset.k); if (c) a.textContent = c.textContent.replace(/\s+/g, ' ').trim();
+      a.innerHTML = a.innerHTML.replace(/^(약 )/, '<small>$1</small>').replace(/( 전후| 사례)$/, '<small>$1</small>'); // 앞뒤 말은 작게
+      var i = out.querySelector('.lk-inc'); if (i) i.innerHTML = i.innerHTML.replace(/(\([^()]*\))$/, '<span class="nb">$1</span>'); // 괄호 안은 줄 가운데에서 갈라지지 않게
     }
-    if (remember && history.replaceState) history.replaceState(null, '', '#' + panels[i].id);
+    new MutationObserver(sync).observe(out, { childList: true }); sync();
+    ['kinoya:cms-cached', 'kinoya:cms-ready'].forEach(function (n) { D.addEventListener(n, function () { // 관리자 값이 들어온 뒤
+      row.querySelectorAll('.lk-model').forEach(function (b) { var s = b.querySelector('strong'), c = val(b.dataset.k); if (s && c) s.innerHTML = c.innerHTML.trim(); }); sync();
+    }); });
+    copy.addEventListener('click', function () {
+      K.copy(['우동키노야 창업비용 참고 금액', row.querySelector('.is-on').dataset.name + ': ' + txt('.lk-amt'), txt('.lk-inc'), txt('.lk-note'), txt('.lk-sub'), '상담 1551-8748', location.href.split('#')[0]].filter(Boolean).join('\n'), '금액과 조건을 복사했습니다');
+    });
+    // 고른 모델은 방문 기록에 남겨, 새로 고치거나 뒤로 와도 그대로 보인다(되살린 것은 통계에 세지 않는다)
+    row.addEventListener('click', function (e) { var b = e.target.closest('.lk-model'); if (b) try { history.replaceState(Object.assign({}, history.state, { fcCost: b.dataset.k }), ''); } catch (x) {} });
+    var last = history.state && history.state.fcCost, was = last && [].filter.call(row.querySelectorAll('.lk-model:not(.is-on)'), function (b) { return b.dataset.k === last; })[0];
+    if (was) { row.dataset.quiet = '1'; was.click(); delete row.dataset.quiet; }
+    // 이미 그 주소에 와 있을 때 다시 눌러도 닫힌 내역이 열리게
+    link.addEventListener('click', function () { var d = D.getElementById(link.hash.slice(1)); if (d) d.open = true; });
   }
-  function indexOf(hash) { return panels.findIndex(function (p) { return '#' + p.id === hash; }); }
-  function go(hash, smooth) { // 탭 줄이 화면 위쪽에 오게 옮긴다
-    var i = indexOf(hash);
-    if (i < 0) return false;
-    open(i);
-    box.scrollIntoView({ behavior: smooth && !calm ? 'smooth' : 'auto', block: 'start' });
-    return true;
-  }
-  // 본문 안의 '업종전환 안내 보기' 같은 링크
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href^="#"]');
-    if (!a || box.contains(a) || indexOf(a.getAttribute('href')) < 0) return;
-    e.preventDefault();
-    history.pushState(null, '', a.getAttribute('href'));
-    go(a.getAttribute('href'), true);
-  });
-  window.addEventListener('hashchange', function () { go(location.hash, true); });
-
-  var first = indexOf(location.hash);
-  open(first < 0 ? 0 : first);
-  if (first >= 0) { // 앞쪽 내용이 다 놓인 뒤 한 번 더 맞춘다
-    go(location.hash);
-    window.addEventListener('load', function () { setTimeout(function () { go(location.hash); }, 60); });
-  }
+  // 도우미는 DOMContentLoaded 에서 그려지므로 그 다음 차례에 다듬는다
+  function next() { setTimeout(run, 0); }
+  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', next); else next();
 })();

@@ -1,0 +1,311 @@
+/* 메뉴 · 창업 상담 · 창업 FAQ 화면 (2026-12-28). js/ui-menu.js 와 함께 쓴다. 색·글자·모서리 값은 css/ui-kit.css 의 변수를 쓴다
+   1) 메뉴 목록  2) 메뉴 창 */
+
+/* ── 1) 메뉴 목록 ───────────────────────────────── */
+html:root:root:root body .mn{ padding:0; background:#fff; color:var(--k-ink) }
+html:root:root:root body .mn .menu-catalog{ display:block; min-width:0 }
+html:root:root:root body .mn-c{ margin:0; padding:clamp(48px,5.4vw,76px) 0 0; border:0; background:none; scroll-margin-top:0 }
+html:root:root:root body .mn-h{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; margin:0 0 28px }
+html:root:root:root body .mn-h h3{ margin:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:var(--k-ink) }
+html:root:root:root body .mn-h p{ margin:0; font-size:var(--t-body); line-height:1.6; color:var(--k-ink-2); opacity:1 }
+
+html:root:root:root body .mn-card{ position:relative; display:flex; flex-direction:column; min-width:0; margin:0; padding:0; border:0!important; border-radius:0!important; background:none!important; box-shadow:none; overflow:visible; transform:none; transition:transform .08s }
+html:root:root:root body .mn-ph{ position:relative; overflow:hidden; border-radius:var(--k-r-p); background:var(--k-cloth) }
+html:root:root:root body .mn-ph::after{ content:""; position:absolute; inset:0; z-index:1; border-radius:inherit; box-shadow:inset 0 0 0 1px rgb(0 0 0/.1); pointer-events:none }
+html:root:root:root body .mn .menu-catalog-photo{ display:block; aspect-ratio:4/3; margin:0; border:0; border-radius:0!important; background-color:var(--k-cloth); background-position:center; background-size:cover; visibility:visible!important; animation:none!important; transform:none; transition:transform .5s var(--k-out) }
+html:root:root:root body .mn .menu-catalog-body{ padding:0; background:none }
+html:root:root:root body .mn-card h4{ margin:0; font-size:19px; font-weight:600; line-height:1.45; letter-spacing:-.025em; color:var(--k-ink); transition:color .15s }
+html:root:root:root body .mn .menu-catalog-description{ margin:4px 0 0; font-size:var(--t-small); line-height:1.6; color:var(--k-ink-2); opacity:1 }
+html:root:root:root body .mn .menu-catalog-description:empty{ display:none }
+html:root:root:root body .mn-temp{ margin:0; font-size:var(--t-small); line-height:1.5; color:var(--k-ink-3) }
+html:root:root:root body .mn .menu-catalog-price{ margin:0; padding:0; font-size:17px; font-weight:700; line-height:1.5; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--k-ink); text-align:right; white-space:normal; overflow-wrap:break-word } html:root:root:root body .mn .menu-catalog-price:empty,html:root:root:root body .mn-card:has(h4:empty){ display:none } /* 관리자에서 비운 가격과 메뉴 */
+
+/* 사진 있는 메뉴. 사진 칸은 크기를 스스로 갖고, 화면에 가까워졌을 때 안의 사진을 받는다(배경 사진이라 loading="lazy" 를 쓸 수 없다) */
+html:root:root:root body .mn-grid .mn-ph{ aspect-ratio:4/3; content-visibility:auto } html:root:root:root body .mn-grid .menu-catalog-photo{ position:absolute; inset:0; width:auto; height:auto; min-height:0; aspect-ratio:auto; background-color:transparent }
+html:root:root:root body .mn-grid .mn-ph::before{ content:""; position:absolute; inset:0; background:var(--d) center/cover no-repeat }
+html:root:root:root body .mn-grid .mn-ph:not(:has(.has-menu-photo))::before{ inset:50% auto auto 50%; width:clamp(36px,16%,64px); aspect-ratio:1; background:#c9bb9d; transform:translate(-50%,-50%); -webkit-mask:var(--mn-bowl) center/contain no-repeat; mask:var(--mn-bowl) center/contain no-repeat; --mn-bowl:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11.5h17a8.5 8.5 0 0 1-5.5 8h-6a8.5 8.5 0 0 1-5.5-8zM9 8.5c0-1.5 1.5-1.5 1.5-3M13.5 8.5c0-1.5 1.5-1.5 1.5-3'/%3E%3C/svg%3E") } /* 관리자에서 사진을 뺀 메뉴 */
+/* 기본 사진(--d)이 밑에 깔려 있는 동안은 자리 표시로 덮지 않는다. 빛은 기본 사진을 기다릴 때만 지나간다 */
+html:root:root:root body .mn-grid .mn-ph[style*="--d"] > .k-skel{ background-color:transparent!important } .mn-ph[style*="--d"] > .k-skel:not([style*="/dish/"])::after{ display:none }
+html:root:root:root body .mn-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 24px }
+html:root:root:root body .mn-grid .menu-catalog-body{ flex:1; display:grid; grid-template-columns:minmax(0,1fr) fit-content(76%); grid-template-rows:auto 1fr auto; gap:0 12px; align-items:baseline; padding-top:14px } /* 값에 긴 글이 들어와도 옆 칸을 밀지 않는다 */
+html:root:root:root body .mn-grid :is(h4,.menu-catalog-description){ grid-column:1/-1; align-self:start }
+html:root:root:root body .mn-grid .mn-temp{ grid-area:3/1; margin-top:10px }
+html:root:root:root body .mn-grid .menu-catalog-price{ grid-area:3/2; margin-top:10px }
+html:root:root:root body .mn-grid .menu-catalog-price:has(br){ grid-area:3/1/auto/-1; font-size:var(--t-small); font-weight:600; line-height:1.7 }
+
+/* 칸 전체가 단추. 스크립트가 넣는다 */
+.mn-open{ position:absolute; inset:0; z-index:2; width:100%; height:100%; padding:0; border:0; border-radius:var(--k-r-p); background:none; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.mn-open:focus-visible{ outline-offset:6px }
+.mn-zoom{ position:absolute; right:10px; bottom:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border-radius:12px; font-size:19px; opacity:0; transition:opacity .2s }
+.mn-card:has(.mn-open:is(:hover,:focus-visible)) .mn-zoom{ opacity:1 }
+@media (hover:hover){
+  html:root:root:root body .mn-card:has(.mn-open:hover) .menu-catalog-photo{ transform:scale(1.04) }
+  html:root:root:root body .mn-card:has(.mn-open:hover) h4{ color:var(--k-ai-2) }
+}
+html:root:root:root body .mn-card:has(.mn-open:active){ transform:scale(.985) }
+
+@media (min-width:961px){
+  html:root:root:root body .mn-c{ scroll-margin-top:-24px }
+  html:root:root:root body .is-three .mn-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 24px } html:root:root:root body .is-three .mn-ph{ aspect-ratio:3/2 }
+  html:root:root:root body .is-lead .mn-grid{ grid-template-columns:minmax(0,7fr) minmax(0,2.5fr) minmax(0,2.5fr); gap:36px 24px }
+  html:root:root:root body .is-lead.is-right .mn-grid{ grid-template-columns:minmax(0,2.5fr) minmax(0,2.5fr) minmax(0,7fr) }
+  html:root:root:root body .is-lead .mn-card:not(.is-big) h4{ font-size:17px }
+  html:root:root:root body .mn-card.is-big{ grid-area:1/1/3/2 }
+  html:root:root:root body .is-right .mn-card.is-big{ grid-area:1/3/3/4 }
+  html:root:root:root body .mn-card.is-big .mn-ph{ flex:1; min-height:420px; aspect-ratio:auto } html:root:root:root body #dish-signature-eel .mn-ph::before,html:root:root:root body #dish-signature-eel .menu-catalog-photo{ background-position:24% 50% } /* 장어 끝이 잘리지 않게 */
+  html:root:root:root body .mn-card.is-big .menu-catalog-body{ flex:none; padding-top:18px }
+  html:root:root:root body .mn-card.is-big h4{ font-size:var(--t-h3); font-weight:700 }
+  html:root:root:root body .mn-card.is-big .menu-catalog-description{ font-size:var(--t-body) }
+  html:root:root:root body .mn-card.is-big .menu-catalog-price{ font-size:var(--t-h3) }
+}
+@media (min-width:641px) and (max-width:960px){ html:root:root:root body .mn-card.is-big{ grid-column:1/-1 } html:root:root:root body .mn-card.is-big .mn-ph{ aspect-ratio:16/9 } }
+
+/* 사진 없는 정식·사이드: 선으로 나눈 가격표. 관리자에서 사진을 올리면 이름 앞에 작게 붙고 눌러 볼 수 있다 */
+html:root:root:root body .mn-c.is-list{ --k-line:var(--k-line-cloth); padding-top:var(--s-m); background:var(--k-cloth) }
+html:root:root:root body .mn-c:not(.is-list) + .mn-c.is-list{ margin-top:clamp(56px,5.6vw,80px); padding-top:clamp(44px,5vw,72px) }
+html:root:root:root body .mn-list{ display:grid; grid-template-columns:minmax(0,1fr); gap:0 48px; min-width:0 }
+html:root:root:root body .mn-list .mn-card{ flex-direction:row; align-items:center; gap:14px; min-height:60px; padding:10px 0; border-bottom:1px solid var(--k-line)!important }
+html:root:root:root body .mn-list .mn-card:first-child{ border-top:1px solid var(--k-ink)!important }
+html:root:root:root body .mn-list .mn-ph{ flex:none; width:64px } html:root:root:root body .mn-list .mn-ph:not(:has(.has-menu-photo)){ display:none } .mn-list .mn-zoom{ display:none }
+html:root:root:root body .mn-list .menu-catalog-body{ flex:1; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) fit-content(60%); gap:0 20px; align-items:baseline }
+html:root:root:root body .mn-list h4{ font-size:17px; line-height:1.5 }
+html:root:root:root body .mn-list .menu-catalog-description{ grid-column:1; margin:0 }
+html:root:root:root body .mn-list .menu-catalog-price{ grid-area:1/2 }
+html:root:root:root body .mn-list .mn-card:target{ background:rgb(138 90 36/.1)!important; box-shadow:-12px 0 0 rgb(138 90 36/.1),12px 0 0 rgb(138 90 36/.1) }
+@media (min-width:641px){ html:root:root:root body .mn-list{ grid-template-columns:repeat(2,minmax(0,1fr)) } html:root:root:root body .mn-list .mn-card:nth-child(2){ border-top:1px solid var(--k-ink)!important } }
+@media (min-width:961px){
+  html:root:root:root body .is-list > .container{ display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px }
+  html:root:root:root body .is-list .mn-h{ grid-column:1/5; display:block; margin:0 } html:root:root:root body .is-list .mn-h p{ margin-top:6px }
+  html:root:root:root body .is-list .mn-list{ grid-column:5/-1 } html:root:root:root body main:has(> .mn) > .qa-brief > .container{ grid-template-columns:calc((100% - 264px)/3 + 72px) minmax(0,1fr) } /* 질문 칸이 위 가격표와 같은 줄에서 시작하게 */
+  html:root:root:root body .mn-c:not(.is-list) + .mn-c.is-list{ padding-bottom:40px } /* 정식 구역이 짧으면 '정식' 탭을 눌러도 표시가 '사이드' 에 선다 */
+}
+html:root:root:root body .mn-note{ padding:22px 0 clamp(44px,5vw,72px); background:var(--k-cloth) } html:root:root:root body main:has(> .mn) > .qa-brief{ padding-block:clamp(48px,5.4vw,76px) }
+html:root:root:root body .mn-note p{ max-width:46em; margin:0; font-size:var(--t-small); line-height:1.7; color:var(--k-ink-2); opacity:1 }
+html:root:root:root body .mn-note strong{ margin-right:6px; font-weight:700; color:var(--k-ink) }
+html:root:root:root body .mn-note a{ color:var(--k-ai-2); font-weight:600; text-decoration:underline; text-underline-offset:4px }
+@media (min-width:961px){ html:root:root:root body .mn-note p{ margin-left:calc((100% + 24px)/12*4) } }
+
+@media (max-width:640px){
+  html:root:root:root body .mn-h{ margin-bottom:18px }
+  html:root:root:root body .mn-grid{ gap:26px 12px }
+  html:root:root:root body .mn-card.is-big{ grid-column:1/-1 }
+  html:root:root:root body .mn-list .mn-card{ min-height:48px; padding:6px 0 } html:root:root:root body .mn-card.is-big .mn-ph{ aspect-ratio:3/2 }
+  /* 작은 칸은 이름과 값만 두고, 설명은 눌러서 뜨는 메뉴 창에서 읽는다 */
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-body{ display:flex; flex-wrap:wrap; align-content:flex-start; padding-top:9px } html:root:root:root body .mn-grid .mn-card:not(.is-big) :is(h4,.menu-catalog-description,.menu-catalog-price:has(br)){ flex:0 0 100%; min-width:0 }
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) h4{ font-size:17px; line-height:1.4 }
+  html.k-js:root:root:root body .mn-grid .mn-card:not(.is-big):has(.has-menu-photo) .menu-catalog-description{ display:none }
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) .mn-temp{ order:3; margin-top:3px; white-space:nowrap } /* 글자를 키우거나 값이 길면 다음 줄로 내려간다 */
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-price{ order:2; margin-top:3px; text-align:left }
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-price:has(br){ font-size:14px; line-height:1.65; letter-spacing:-.035em }
+  .mn-zoom{ right:7px; bottom:7px; width:30px; height:30px; border-radius:var(--k-r-s); font-size:16px; opacity:1 }
+  html:root:root main > .section-jump .section-jump-links a{ padding:0 11px }
+}
+
+/* 많이 묻는 질문: 접고 펴는 줄(메뉴 쪽은 넓은 화면에서 펼쳐 둔다) */
+html:root:root:root body .qa-brief .qa-item.k-acc{ padding:0; border-bottom:0 } html:root:root:root body .qa-brief .qa-item.k-acc:last-child{ border-bottom:1px solid var(--k-line) }
+html:root:root:root body .qa-item.k-acc > summary h3{ margin:0; color:inherit } html:root:root:root body .qa-item.k-acc > p{ margin:0; padding:0 38px 24px 0 }
+@media (max-width:640px){ html:root:root:root body .qa-item.k-acc > summary{ min-height:64px } html:root:root:root body .qa-item.k-acc > summary h3{ font-size:17px; font-weight:600 } html:root:root:root body .qa-item.k-acc > p{ padding:0 0 20px } }
+
+/* 머리 사진 세 장: 누르면 그 메뉴로 */
+.has-strips .ph-photo figure{ position:relative; background:var(--k-cloth) } .has-strips .ph-photo figcaption{ border-radius:12px }
+.has-strips .ph-back{ background:#a2834c!important; filter:none } /* 천 사이는 나무 상의 빛깔 하나로. 사진을 깔면 글이 길어질 때 그릇 테두리가 알록달록하게 비친다 */
+@media (max-width:760px){ .page-header.has-strips .ph-fringe{ gap:0 } .page-header.has-strips .ph-fringe i:nth-child(n){ height:calc(100% + 2px); animation:none } } /* 휴대폰은 천 뒤가 바로 사진이라 틈으로 그릇이 비친다. 천을 하나로 내린다 */
+.has-strips .ph-photo figcaption a{ color:inherit; text-decoration:none } .has-strips .ph-photo figcaption a::after{ content:""; position:absolute; inset:0 }
+@media (max-width:370px),(min-width:761px) and (max-width:1080px){ .has-strips .ph-photo figcaption{ width:min-content } } /* 칸이 좁으면 이름표는 글에 맞춘 두 줄로 */
+@media (min-width:371px) and (max-width:760px){ .ph-x{ display:none } } /* 휴대폰에서는 끝의 '우동' 을 줄여 한 줄로 */
+@media (min-width:761px) and (max-width:880px){ html:root:root:root .has-strips .ph-photo.is-strips figcaption{ bottom:36px } }
+@media (max-width:760px){ html:root:root:root .has-strips .ph-photo.is-strips figcaption{ bottom:32px; font-size:14px; line-height:1.4 } } /* 떠 있는 탭이 사진 아래쪽 25px 을 덮는다 */
+
+/* ── 2) 메뉴 창 ─────────────────────────────────── */
+.mn-dlg .k-dlg-in{ --w:1000px }
+.mn-dlg .k-dlg-h{ position:absolute; right:12px; top:12px; z-index:3; min-height:0; padding:0 }
+.mn-dlg .k-dlg-b{ padding:0 }
+.mn-d{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr) }
+.mn-d-p{ position:relative; min-height:480px; overflow:hidden; background:var(--k-cloth); touch-action:pan-y; -webkit-user-select:none; user-select:none }
+.mn-d-i{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block }
+.mn-d-p.k-skel .mn-d-i{ opacity:0 }
+.mn-d-n{ position:absolute; top:50%; z-index:2; display:grid; place-items:center; width:48px; height:48px; margin-top:-24px; border:0; border-radius:16px; font-size:24px; cursor:pointer } .mn-d-n.is-prev{ left:14px } .mn-d-n.is-next{ right:14px } .mn-d-n:active{ transform:scale(.96) }
+.mn-d-no{ position:absolute; left:50%; bottom:14px; z-index:2; padding:6px 12px; border-radius:12px; font-size:14px; font-weight:600; line-height:1.4; font-variant-numeric:tabular-nums; transform:translateX(-50%) }
+.mn-d-t{ display:flex; flex-direction:column; padding:32px 32px 28px }
+.mn-d-t > *{ margin:0 }
+.mn-d-c{ padding-right:44px; font-size:15px; line-height:1.6; color:var(--k-ink-3) }
+.mn-d-t h2{ margin-top:4px; font-size:24px; font-weight:700; line-height:1.38; letter-spacing:-.03em; color:var(--k-ink); text-wrap:balance }
+.mn-d-d{ margin-top:10px!important; font-size:17px; line-height:1.7; color:var(--k-ink-2) } .mn-d-d + .mn-d-d{ margin-top:2px!important; font-size:15px } .mn-d-m{ margin-top:8px!important; font-size:15px; color:var(--k-ink-3) }
+.mn-d-w{ margin-top:24px!important; border-top:1px solid var(--k-ink) } .mn-d-w > div{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:12px 0; border-bottom:1px solid var(--k-line) }
+.mn-d-w dt{ font-size:16px; line-height:1.5; color:var(--k-ink-2) } .mn-d-w dd{ margin:0; font-size:19px; font-weight:700; line-height:1.5; letter-spacing:-.02em; font-variant-numeric:tabular-nums; white-space:nowrap }
+.mn-d-k{ margin-top:12px!important; font-size:15px; line-height:1.6; color:var(--k-ink-3) }
+.mn-d-t .k-btn{ align-self:stretch; margin-top:auto } .mn-d-k + .k-btn{ position:relative } .mn-d-k::after{ content:""; display:block; height:20px }
+@media (max-width:760px){
+  .mn-dlg .k-dlg-in{ height:min(88dvh,712px) } .mn-dlg .k-dlg-b{ display:flex }
+  .mn-d{ flex:1; display:flex; flex-direction:column; min-height:100% } .mn-d-p{ flex:1 0 auto; min-height:min(75vw,46dvh) } /* 창 높이를 고정해 이전·다음 단추가 손가락 밑에서 움직이지 않게 하고, 남는 자리는 사진이 채운다 */
+  .mn-d-t{ padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px)) } .mn-d-c{ padding:0 } .mn-d-t h2{ font-size:22px; margin-top:2px } .mn-d-d{ margin-top:6px!important; font-size:16px } .mn-d-w{ margin-top:16px!important } .mn-d-w > div{ padding:10px 0 }
+  .mn-d-n{ top:min(37.5vw,23dvh); width:44px; height:44px; margin-top:-22px } .mn-d-n.is-prev{ left:10px } .mn-d-n.is-next{ right:10px } .mn-d-no{ bottom:10px }
+  .mn-dlg .k-x{ background:rgb(var(--k-night-rgb)/.56); -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5); box-shadow:inset 0 1px 0 rgb(255 255 255/.36); color:#fff }
+}
+@media (max-width:640px){
+  .mn-dlg .k-grip{ position:absolute; left:0; right:64px; top:0; z-index:3; width:auto; height:44px; margin:0; background:none; touch-action:none } .mn-dlg .k-grip::before{ content:""; position:absolute; left:calc(50% + 32px); top:8px; width:40px; height:4px; margin-left:-20px; border-radius:2px; background:rgb(255 255 255/.85); box-shadow:0 0 0 1px rgb(0 0 0/.12) }
+}
+
+/* ── 3) 창업 상담 ─────────────────────────────────
+   넓은 화면은 왼쪽에 전화번호·주소, 오른쪽에 신청서. 휴대폰은 전화 단추 → 세 단계 신청서 */
+html:root:root:root body main:has(> .ct-form) > .page-header{ padding-bottom:0 }
+html:root:root:root body main:has(> .ct-form) > .page-header > .container{ display:block }
+html:root:root:root body main:has(> .ct-form) > .page-header p{ max-width:32em; margin-top:14px }
+.ct-call p,.ct-form > h2,.ct-step legend,.ct-g > p,.ct-help h2,.ct-help ul{ margin:0; padding:0 }
+.ct-tel{ color:var(--k-ink); text-decoration:none }
+.ct-tel span{ display:block; font-size:15px; line-height:1.5; color:var(--k-ink-3) }
+.ct-tel b{ display:block; font-weight:800; line-height:1.15; letter-spacing:-.02em; font-variant-numeric:tabular-nums }
+.ct-call p{ font-size:15px; line-height:1.6; color:var(--k-ink-3) }
+.ct-copy{ display:none }
+
+html:root:root:root body #partner-contact.ct-form{ background:var(--k-mist); color:var(--k-ink) }
+html:root:root:root body .ct-form > h2{ font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em; color:var(--k-ink) }
+html:root:root:root body .ct-f{ display:block; max-width:none; margin:20px 0 0; padding:0; border:0; border-radius:0; background:none }
+.ct-step{ min-width:0; margin:0; padding:0; border:0 } .ct-step + .ct-step{ margin-top:22px } .ct-step:focus{ outline:0 }
+.ct-step legend{ font-size:15px; font-weight:700; line-height:1.5; letter-spacing:-.02em; color:var(--k-ink) }
+html:root:root:root body .ct-f .required{ color:var(--k-seal); margin-left:1px }
+.ct-g{ margin-top:10px } .ct-g + .ct-g{ margin-top:16px } .ct-g > p{ margin-bottom:6px; font-size:15px; line-height:1.5; color:var(--k-ink-2) }
+.ct-opts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px } .ct-opts.is-s{ grid-template-columns:repeat(3,minmax(0,1fr)) }
+.ct-opts label{ position:relative; display:grid; min-width:0; cursor:pointer } .ct-opts input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer }
+.ct-opts label > span{ display:flex; flex-direction:column; justify-content:center; min-height:68px; padding:10px 14px 11px; border:1px solid var(--k-field); border-radius:12px; background:#fff; color:var(--k-ink); transition:background-color .15s,border-color .15s,color .15s,transform .08s }
+.ct-opts b{ font-size:17px; font-weight:600; line-height:1.4; letter-spacing:-.02em } .ct-opts small{ font-size:14px; line-height:1.45; letter-spacing:-.02em; color:var(--k-ink-3); transition:color .15s }
+.ct-opts.is-s label > span{ min-height:48px; padding:6px 8px; align-items:center } .ct-opts.is-s b{ font-size:16px }
+.ct-opts label:hover > span{ border-color:var(--k-ai-2) } .ct-opts label:active > span{ transform:scale(.97) }
+.ct-opts input:checked + span{ background:var(--k-ai); border-color:var(--k-ai); color:#fff } .ct-opts input:checked + span small{ color:var(--k-on-2) }
+.ct-opts input:focus-visible + span{ outline:3px solid #3b7cff; outline-offset:2px }
+html:root:root:root body .ct-f .form-row{ gap:0; margin:0 } html:root:root:root body .ct-f :is(.form-row,.ct-2) + .form-row{ margin-top:18px }
+html:root:root:root body .ct-f .form-row > label{ margin:0 0 6px; font-size:15px; font-weight:700; line-height:1.5; letter-spacing:-.02em; color:var(--k-ink) }
+html:root:root:root body .ct-f .form-row :is(input,textarea){ padding:12px 16px } html:root:root:root body .ct-f textarea{ min-height:104px; line-height:1.6 }
+.ct-2{ display:grid; gap:18px 12px } html:root:root:root body .ct-f .ct-2 > .form-row{ margin:0 } html:root:root:root body .ct-f select{ width:100%; padding:12px 44px 12px 16px } html:root:root:root body .ct-f select:has(> option[value=""]:checked){ color:var(--k-ink-3) }
+html:root:root:root body .ct-f .form-consent{ display:flex; align-items:flex-start; gap:2px 10px; margin:18px 0 0; font-size:15px; line-height:1.6; color:var(--k-ink-2); opacity:1 }
+html:root:root:root body .ct-f .form-consent input{ width:22px; height:22px; margin:1px 0 0; accent-color:var(--k-ai); cursor:pointer } html:root:root:root body .ct-f .form-consent label{ cursor:pointer }
+html:root:root:root body .ct-f .form-consent .k-err{ padding-left:32px }
+.ct-priv > summary{ display:inline-flex; align-items:center; min-height:44px; padding-left:32px; list-style:none; font-size:15px; font-weight:600; color:var(--k-ai-2); text-decoration:underline; text-underline-offset:4px; cursor:pointer } .ct-priv > summary::-webkit-details-marker{ display:none }
+.ct-priv-t p{ margin:0 0 14px; font-size:15px; line-height:1.7; color:var(--k-ink-2) } .ct-priv-t strong{ color:var(--k-ink) } .k-dlg .ct-priv-t p:last-child{ margin:0 }
+.ct-act{ display:flex; gap:8px; margin-top:16px }
+html:root:root:root body .ct-f .form-submit{ flex:1; width:auto; height:auto; min-height:56px; padding:0 16px; border:0; border-radius:12px; background:var(--k-ai); color:#fff; font:700 17px/1.3 var(--font); letter-spacing:-.02em; cursor:pointer; transition:background-color .18s,transform .08s } html:root:root:root body .ct-f .form-submit:hover{ background:var(--k-ai-2) } html:root:root:root body .ct-f .form-submit:disabled{ background:var(--k-ink-3); cursor:progress }
+html:root:root:root body .ct-form .form-success .k-btn{ margin-top:24px } html:root:root:root body .ct-f .form-note{ margin:12px 0 0; font-size:15px; line-height:1.6; color:var(--k-ink-3); text-align:left; text-wrap:balance; opacity:1 }
+.ct-steps,.ct-next,.ct-prev{ display:none }
+.ct-region[hidden]{ display:none!important } .ct-region[hidden] + .form-row{ margin-top:0!important }
+
+html:root:root:root body .ct-form .form-success{ padding:12px 0 4px; border:0; background:none; text-align:left } html:root:root:root body .ct-form .form-success:focus{ outline:0 }
+.form-success h3{ margin:0; font-size:22px; font-weight:700; line-height:1.4; letter-spacing:-.03em; color:var(--k-ink) } .ct-form .form-success p{ margin:8px 0 20px; font-size:17px; line-height:1.7; color:var(--k-ink-2) }
+.ct-form .form-success::before{ content:""; display:block; width:44px; height:44px; margin-bottom:16px; border-radius:50%; background:var(--k-ai) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/26px no-repeat }
+
+.ct-info .k-rows{ border-top-color:var(--k-line) } .ct-info .k-rows :is(dt,dd){ font-size:16px } .ct-info a{ color:var(--k-ink); text-underline-offset:4px }
+html:root:root:root body .ct-help h2{ font-size:17px; font-weight:700; line-height:1.5; letter-spacing:-.02em; color:var(--k-ink) }
+.ct-help ul{ margin-top:10px; border-top:1px solid var(--k-ink); list-style:none } .ct-help li{ border-bottom:1px solid var(--k-line) }
+.ct-help a{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 16px; align-items:center; min-height:72px; align-content:center; padding:10px 0; color:var(--k-ink); text-decoration:none }
+.ct-help b{ font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.02em } .ct-help-d{ grid-column:1; font-size:15px; line-height:1.55; color:var(--k-ink-2) }
+.ct-help-l{ grid-area:1/2/3/3; display:inline-flex; align-items:center; gap:4px; font-size:15px; font-weight:600; color:var(--k-ai-2); white-space:nowrap } .ct-help-l::after{ content:""; width:18px; height:18px; background:currentColor; -webkit-mask:var(--k-arrow) center/contain no-repeat; mask:var(--k-arrow) center/contain no-repeat; transition:transform .24s var(--k-out) } .ct-help a:hover .ct-help-l::after{ transform:translateX(4px) }
+
+@media (min-width:961px){
+  main:has(> .ct-form){ display:grid; grid-template-columns:var(--k-edge) minmax(0,471fr) 123fr minmax(0,571fr) var(--k-edge); grid-template-rows:auto auto auto auto 1fr; padding-bottom:var(--s-l) }
+  main:has(> .ct-form) > *{ grid-column:1/-1; min-width:0 }
+  html:root:root:root body main:has(> .ct-form) > .page-header{ grid-area:1/2 } html:root:root:root body main:has(> .ct-form) > .page-header > .container{ max-width:none; padding:0 }
+  main > .ct-call{ grid-area:2/2; position:relative; margin-top:28px; padding:18px 0 20px; border-top:1px solid var(--k-ink) } .ct-tel{ display:inline-block } .ct-tel b{ margin:2px 0 4px; font-size:48px }
+  .ct-copy{ position:absolute; right:0; top:38px; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:0; border-radius:12px; background:var(--k-mist); color:var(--k-ink); font:600 15px/1 var(--font); letter-spacing:-.02em; cursor:pointer; transition:background-color .15s,transform .08s } .ct-copy:hover{ background:var(--k-mist-2) } .ct-copy:active{ transform:scale(.96) } .ct-copy .k-i{ font-size:19px }
+  main > .ct-info{ grid-area:3/2 } main > .ct-help{ grid-area:4/2; margin:36px 0 0 }
+  main > .ct-form{ grid-area:1/4/6/5; align-self:start; margin:calc(var(--k-head) + 36px) 0 0; padding:30px 32px 32px; border-radius:var(--k-r-l) }
+  .ct-2{ grid-template-columns:repeat(2,minmax(0,1fr)) } html:lang(ko):root:root:root body main:has(> .ct-form) > .page-header h1{ max-width:8em }
+  html:root:root:root body main:has(> .ct-form) > .qa-brief{ grid-area:5/2; margin-top:36px; padding:0 } html:root:root:root body main:has(> .ct-form) > .qa-brief > .container{ display:block; padding:0 }
+}
+html:root:root:root body main:has(> .ct-form) > .qa-brief h2{ margin:0; font-size:17px; line-height:1.5; letter-spacing:-.02em } html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-asof{ margin:0 0 10px }
+html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item:nth-of-type(1){ border-top-color:var(--k-ink) } html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item > summary{ min-height:60px } html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item > summary h3{ font-size:17px; font-weight:600 } html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item > p{ padding:0 0 20px; font-size:16px }
+@media (max-width:960px){
+  .ct-call,.ct-form,.ct-info,.ct-help{ padding-inline:var(--k-gut) }
+  .ct-call{ padding-block:20px 26px } .ct-call p{ margin-top:8px }
+  .ct-tel{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px; padding:12px 12px 12px 18px; border-radius:16px; background:var(--k-night-2); color:#fff } .ct-tel > div{ flex:999 1 auto; max-width:100% } .ct-tel span{ font-size:14px; color:var(--k-on-2) } .ct-tel b{ font-size:26px; line-height:1.25 }
+  .ct-tel::after{ content:"전화 걸기"; flex:1 0 auto; padding:12px 18px; border-radius:12px; background:var(--k-cream); color:var(--k-night); font-size:15px; font-weight:700; line-height:1.3; text-align:center } /* 번호와 나란히 들어가지 않으면(좁은 화면, 키운 글자) 아래 줄로 내려간다 */
+  .ct-form{ padding-block:28px 32px } .ct-info{ padding-block:28px 0 } .ct-help{ padding-block:28px 0 }
+}
+@media (min-width:641px) and (max-width:960px){ .ct-2{ grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:640px){
+  .ct-info{ display:none } /* 주소와 이메일은 아래 사업자 정보에 그대로 있다 */
+  html:root:root:root body main:has(> .ct-form) > .qa-brief{ padding:28px 0 var(--s-m) }
+  html.k-js .ct-f:not(.is-steps)::before{ content:""; display:block; height:64px } html.k-js .ct-f .ct-act{ min-height:56px } /* 단계 표시와 다음 단추가 들어올 자리 */
+  .ct-f.is-steps .ct-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 20px; padding:0; list-style:none }
+  .ct-steps button{ display:block; width:100%; min-height:44px; padding:10px 0 0; border:0; border-top:3px solid var(--k-line-2); background:none; color:var(--k-ink-3); font:600 14px/1.4 var(--font); letter-spacing:-.02em; text-align:left; vertical-align:top; cursor:pointer; transition:border-color .2s,color .2s } .ct-steps li{ display:flex; align-items:flex-start } .ct-steps .is-on button{ border-color:var(--k-ai); color:var(--k-ai) } .ct-steps .is-done button{ border-color:var(--k-ai) }
+  html.k-js .ct-f .ct-step:not(.is-on),html.k-js .ct-f:not([data-at="2"]) :is(.form-submit,.form-note){ display:none!important }
+  html.k-js .ct-f .ct-step{ margin-top:0 } .ct-f.is-steps .ct-step.is-in{ animation:ct-in .26s var(--k-out) }
+  html.k-js:lang(ko) .ct-step:has(> .ct-g) > legend{ position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap } html.k-js:lang(ko) .ct-step > legend + .ct-g{ margin-top:0 } /* 바로 위 단계 표시에 같은 말이 있다 */
+  .ct-f.is-steps:not([data-at="2"]) .ct-next,.ct-f.is-steps:not([data-at="0"]) .ct-prev{ display:inline-flex; align-items:center; justify-content:center; min-height:56px; padding:0; border-radius:12px; font:700 17px/1 var(--font); letter-spacing:-.02em; cursor:pointer; transition:transform .08s } :is(.ct-next,.ct-prev):active{ transform:scale(.96) }
+  .ct-next{ flex:1; border:0; background:var(--k-ai); color:#fff } .ct-prev{ flex:0 0 92px; border:1px solid var(--k-line-2); background:#fff; color:var(--k-ink) }
+  html.k-js .ct-f .ct-act{ margin-top:20px }
+}
+@keyframes ct-in{ from{ opacity:0; transform:translateX(calc(var(--dir,1)*24px)) } }
+@media (prefers-reduced-motion:reduce){ .ct-f.is-steps .ct-step.is-in{ animation:none } }
+
+/* ── 4) 창업 FAQ ──────────────────────────────────
+   찾기 칸과 분류 탭이 한 판으로 위에 붙는다. 넓은 화면은 왼쪽에 분류 이름, 오른쪽에 질문 */
+.fq{ padding-bottom:var(--s-m) }
+.fq-bar{ position:sticky; top:calc(var(--k-head) + 10px); z-index:60; display:flex; align-items:center; gap:8px; margin-inline:-8px; padding:8px; border-radius:var(--k-r-l); transition:top .38s var(--k-out),background-color .28s } html.k-down .fq-bar{ top:12px }
+html:not(.k-js) .fq-bar{ display:none }
+html:has(.fq-find > input:focus){ scroll-padding-top:0!important } /* 위에 붙은 찾기 칸에 적을 때 브라우저가 화면을 되올리지 않게 */
+.fq-find{ flex:0 0 312px } .fq-find > .k-i{ left:14px; width:20px; height:20px; margin-top:-10px } html:root:root .fq-find > input{ height:48px; padding:0 44px 0 42px; border-radius:var(--k-r) } html:root:root .fq-find > button{ top:2px; right:2px }
+html:root:root:root body .fq .faq-category-tabs{ flex:1; min-width:0; width:auto; margin:0; padding:0; border-radius:var(--k-r); background:none; scroll-margin-top:calc(var(--k-head) + 20px) }
+html:root:root:root body .fq .faq-category-tabs button{ display:inline-flex; align-items:center; gap:6px; height:48px; padding:0 14px; white-space:nowrap } html:root:root:root body .fq .faq-category-tabs button:not(.is-active){ color:var(--k-ink) } html:root:root:root body .fq .faq-category-tabs button.is-zero:not(.is-active){ color:var(--k-ink-3) } html:root:root:root body .fq .faq-category-tabs button:not(.is-active):hover{ color:var(--k-ai-2) }
+.fq-n{ min-width:1ch; font-size:15px; font-weight:500; font-variant-numeric:tabular-nums; color:var(--k-ink-3); transition:color .2s } .is-active > .fq-n{ color:var(--k-on-2) }
+.fq-st{ margin:0; font-size:15px; font-weight:600; line-height:1.5; color:var(--k-ink) } .fq-st:not(:empty){ padding-top:18px }
+html:root:root:root body .fq .faq-list{ margin-top:18px; border-top:0 } .fq-st:not(:empty) + .faq-list{ margin-top:10px!important }
+html:root:root:root body .fq .faq-item{ margin:0; scroll-margin-top:12px } .fq .faq-item.is-off{ display:none!important }
+html:root:root:root body .fq .faq-q{ width:100%; min-height:60px; padding:16px 0; text-align:left } .fq .q-text{ flex:1; min-width:0 }
+html:root:root:root body .fq .faq-a-inner{ max-width:36em; padding-bottom:20px } html:root:root:root body .fq .faq-a-inner .faq-meta a{ display:inline-block; max-width:100% }
+html:not(.k-js):root:root:root body .fq .faq-a{ max-height:none!important; visibility:visible }
+html.k-js:root:root:root body .fq .faq-item:not(.is-open) .faq-a{ content-visibility:hidden; transition:max-height .24s var(--k-out),visibility 0s .24s,content-visibility 0s .24s allow-discrete } /* 닫힌 답은 펼칠 때 자리를 잡는다. 느린 휴대폰에서 처음 여는 일이 절반으로 준다 */
+.fq-copy{ display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0; border:0; background:none; font:600 15px/1 var(--font); letter-spacing:-.02em; color:var(--k-ink-2); white-space:nowrap; cursor:pointer; transition:color .15s,transform .08s } .fq-copy:hover{ color:var(--k-ai-2) } .fq-copy:active{ transform:scale(.96) } .fq-copy .k-i{ font-size:18px }
+.fq-hit{ margin:-8px 44px 0 0; padding-bottom:16px; font-size:15px; line-height:1.6; color:var(--k-ink-3); cursor:pointer } .faq-item.is-open .fq-hit{ display:none }
+.fq :is(.q-text,.q-text *,.fq-hit,.faq-a-inner,.faq-a-inner *)::highlight(fq){ background-color:#f6dfa6; color:var(--k-ink) }
+.fq-none{ padding:40px 0 20px } .fq-none:not([hidden]) + .fq-end{ display:none } .fq-none[hidden]{ display:none } .fq-none p{ margin:0; font-size:16px; line-height:1.7; color:var(--k-ink-2) } .fq-none .fq-none-t{ margin-bottom:4px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink); overflow-wrap:anywhere } .fq-none .k-chips{ margin-top:16px } .fq-none-a{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:24px } .fq-none-a .k-link{ min-height:44px; margin-left:12px }
+.fq-end{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding-top:20px } .fq-end p{ margin:0; font-size:16px; line-height:1.6; color:var(--k-ink-2) } .fq-end p a{ font-weight:700; color:var(--k-ink); text-underline-offset:4px; white-space:nowrap; font-variant-numeric:tabular-nums }
+html:root:root:root body main:has(> .fq) > .rf-guides{ padding-block:var(--s-m) }
+/* 화살표와 글자 굵기는 창업안내·창업비용의 같은 줄과 맞춘다 */
+html:root:root:root body main:has(> .fq) > .rf-guides :is(h2,a b){ font-weight:700 } html:root:root:root body main:has(> .fq) > .rf-guides a b{ font-weight:600 }
+html:root:root:root body main:has(> .fq) > .rf-guides a::after{ content:""; top:19px; right:0; width:20px; height:20px; background:var(--k-ink); -webkit-mask:var(--k-arrow) center/contain no-repeat; mask:var(--k-arrow) center/contain no-repeat }
+
+@media (min-width:961px){
+  html:root:root:root body .fq .faq-item{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); column-gap:24px; border:0!important } .fq .faq-item > *{ grid-column:2; min-width:0 }
+  .fq .faq-h{ border-top:1px solid var(--k-line) }
+  html:root:root:root body .fq .faq-item[data-first]{ margin-top:16px; border-top:1px solid var(--k-ink)!important } html:root:root:root body .fq .faq-item[data-first="top"]{ margin-top:0; border-top:0!important } .fq .faq-item[data-first] > .faq-h{ border-top-color:transparent; margin-top:-1px }
+  .fq .faq-item[data-first]::before{ content:attr(data-name); grid-area:1/1; padding-top:17px; font-size:17px; font-weight:700; line-height:1.55; letter-spacing:-.02em; color:var(--k-ink) }
+  html:root:root:root body .fq .faq-a{ display:grid; grid-template-columns:minmax(0,36em) auto; justify-content:space-between; align-items:start; gap:0 24px; padding-right:0 } .fq-copy{ margin-top:-8px }
+  .fq-st,.fq-none,.fq-end{ margin-left:calc((100% - 24px)*.25 + 24px) } .fq-end{ border-top:1px solid var(--k-line) }
+}
+@media (max-width:960px){ /* 좁은 화면은 분류 이름을 묶음 첫 질문 위에. 탭으로 한 분류만 볼 때는 탭 이름과 겹쳐서 뺀다 */
+  .fq .faq-list:not(.is-one) > .faq-item[data-first]::before{ content:attr(data-name); display:block; padding-top:22px; font-size:15px; font-weight:700; line-height:1.5; letter-spacing:-.02em; color:var(--k-ai) } html:root:root:root body .fq .faq-list:not(.is-one) > .faq-item[data-first="group"]{ border-top-color:var(--k-ink) } .fq .faq-list:not(.is-one) > .faq-item[data-first="top"]::before{ padding-top:8px }
+}
+@media (max-width:1140px){
+  .fq-bar{ flex-direction:column; align-items:stretch; gap:4px } .fq-find{ flex:none } html.k-down .fq-bar:not(:has(input:focus)){ top:-57px } /* 내려가는 동안에는 탭 줄만 남긴다 */
+}
+@media (max-width:640px){
+  .fq-bar{ top:calc(var(--k-head) + 6px); margin-inline:calc(10px - var(--k-gut)) } html:root:root:root body .fq .faq-category-tabs button{ height:44px; padding:0 12px; font-size:15px } .fq-n{ font-size:14px }
+  html:root:root:root body .fq .faq-list{ margin-top:6px } html:root:root:root body .fq .faq-q{ min-height:56px; padding-block:14px } .fq-copy{ margin:-12px 0 8px } .fq-hit{ margin-right:0 }
+  .fq-none-a > *{ flex:1 1 0 } .fq-none-a > .k-btn{ padding-inline:12px } .fq-none-a > .k-link{ flex:1 1 100%; margin-left:0 }
+  html:root:root:root body main:has(> .fq) > .rf-guides h2{ margin-bottom:12px } html:root:root:root body main:has(> .fq) > .rf-guides a{ gap:0; padding-block:12px 13px } html:root:root:root body main:has(> .fq) > .rf-guides a::after{ top:50%; margin-top:-10px } html:root:root:root body main:has(> .fq) > .rf-guides li + li > a{ border-top-color:var(--k-line-cloth) }
+}
+
+/* ── 5) 영어·일본어 쪽 ────────────────────────────── */
+.ct-opts.is-4 label > span{ min-height:56px } html:root:root:root body .ct-form > .ct-f:first-child{ margin-top:0 }
+@media (max-width:960px){ html:lang(en) .ct-tel::after{ content:"Call" } html:lang(ja) .ct-tel::after{ content:"電話する" } }
+@media (min-width:961px){ html:lang(en) .ct-tel b,html:lang(ja) .ct-tel b{ font-size:36px } html:lang(en) .ct-copy,html:lang(ja) .ct-copy{ top:32px } }
+html:lang(en) .ct-opts b,html:lang(ja) .ct-opts b{ font-size:16px } .form-success h2{ margin:0; font-size:22px; font-weight:700; line-height:1.4; letter-spacing:-.02em; color:var(--k-ink) }
+.mn-duo{ padding-block:var(--s-m) }
+.mn-two{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:24px } .mn-two figure{ min-width:0; margin:0 } .mn-two .mn-ph{ height:clamp(300px,31vw,440px) } .mn-two .mn-ph img{ display:block; width:100%; height:100%; object-fit:cover }
+.mn-two figcaption{ display:grid; gap:2px; padding-top:14px } .mn-two b{ font-size:19px; font-weight:700; line-height:1.4; letter-spacing:-.02em; color:var(--k-ink) } .mn-two span{ font-size:16px; line-height:1.6; color:var(--k-ink-2) }
+.mn-duo-n{ max-width:44em; margin:36px 0 0; padding-top:18px; border-top:1px solid var(--k-line); font-size:16px; line-height:1.7; color:var(--k-ink-2) } .mn-duo-n strong{ color:var(--k-ink) } .mn-duo-n a{ color:var(--k-ai-2); text-underline-offset:4px }
+@media (max-width:640px){ .mn-two{ grid-template-columns:1fr; gap:28px } .mn-two .mn-ph{ height:auto; aspect-ratio:4/3 } .mn-duo-n{ margin-top:28px } }
+.ct-form:has(.form-success.is-visible) > h2{ display:none }
+html:lang(en):root:root:root body main:has(> .fq) > .k-close h2{ max-width:10em } /* 끝줄에 away. 만 남지 않게 */
+
+/* 고른 탭: 미끄러지는 표시가 도착한 뒤 탭 자신도 남색 바탕을 갖는다. 표시가 늦거나 없어도 흰 글자가 흰 바탕에 놓이지 않는다 */
+html:root:root:root body .fq .faq-category-tabs button{ transition:color .2s,background-color 0s } html:root:root:root body .fq .faq-category-tabs button.is-active{ background:var(--k-ai); transition:color .2s,background-color 0s .34s }
+html:root:root:root body main:has(> .mn) > .section-jump .section-jump-links a{ transition:color .2s,background-color 0s } html:root:root:root body main:has(> .mn) > .section-jump .section-jump-links a.is-on{ background:var(--k-ai); transition:color .2s,background-color 0s .34s }
+@media (max-width:360px){ .ct-opts.is-s label > span{ padding-inline:2px } .ct-opts.is-s b{ white-space:nowrap } .ct-opts:not(.is-s) label > span{ padding-inline:12px } }
+@media (min-width:961px){ html[lang="ja"]:root:root:root body main:has(> .ct-form) > .page-header p{ max-width:25em } }
+html[lang="ja"]:root:root:root body main:has(> .mn-duo) .page-header h1{ max-width:11em } /* 제목 폭이 칸과 거의 같아 글꼴이 오기 전후로 한 줄과 두 줄을 오가던 것을 두 줄로 고정 */
+/* 휴대폰 글자 크기를 1.5배 넘게 키운 화면(ui-kit.js 가 html.k-big 을 붙인다): 고르기 단추는 한 줄에 하나, 단계 이름과 가격은 칸에 맞춘다 */
+html.k-big .ct-opts,html.k-big .ct-opts.is-s{ grid-template-columns:minmax(0,1fr) } html.k-big .ct-opts.is-s label > span{ align-items:flex-start; padding-inline:14px } html.k-big .ct-steps button{ font-size:11px }
+@media (max-width:760px){ html.k-big:root:root:root:root .has-strips .ph-photo.is-strips figcaption{ font-size:8px } html.k-big .has-strips .ph-photo figcaption :is(a,span){ overflow-wrap:normal } }
+html.k-big .mn-d-w > div{ flex-wrap:wrap; gap:0 16px } html.k-big .mn-d-w dd{ overflow-wrap:normal }
+@media (max-width:360px){ html.k-big:root:root:root body .mn-grid{ grid-template-columns:minmax(0,1fr) } }
+@media (max-width:359px){ html[lang="ja"]:root:root:root body main .faq-a-inner,html[lang="ja"]:root:root:root body main .faq-a-inner *{ word-break:normal!important } } /* 폭 320px 에서는 말 덩이를 지키면 'する' 가 한 줄에 혼자 남는다 */

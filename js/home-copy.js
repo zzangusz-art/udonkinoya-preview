@@ -19,9 +19,9 @@
     const label=i?'전국 각지':'서울 지역';
     add('stores.'+code+'.jump','stores',label+' 바로가기','#stores .section-jump-links a[href="#home-page-stores-'+code+'"]',label);
     add('stores.'+code+'.heading','stores',label+' 목록 제목','#home-store-heading-'+code,label+' · '+(i?25:26)+'개 매장');
-    add('stores.'+code+'.hint','stores',label+' 슬라이드 안내','#home-page-stores-'+code+' .home-store-hint',(i?'경기 · 인천 · 충청 · 대구 · 부산 · 제주 | ':'')+'좌우로 넘겨보세요. 자동으로 이동하며, 끝에서 반대 방향으로 돌아옵니다.');
+    add('stores.'+code+'.hint','stores',label+' 슬라이드 안내','#home-page-stores-'+code+' .home-store-hint',(i?'경기 · 인천 · 충청 · 대구 · 부산 · 제주 | ':'')+'좌우로 넘겨 볼 수 있습니다.');
   });
-  add('news.more','news-full','뉴스 더보기 버튼','#news-grid .news-more-btn','더보기 →');
+  add('news.more','news-full','뉴스 더보기 버튼','#news-grid .news-more-btn','더보기');
   add('resources.download','resources-full','자료 다운로드 버튼','#resources-list .resource-download','다운로드');
   add('resources.category','resources-full','기본 회사소개서 분류','#resources-list [data-default-resource] .resource-category','회사소개서 · 브로슈어');
   add('resources.title','resources-full','기본 회사소개서 제목','#resources-list [data-default-resource] .resource-title','우동키노야 회사소개서 (브로슈어)');

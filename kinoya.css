@@ -76,6 +76,7 @@ img[data-cms="global.logo.footer"]{
   transition:top 160ms var(--ease-out);
 }
 .skip-link:focus{ top:0; }
+.skip-link:not(:focus){ translate:0 -100%; } /* 글자를 200% 로 키워 두 줄이 돼도 화면 위로 다 숨는다 */
 
 /* =========================================================
    ACCESSIBILITY: 키보드 포커스 표시 (마우스 클릭 시엔 숨김)

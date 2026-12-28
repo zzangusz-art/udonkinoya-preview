@@ -5,10 +5,10 @@
   const root = new URL('../', document.currentScript.src);
   if (!window.__kinoyaFirebaseBridgeInstalled && !window.adminFixture && !/\/tests\//i.test(location.pathname || '')) {
     const cfgScript = document.createElement('script');
-    cfgScript.src = new URL('firebase-config.js?v=479ec93d', root).href;
+    cfgScript.src = new URL('firebase-config.js?v=d1b108f1', root).href;
     document.head.append(cfgScript);
     const bridgeScript = document.createElement('script');
-    bridgeScript.src = new URL('js/firebase-bridge.js?v=2cb408e6', root).href;
+    bridgeScript.src = new URL('js/firebase-bridge.js?v=bf068a75', root).href;
     document.head.append(bridgeScript);
   }
   const inflightGet = new Map();
@@ -37,13 +37,13 @@
   }
   function cleanHTML(value, doc = document) {
     const t = doc.createElement('template'); t.innerHTML = String(value || '');
-    t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,input,button,svg,math').forEach(el => el.remove());
-    const tags = new Set(['BR','B','STRONG','EM','I','U','SPAN','P','DIV','UL','OL','LI','A','TABLE','THEAD','TBODY','TR','TH','TD','BLOCKQUOTE','H2','H3','H4']);
+    t.content.querySelectorAll('script,style,iframe,object,embed,link,meta,base,form,input,svg,math').forEach(el => el.remove());
+    const tags = new Set(['BR','B','STRONG','EM','I','U','SMALL','SPAN','P','DIV','UL','OL','LI','DL','DT','DD','A','TABLE','THEAD','TBODY','TR','TH','TD','BLOCKQUOTE','H2','H3','H4']);
     t.content.querySelectorAll('*').forEach(el => {
       if (!tags.has(el.tagName)) { el.replaceWith(...el.childNodes); return; }
       Array.from(el.attributes).forEach(a => {
         if (!['class','title','href','target','rel','colspan','rowspan'].includes(a.name)) el.removeAttribute(a.name);
-        else if (a.name === 'href') { try { el.setAttribute('href', safeURL(a.value)); } catch(e) { el.removeAttribute('href'); } }
+        else if (a.name === 'href') { if (/^#[^\s#]+$/.test(a.value)) return; try { el.setAttribute('href', safeURL(a.value)); } catch(e) { el.removeAttribute('href'); } }
         else if (a.name === 'class' && !/^[a-zA-Z0-9_\s-]*$/.test(a.value)) el.removeAttribute('class');
       });
       if (el.tagName === 'A' && el.target === '_blank') el.rel = 'noopener noreferrer';

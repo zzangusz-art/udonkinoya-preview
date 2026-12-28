@@ -15,7 +15,7 @@
  */
 (function () {
   const runtimeReady=window.KinoyaRuntimeReady || (window.KinoyaRuntime ? Promise.resolve(window.KinoyaRuntime) : new Promise(function(resolve,reject){
-    const script=document.createElement('script');script.src=new URL('site-runtime.js?v=a871295f',document.currentScript.src).href;
+    const script=document.createElement('script');script.src=new URL('site-runtime.js?v=f13524c7',document.currentScript.src).href;
     script.onload=()=>resolve(window.KinoyaRuntime);script.onerror=()=>reject(new Error('CMS 공통 API 로드 실패'));document.head.append(script);
   }));
   function applyValue(el, row) {
@@ -51,6 +51,8 @@
       try{
         var cachedImg = window.__kinoyaGetCachedFileDataUrl ? window.__kinoyaGetCachedFileDataUrl(row.value) : '';
         el.setAttribute('src', cachedImg || KinoyaRuntime.safeURL(row.value,true,true));
+        el.removeAttribute('srcset'); // 목록 줄의 작은 사진(원래 사진에서 만든 것)
+        var big = el.closest('[data-full]'); if (big) big.removeAttribute('data-full'); // 크게 보기도 바꾼 사진으로
         el.hidden=false;
       }catch(e){el.removeAttribute('src');el.hidden=true;}
     } else if (type === 'video') {
@@ -85,7 +87,20 @@
       if (el.getAttribute('data-cms') === 'noodle.techcard.1' && /키노야\s*자체\s*제면공장/.test(textVal)) {
         textVal = '자가제면 방식 그대로,<br>매일 반죽부터 숙성까지.';
       }
-      el.innerHTML = KinoyaRuntime.cleanHTML(textVal);
+      // 예전에 저장한 영업시간·한 줄 설명 앞에는 그림 글자가 붙어 있다
+      if (/^store\.\d+\.(?:hours|meta)$/.test(el.getAttribute('data-cms'))) textVal = textVal.replace(/^\s*(?:[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]\uFE0F?\s*)+/u, '');
+      // 관리자 칸에는 글자만 있다. 뜻풀이 낱말(.k-term)과 여러 페이지가 함께 쓰는 금액(cost.amount.*)은 고친 글에 같은 말이 있으면 그 자리에 다시 넣는다
+      var parts = Array.from(el.querySelectorAll('.k-term,[data-cms^="cost.amount."]'));
+      parts.forEach(function (b) { b.kinoyaWord = b.kinoyaWord || b.textContent; });
+      el.innerHTML = KinoyaRuntime.cleanHTML(textVal.replace(/(\S)(<br\s*\/?>)/gi, '$1 $2')); // 줄바꿈을 끄는 화면 폭에서 앞뒤 낱말이 붙지 않게
+      parts.forEach(function (b) {
+        var walk = document.createTreeWalker(el, 4), word = b.kinoyaWord, n, i;
+        while ((n = walk.nextNode())) {
+          if ((i = n.data.indexOf(word)) < 0 || n.parentElement.closest('a,button,[data-cms^="cost.amount."]')) continue;
+          var rest = n.splitText(i); rest.data = rest.data.slice(word.length); rest.parentNode.insertBefore(b, rest);
+          return;
+        }
+      });
     }
   }
 
@@ -100,29 +115,17 @@
   async function loadCms() {
     try{await runtimeReady;}catch(e){revealPhotos();console.warn('[cms]',e.message);return;}
     if (window.homeCmsManaged) return; // 메인은 전용 모델이 기존/확장 필드를 함께 적용
-    // 개별 매장 상세페이지(store/<slug>/index.html)에서 사진 2배 크기(is-photo-large), 매장 사진 등록 연동, 6가지 버튼(전화하기·문의하기·구글맵·네이버맵·카카오맵·티맵) 자동 구성
-    var detailStoreMap = {
-      guri: '1',
-      yongsan: '2',
-      magok: '3',
-      songdo: '4',
-      euljiro: '5',
-      hapjeong: '6',
-      hanammisa: '10',
-      guro: '15',
-      seomyeon: '19',
-      yeomchang: '40',
-      gayang: 'gayang'
-    };
-    document.querySelectorAll('.store-card[id]').forEach(function (card) {
-      var slug = card.id;
-      if (!Object.prototype.hasOwnProperty.call(detailStoreMap, slug)) return;
-      var num = detailStoreMap[slug];
-      card.classList.add('is-photo-large');
+    // 매장 카드의 사진·전화·지도 링크를 관리자 값과 잇는다. 버튼과 글은 HTML 에 있다.
+    var MAPS = [
+      ['naver', /naver\.(?:com|me)/i, '네이버 지도', 'https://map.naver.com/p/search/', 'naver_map_url'],
+      ['kakao', /kakao\.com/i, '카카오맵', 'https://map.kakao.com/link/search/', 'kakao_map_url'],
+      ['google', /google\.com\/maps/i, '구글 지도', 'https://www.google.com/maps/search/', 'google_map_url'],
+      ['tmap', /tmap\.life/i, '티맵', 'https://tmap.life/search?query=', 'tmap_url']
+    ];
+    function bindStore(card, prefix) {
+      var nameEl = card.querySelector('[data-cms$=".name"]') || card.querySelector('h3');
+      var labelName = (nameEl ? nameEl.textContent : '매장').replace(/\s*→\s*$/, '').trim();
       var thumb = card.querySelector('.store-thumb');
-      var nameEl = card.querySelector('[data-cms="storydetail.' + slug + '.name"]') || card.querySelector('h3');
-      var labelName = (nameEl ? nameEl.textContent : ('우동키노야 ' + slug)).replace(/\s*→\s*$/, '').trim();
-      var photoKey = num === 'gayang' ? 'storydetail.gayang.photo' : ('store.' + num + '.photo');
       if (thumb) {
         var img = thumb.querySelector('img');
         if (!img) {
@@ -133,139 +136,31 @@
           img.hidden = true;
           thumb.prepend(img);
         }
-        img.setAttribute('data-cms', photoKey);
+        img.setAttribute('data-cms', prefix + '.photo');
         img.setAttribute('data-cms-type', 'img');
         img.setAttribute('data-cms-label', labelName + ' 매장 사진');
+        if (img.getAttribute('src')) img.classList.add('cms-revealed'); // 이미 보이는 사진을 숨겼다 다시 보이지 않게
       }
-      var actions = card.querySelector('.store-actions');
-      if (actions) {
-        var telLink = actions.querySelector('a[href^="tel:"]');
-        var phoneTextEl = Array.from(card.querySelectorAll('.store-meta span')).find(function (s) { return /📞/.test(s.textContent || ''); });
-        var defaultPhone = telLink ? (telLink.getAttribute('href') || '').replace(/^tel:/i, '').trim()
-          : (phoneTextEl ? phoneTextEl.textContent.replace(/[^0-9+-]/g, '') : '0507-1408-1984');
-        if (!defaultPhone) defaultPhone = '0507-1408-1984';
-        var q = encodeURIComponent(labelName);
-        var existKakao = actions.querySelector('a[href*="kakao.com"]');
-        var kakaoHref = existKakao ? existKakao.getAttribute('href') : ('https://map.kakao.com/link/search/' + q);
-        var prefix = num === 'gayang' ? 'storydetail.gayang' : ('store.' + num);
-
-        actions.replaceChildren();
-
-        var btnTel = document.createElement('a');
-        btnTel.href = 'tel:' + defaultPhone;
-        btnTel.className = 'primary';
-        btnTel.setAttribute('data-event', 'store_phone_click');
-        btnTel.setAttribute('data-label', slug + '_detail');
-        btnTel.setAttribute('data-cms-tel', prefix + '.phone');
-        btnTel.textContent = '전화하기';
-        actions.appendChild(btnTel);
-
-        var btnConsult = document.createElement('a');
-        btnConsult.href = '../../contact/';
-        btnConsult.setAttribute('data-event', 'franchise_cta_click');
-        btnConsult.setAttribute('data-label', slug + '_detail');
-        btnConsult.textContent = '문의하기';
-        actions.appendChild(btnConsult);
-
-        var btnGoogle = document.createElement('a');
-        btnGoogle.href = 'https://www.google.com/maps/search/' + q;
-        btnGoogle.target = '_blank';
-        btnGoogle.rel = 'noopener';
-        btnGoogle.setAttribute('data-map-type', 'google');
-        btnGoogle.setAttribute('data-cms-href', prefix + '.google_map_url');
-        btnGoogle.textContent = '🗺 구글맵';
-        actions.appendChild(btnGoogle);
-
-        var btnNaver = document.createElement('a');
-        btnNaver.href = 'https://map.naver.com/p/search/' + q;
-        btnNaver.target = '_blank';
-        btnNaver.rel = 'noopener';
-        btnNaver.setAttribute('data-map-type', 'naver');
-        btnNaver.setAttribute('data-cms-href', prefix + '.naver_map_url');
-        btnNaver.textContent = '🗺 네이버맵';
-        actions.appendChild(btnNaver);
-
-        var btnKakao = document.createElement('a');
-        btnKakao.href = kakaoHref;
-        btnKakao.target = '_blank';
-        btnKakao.rel = 'noopener';
-        btnKakao.setAttribute('data-map-type', 'kakao');
-        btnKakao.setAttribute('data-cms-href', prefix + '.kakao_map_url');
-        btnKakao.textContent = '🗺 카카오맵';
-        actions.appendChild(btnKakao);
-
-        var btnTmap = document.createElement('a');
-        btnTmap.href = 'https://tmap.life/search?query=' + q;
-        btnTmap.target = '_blank';
-        btnTmap.rel = 'noopener';
-        btnTmap.setAttribute('data-map-type', 'tmap');
-        btnTmap.setAttribute('data-cms-href', prefix + '.tmap_url');
-        btnTmap.textContent = '🧭 티맵';
-        actions.appendChild(btnTmap);
-      }
-    });
-    document.querySelectorAll('.store-card[id*="store-"]').forEach(function (card) {
-      var m = card.id.match(/store-(\d+)$/);
-      var thumb = card.querySelector('.store-thumb');
-      if (!m || !thumb) return;
-      var num = m[1];
-      var nameEl = card.querySelector('[data-cms="store.' + num + '.name"]') || card.querySelector('h3');
-      var labelName = (nameEl ? nameEl.textContent : ('매장 ' + num)).replace(/\s*→\s*$/,'').trim();
-      var img = thumb.querySelector('img');
-      if (!img) {
-        img = document.createElement('img');
-        img.className = 'store-cms-photo';
-        img.alt = labelName + ' 사진';
-        img.loading = 'lazy';
-        img.hidden = true;
-        thumb.prepend(img);
-      }
-      img.setAttribute('data-cms', 'store.' + num + '.photo');
-      img.setAttribute('data-cms-type', 'img');
-      img.setAttribute('data-cms-label', labelName + ' 매장 사진');
-      var telEl = card.querySelector('.store-actions a[href^="tel:"]');
-      if (telEl) telEl.setAttribute('data-cms-tel', 'store.' + num + '.phone');
-      var actions = card.querySelector('.store-actions');
-      if (actions) {
-        var q = encodeURIComponent(labelName);
-        Array.from(actions.querySelectorAll('a')).forEach(function (a) {
-          var h = a.getAttribute('href') || '';
-          if (/google\.com\/maps/i.test(h)) {
-            a.setAttribute('data-map-type', 'google');
-            a.setAttribute('data-cms-href', 'store.' + num + '.google_map_url');
-            a.setAttribute('data-cms-label', labelName + ' 구글맵');
-          } else if (/naver\.com|naver\.me/i.test(h)) {
-            a.setAttribute('data-map-type', 'naver');
-            a.setAttribute('data-cms-href', 'store.' + num + '.naver_map_url');
-            a.setAttribute('data-cms-label', labelName + ' 네이버맵');
-          } else if (!/^tel:/i.test(h) && !/kakao\.com|tmap\.life/i.test(h)) {
-            a.setAttribute('data-cms-href', 'store.' + num + '.detail_url');
-            a.setAttribute('data-cms-label', labelName + ' 상세페이지');
-          }
-        });
-        if (!actions.querySelector('[data-map-type="kakao"]')) {
-          var kBtn = document.createElement('a');
-          kBtn.href = 'https://map.kakao.com/link/search/' + q;
-          kBtn.target = '_blank';
-          kBtn.rel = 'noopener';
-          kBtn.setAttribute('data-map-type', 'kakao');
-          kBtn.setAttribute('data-cms-href', 'store.' + num + '.kakao_map_url');
-          kBtn.setAttribute('data-cms-label', labelName + ' 카카오맵');
-          kBtn.textContent = '🗺 카카오맵';
-          actions.appendChild(kBtn);
+      card.querySelectorAll('.store-actions a[href], h3 a[href]').forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (/^tel:/i.test(h)) { a.setAttribute('data-cms-tel', prefix + '.phone'); return; }
+        var map = MAPS.find(function (m) { return m[1].test(h); });
+        if (map) {
+          a.setAttribute('data-map-type', map[0]);
+          a.setAttribute('data-cms-href', prefix + '.' + map[4]);
+          a.setAttribute('data-cms-label', labelName + ' ' + map[2]);
+        } else if (/^store-\d+$/.test(card.id) && document.getElementById('seoul')) { // 매장 찾기 목록에서만
+          a.setAttribute('data-cms-href', prefix + '.detail_url');
+          a.setAttribute('data-cms-label', labelName + ' 상세페이지');
         }
-        if (!actions.querySelector('[data-map-type="tmap"]')) {
-          var tBtn = document.createElement('a');
-          tBtn.href = 'https://tmap.life/search?query=' + q;
-          tBtn.target = '_blank';
-          tBtn.rel = 'noopener';
-          tBtn.setAttribute('data-map-type', 'tmap');
-          tBtn.setAttribute('data-cms-href', 'store.' + num + '.tmap_url');
-          tBtn.setAttribute('data-cms-label', labelName + ' 티맵');
-          tBtn.textContent = '🧭 티맵';
-          actions.appendChild(tBtn);
-        }
-      }
+      });
+    }
+    var detailStoreMap = { guri: '1', yongsan: '2', magok: '3', songdo: '4', euljiro: '5', hapjeong: '6', hanammisa: '10', guro: '15', seomyeon: '19', yeomchang: '40', gayang: 'gayang' };
+    document.querySelectorAll('.store-card[id]').forEach(function (card) {
+      var m = card.id.match(/^store-(\d+)$/), num = m ? m[1] : Object.prototype.hasOwnProperty.call(detailStoreMap, card.id) ? detailStoreMap[card.id] : '';
+      if (!num) return;
+      if (!m) card.classList.add('is-photo-large');
+      bindStore(card, num === 'gayang' ? 'storydetail.gayang' : 'store.' + num);
     });
     // 우리동네 키노야 단독 페이지(store/index.html)에서 store_items 테이블의 추가 매장 렌더링
     if (document.getElementById('seoul') && document.querySelector('.store-list')) {
@@ -273,8 +168,7 @@
         items = (items || []).filter(function (r) { return r.is_published !== false; })
           .sort(function (a, b) { return (a.sort_order || 0) - (b.sort_order || 0); });
         if (!items.length) return;
-        var regionNames = { seoul: 'Seoul · 서울', gyeonggi: 'Gyeonggi · 경기', incheon: 'Incheon · 인천', chungcheong: 'Chungcheong · 충청', daegu: 'Daegu · 대구', busan: 'Busan · 부산', jeju: 'Jeju · 제주' };
-        var jumpNames = { seoul: '서울', gyeonggi: '경기', incheon: '인천', chungcheong: '충청', daegu: '대구', busan: '부산', jeju: '제주' };
+        var regionNames = { seoul: '서울', gyeonggi: '경기', incheon: '인천', chungcheong: '충청', daegu: '대구', busan: '부산', jeju: '제주' };
         items.forEach(function (item) {
           var region = regionNames[item.region] ? item.region : 'seoul';
           var sec = document.getElementById(region);
@@ -287,9 +181,7 @@
           card.id = cardId;
           var thumb = document.createElement('div');
           thumb.className = 'store-thumb';
-          var icon = document.createElement('i');
-          icon.className = 'fa-solid fa-bowl-food store-icon';
-          thumb.appendChild(icon);
+          if (window.KUI) thumb.appendChild(window.KUI.one(window.KUI.icon('bowl', 'store-icon')));
           if (item.photo) {
             try {
               var photoUrl = KinoyaRuntime.safeURL(item.photo, true, true);
@@ -306,15 +198,10 @@
           var h3 = document.createElement('h3');
           var detailUrl = '';
           if (item.detail_url) { try { detailUrl = KinoyaRuntime.safeURL(item.detail_url); } catch (e) {} }
-          if (detailUrl) {
-            var a = document.createElement('a');
-            a.href = detailUrl;
-            a.style.cssText = 'color:inherit;text-decoration:none;';
-            a.textContent = (item.name || '') + ' →';
-            h3.appendChild(a);
-          } else {
-            h3.textContent = item.name || '';
-          }
+          var a = document.createElement('a');
+          a.href = detailUrl || '#' + cardId; // 매장 페이지가 없어도 줄을 누르면 매장 창이 열린다
+          a.textContent = item.name || '';
+          h3.appendChild(a);
           body.appendChild(h3);
           var addr = document.createElement('address');
           addr.textContent = item.address || '';
@@ -324,13 +211,15 @@
             meta.className = 'store-meta';
             if (item.hours || item.closed_days) {
               var hSpan = document.createElement('span');
-              var hText = String(item.hours || '').replace(/^🕒\s*/, '').trim();
+              hSpan.className = 'is-hours';
+              var hText = String(item.hours || '').replace(/^\u{1F552}\s*/u, '').trim();
               var cText = String(item.closed_days || '').trim();
-              hSpan.textContent = '🕒 ' + (hText && cText ? (hText + ' · ' + cText) : (hText || cText));
+              hSpan.textContent = hText && cText ? (hText + ' · ' + cText) : (hText || cText);
               meta.appendChild(hSpan);
             }
             if (item.meta) {
               var span = document.createElement('span');
+              span.className = 'is-note';
               span.textContent = item.meta;
               meta.appendChild(span);
             }
@@ -348,30 +237,16 @@
           if (detailUrl) {
             var det = document.createElement('a');
             det.href = detailUrl;
-            det.textContent = '매장 보기 →';
+            det.textContent = '매장 정보 보기';
             actions.appendChild(det);
           }
           var q = encodeURIComponent(item.name || '우동키노야');
-          var gMap = 'https://www.google.com/maps/search/' + q;
-          var nMap = 'https://map.naver.com/p/search/' + q;
-          var kMap = 'https://map.kakao.com/link/search/' + q;
-          var tMap = 'https://tmap.life/search?query=' + q;
-          if (item.google_map_url) { try { gMap = KinoyaRuntime.safeURL(item.google_map_url); } catch (e) {} }
-          if (item.naver_map_url) { try { nMap = KinoyaRuntime.safeURL(item.naver_map_url); } catch (e) {} }
-          if (item.kakao_map_url) { try { kMap = KinoyaRuntime.safeURL(item.kakao_map_url); } catch (e) {} }
-          if (item.tmap_url) { try { tMap = KinoyaRuntime.safeURL(item.tmap_url); } catch (e) {} }
-          var gBtn = document.createElement('a');
-          gBtn.href = gMap; gBtn.target = '_blank'; gBtn.rel = 'noopener'; gBtn.textContent = '🗺 구글맵';
-          var nBtn = document.createElement('a');
-          nBtn.href = nMap; nBtn.target = '_blank'; nBtn.rel = 'noopener'; nBtn.textContent = '🗺 네이버맵';
-          var kBtn2 = document.createElement('a');
-          kBtn2.href = kMap; kBtn2.target = '_blank'; kBtn2.rel = 'noopener'; kBtn2.textContent = '🗺 카카오맵';
-          var tBtn2 = document.createElement('a');
-          tBtn2.href = tMap; tBtn2.target = '_blank'; tBtn2.rel = 'noopener'; tBtn2.textContent = '🧭 티맵';
-          actions.appendChild(gBtn);
-          actions.appendChild(nBtn);
-          actions.appendChild(kBtn2);
-          actions.appendChild(tBtn2);
+          MAPS.forEach(function (m) {
+            var link = document.createElement('a'), href = m[3] + q;
+            if (item[m[4]]) { try { href = KinoyaRuntime.safeURL(item[m[4]]); } catch (e) {} }
+            link.href = href; link.target = '_blank'; link.rel = 'noopener'; link.setAttribute('data-map-type', m[0]); link.textContent = m[2];
+            actions.appendChild(link);
+          });
           body.appendChild(actions);
           card.appendChild(thumb);
           card.appendChild(body);
@@ -383,11 +258,12 @@
           var heading = sec && sec.querySelector('.store-group-heading');
           if (list && heading) {
             var count = list.querySelectorAll('.store-card').length;
-            heading.textContent = regionNames[rKey] + ' (' + count + '개 매장)';
-            var jumpLink = document.querySelector('.section-jump-links a[href="#' + rKey + '"]');
-            if (jumpLink) jumpLink.textContent = jumpNames[rKey] + '(' + count + ')';
+            heading.textContent = regionNames[rKey] + ' ' + count + '개 매장';
+            var chip = document.querySelector('.st-chips a[href="#' + rKey + '"] small');
+            if (chip) chip.textContent = count;
           }
         });
+        document.dispatchEvent(new CustomEvent('kinoya:stores-added')); // js/ui-store.js 가 목록을 다시 읽는다
       }).catch(function () {});
     }
     var nodes = document.querySelectorAll('[data-cms]');
@@ -396,8 +272,8 @@
     // 깜빡임 방지: 로컬 스토리지에 캐시된 값이 있으면 먼저 즉시 적용 (화면 전환 시 로고 깜빡임 완벽 제거)
     var hadCache = false;
     try {
-      localStorage.removeItem('cms_cache');
-      var cached = localStorage.getItem('cms_cache_v2');
+      ['cms_cache', 'cms_cache_v2'].forEach(function (k) { localStorage.removeItem(k); });
+      var cached = localStorage.getItem('cms_cache_v3');
       if (cached) {
         var cachedData = JSON.parse(cached);
         hadCache = true;
@@ -405,6 +281,7 @@
           var key = el.getAttribute('data-cms');
           if (key && cachedData[key]) applyValue(el, cachedData[key]);
         });
+        document.dispatchEvent(new CustomEvent('kinoya:cms-cached'));
       }
     } catch (e) {}
     if (window.MenuPhotos) MenuPhotos.apply(document);
@@ -466,7 +343,7 @@
         revealPhotos();
         
         // 다음 페이지 이동 시 깜빡임이 없도록 캐시 저장
-        try { localStorage.setItem('cms_cache_v2', JSON.stringify(byKey)); } catch (e) {}
+        try { localStorage.setItem('cms_cache_v3', JSON.stringify(byKey)); } catch (e) {}
         if (window.__kinoyaHydrateFiles) window.__kinoyaHydrateFiles();
         document.dispatchEvent(new CustomEvent('kinoya:cms-ready', { detail: { rows: byKey } }));
       })

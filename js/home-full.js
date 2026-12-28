@@ -177,7 +177,7 @@
       body.append(element(doc,'div',String(item.date||'')+(cleanSource?' · '+cleanSource:''),'news-list-date'),element(doc,'h3',cleanTitle,'news-list-title'));
       if(cleanExcerpt)body.append(element(doc,'p',cleanExcerpt,'news-list-excerpt'));
       const footer=element(doc,'div',null,'news-list-footer');
-      const more=element(doc,'span','더보기 →','news-more-btn');
+      const more=element(doc,'span','더보기','news-more-btn');
       footer.append(more);
       body.append(footer);
       card.append(body);
@@ -237,7 +237,7 @@
       view.setInterval(()=>{if(allowed()&&!frame)sync();},800);
       sync();
      }
-    }catch(e){empty.style.display='';empty.textContent='뉴스를 불러오지 못했습니다. 잠시 후 새로고침해주세요.';}
+    }catch(e){empty.style.display='';empty.textContent='뉴스를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.';}
    })(),
    (async()=>{
     const list=doc.getElementById('resources-list'),empty=doc.getElementById('resources-empty');if(!list)return;
@@ -258,25 +258,25 @@
       const cardId='store-custom-'+String(item.id||'').replace(/[^a-zA-Z0-9_-]/g,'');
       if(list.querySelector('#'+cardId))return;
       const card=element(doc,'article',null,'store-card');card.id=cardId;
-      const thumb=element(doc,'div',null,'store-thumb'),icon=element(doc,'i',null,'fa-solid fa-bowl-food store-icon');thumb.append(icon);
+      const thumb=element(doc,'div',null,'store-thumb');if(window.KUI)thumb.append(window.KUI.one(window.KUI.icon('bowl','store-icon')));
       const photoUrl=safeURL(item.photo);
       if(photoUrl){const img=element(doc,'img',null,'store-cms-photo cms-revealed');img.src=photoUrl;img.alt=(item.name||'매장')+' 사진';img.loading='lazy';thumb.prepend(img);}
       const body=element(doc,'div',null,'store-body'),h3=element(doc,'h3'),detailUrl=safeURL(item.detail_url);
-      if(detailUrl){const a=element(doc,'a',(item.name||'')+' →');a.href=detailUrl;a.style.cssText='color:inherit;text-decoration:none;';h3.append(a);}else h3.textContent=item.name||'';
+      if(detailUrl){const a=element(doc,'a',item.name||'');a.href=detailUrl;a.style.cssText='color:inherit;text-decoration:none;';h3.append(a);}else h3.textContent=item.name||'';
       body.append(h3,element(doc,'address',item.address||''));
-      if(item.hours||item.closed_days||item.meta){const meta=element(doc,'div',null,'store-meta');if(item.hours||item.closed_days){const h=String(item.hours||'').replace(/^🕒\s*/,'').trim(),c=String(item.closed_days||'').trim();meta.append(element(doc,'span','🕒 '+(h&&c?(h+' · '+c):(h||c))));}if(item.meta)meta.append(element(doc,'span',item.meta));body.append(meta);}
+      if(item.hours||item.closed_days||item.meta){const meta=element(doc,'div',null,'store-meta');if(item.hours||item.closed_days){const h=String(item.hours||'').replace(/^🕒\s*/,'').trim(),c=String(item.closed_days||'').trim();meta.append(element(doc,'span',(h&&c?(h+' · '+c):(h||c))));}if(item.meta)meta.append(element(doc,'span',item.meta));body.append(meta);}
       const actions=element(doc,'div',null,'store-actions');
       if(item.phone){const tel=element(doc,'a','전화하기','primary');tel.href='tel:'+String(item.phone).replace(/[^0-9+-]/g,'');actions.append(tel);}
-      if(detailUrl){const det=element(doc,'a','매장 보기 →');det.href=detailUrl;actions.append(det);}
+      if(detailUrl){const det=element(doc,'a','매장 정보 보기');det.href=detailUrl;actions.append(det);}
       const q=encodeURIComponent(item.name||'우동키노야');
       const gMap=safeURL(item.google_map_url)||('https://www.google.com/maps/search/'+q);
       const nMap=safeURL(item.naver_map_url)||('https://map.naver.com/p/search/'+q);
       const kMap=safeURL(item.kakao_map_url)||('https://map.kakao.com/link/search/'+q);
       const tMap=safeURL(item.tmap_url)||('https://tmap.life/search?query='+q);
-      const gBtn=element(doc,'a','🗺 구글맵');gBtn.href=gMap;gBtn.target='_blank';gBtn.rel='noopener';
-      const nBtn=element(doc,'a','🗺 네이버맵');nBtn.href=nMap;nBtn.target='_blank';nBtn.rel='noopener';
-      const kBtn=element(doc,'a','🗺 카카오맵');kBtn.href=kMap;kBtn.target='_blank';kBtn.rel='noopener';
-      const tBtn=element(doc,'a','🧭 티맵');tBtn.href=tMap;tBtn.target='_blank';tBtn.rel='noopener';
+      const gBtn=element(doc,'a','구글 지도');gBtn.href=gMap;gBtn.target='_blank';gBtn.rel='noopener';
+      const nBtn=element(doc,'a','네이버 지도');nBtn.href=nMap;nBtn.target='_blank';nBtn.rel='noopener';
+      const kBtn=element(doc,'a','카카오맵');kBtn.href=kMap;kBtn.target='_blank';kBtn.rel='noopener';
+      const tBtn=element(doc,'a','티맵');tBtn.href=tMap;tBtn.target='_blank';tBtn.rel='noopener';
       actions.append(gBtn,nBtn,kBtn,tBtn);body.append(actions);card.append(thumb,body);list.append(card);
      });
      ['seoul','nationwide'].forEach(code=>{

@@ -1,0 +1,165 @@
+/* 창업 가이드 목록·글, 뉴스 화면(2026-12-28). 구조는 tools/ui/content.mjs(블로그)와 site/news/ 의 HTML, 움직임은 js/ui-content.js
+   1) 찾기 칸·주제 칩  2) 줄 목록(글·소식 공통)  3) 더 보기·빈 화면  4) 글  5) 함께 읽을 글  6) 뉴스 목록  7) 뉴스 보기 */
+
+/* ── 1) 찾기 칸·주제 칩 ── */
+html:root:root:root body :is(.ct-blog,.ct-news,.ct-nv){ padding-top:0 }
+.ct-bar{ display:grid; grid-template-columns:minmax(0,1fr); gap:12px; margin-bottom:22px; padding-top:4px }
+.ct-find{ margin:0 } .ct-find .k-field > input{ height:52px } .ct-find .k-field > button{ top:4px }
+.ct-chips{ position:relative; margin-inline:calc(var(--k-gut) * -1); padding:2px var(--k-gut) } /* 휴대폰에서는 화면 끝까지 밀리게 */
+.ct-chips .is-zero:not([aria-pressed="true"]){ color:var(--k-ink-3); font-weight:500 }
+html:not(.k-js) .ct-bar{ display:none } /* 거르기는 스크립트가 있어야 움직인다. 꺼져 있으면 모든 글이 그대로 보인다 */
+/* 글 수는 칩에 적혀 있으므로 찾은 결과가 있을 때만 보인다. 그 밖에는 화면 읽기 프로그램에만 들린다 */
+.ct-res{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 20px; min-height:44px; margin:-8px 0 4px } html.k-js .ct-res:not(.is-on){ position:absolute; width:1px; height:1px; min-height:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.ct-count{ margin:0; font-size:var(--t-small); font-weight:500; line-height:1.5; color:var(--k-ink-2); font-variant-numeric:tabular-nums; overflow-wrap:anywhere } .ct-res .k-link{ font-size:var(--t-small) } .ct-res .k-link[hidden]{ display:none }
+@media (min-width:1101px){ .ct-bar{ grid-template-columns:minmax(0,320px) minmax(0,1fr); gap:24px; align-items:center } .ct-find .k-field > input{ height:48px } .ct-find .k-field > button{ top:2px } .ct-chips{ margin:0; padding:0; justify-content:flex-end } }
+@media (min-width:761px){ .ct-bar{ margin-bottom:28px } }
+
+/* ── 2) 줄 목록 ── 첫 글은 크게(is-lead), 나머지는 날짜·제목·작은 사진 한 줄 */
+.ct-list{ margin:0; padding:0; list-style:none; border-top:1px solid var(--k-ink) }
+.ct-item{ margin:0; border-bottom:1px solid var(--k-line) } .ct-item[hidden]{ border:0 }
+html:root:root:root body .ct-item > a{ display:grid; grid-template-columns:minmax(0,1fr) 96px; column-gap:16px; align-items:start; padding:14px 0; color:var(--k-ink); text-decoration:none }
+.ct-item > a:focus-visible{ outline-offset:4px }
+.ct-pic{ grid-column:2; grid-row:1; position:relative; overflow:hidden; border-radius:var(--k-r-p); background:var(--k-mist-2) } .ct-pic img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; outline:1px solid rgb(0 0 0/.08); outline-offset:-1px; transition:transform .6s var(--k-out) }
+.ct-tx{ grid-column:1; grid-row:1; min-width:0; overflow-wrap:anywhere } /* 띄어쓰기 없는 긴 주소를 넣어도 화면 밖으로 나가지 않게 */
+html:root:root:root body .ct-mt{ margin:0 0 4px; font-size:var(--t-label); line-height:1.5; color:var(--k-ink-3); opacity:1; font-variant-numeric:tabular-nums } .ct-mt b{ margin-right:6px; font-weight:600; color:var(--k-ai-2) } .ct-mt em{ margin-left:6px; font-style:normal; font-weight:600; color:var(--k-seal) }
+html:root:root:root body .ct-tt{ margin:0; padding:0; border:0; font-size:17px; font-weight:600; line-height:1.48; letter-spacing:-.025em; color:inherit; text-align:left; text-wrap:balance; transition:color .15s } .ct-ib{ display:inline-block }
+html:root:root:root body .ct-ds{ display:none; margin:0; font-size:16px; line-height:1.6; letter-spacing:-.01em; color:var(--k-ink-2); opacity:1 }
+@media (hover:hover){ html:root:root:root body .ct-item > a:hover .ct-tt{ color:var(--k-ai-2) } } @media (hover:hover) and (prefers-reduced-motion:no-preference){ .ct-item > a:hover .ct-pic img{ transform:scale(1.04) } }
+.ct-item.is-lead .ct-pic.k-noimg,.ct-cover[hidden]{ display:none } .ct-item.is-lead:has(.k-noimg) .ct-tx{ padding:0 }
+::highlight(ct-q){ background-color:#f6dfa6; color:inherit }
+
+/* 첫 글 */
+html:root:root:root body .ct-item.is-lead > a{ grid-template-columns:minmax(0,1fr); padding:20px 0 24px }
+.ct-item.is-lead .ct-pic{ grid-column:1 } .ct-item.is-lead .ct-pic img{ aspect-ratio:16/9 } .ct-item.is-lead .ct-tx{ grid-row:2; padding-top:16px }
+html:root:root:root body .ct-item.is-lead .ct-tt{ font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.035em } html:root:root:root body .ct-item.is-lead .ct-mt{ margin-bottom:8px }
+html:root:root:root body .ct-item.is-lead .ct-ds{ display:block; margin-top:10px; font-size:var(--t-body); line-height:1.7 }
+/* 설명의 둘째 문장부터는 넓은 화면의 첫 글, 그리고 찾은 말이 그 뒤에만 있는 줄(is-rest)에서만. is-deep 은 찾은 말이 제목에 없고 설명에 있는 줄 */
+.ct-item time,.ct-by time,.ct-pn time{ white-space:nowrap } .ct-ds-r{ display:none } .ct-item.is-rest .ct-ds-r{ display:inline } html:root:root:root body .ct-item.is-deep .ct-ds{ display:block; margin-top:4px; font-size:15px }
+
+@media (min-width:761px){
+  html:root:root:root body .ct-item:not(.is-lead) > a{ grid-template-columns:var(--ct-c,174px) minmax(0,1fr) 126px; grid-template-rows:auto 1fr; column-gap:24px; align-items:start; padding:14px 0 }
+  .ct-item:not(.is-lead) .ct-pic{ grid-column:3; grid-row:1/span 2 } .ct-pic img{ aspect-ratio:3/2 }
+  .ct-item:not(.is-lead) .ct-tx{ display:contents }
+  html:root:root:root body .ct-item:not(.is-lead) .ct-mt{ grid-column:1; grid-row:1/span 2; margin:0; padding-top:12px } .ct-item:not(.is-lead) .ct-mt :is(b,time,em){ display:block; margin:0 }
+  html:root:root:root body .ct-item:not(.is-lead) .ct-tt{ grid-column:2; grid-row:1; padding-top:7px; font-size:19px } /* 주제와 제목의 첫 줄을 한 높이에 */
+  html:root:root:root body .ct-item:not(.is-lead) .ct-ds{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; grid-column:2; grid-row:2; margin-top:2px } html:root:root:root body .ct-item.is-deep .ct-ds{ -webkit-line-clamp:none; margin-top:2px; font-size:16px }
+}
+@media (min-width:761px) and (max-width:1100px){ .ct-list{ --ct-c:112px } }
+@media (min-width:961px){
+  html:root:root:root body .ct-item.is-lead > a{ grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:24px; align-items:center; padding:28px 0 32px }
+  .ct-item.is-lead .ct-pic{ grid-column:1/8 } .ct-item.is-lead .ct-tx{ grid-column:8/-1; grid-row:1; padding:0 0 0 24px } html:root:root:root body .ct-item.is-lead .ct-ds{ margin-top:14px } .ct-item.is-lead .ct-ds-r{ display:inline } .ct-item.is-lead:has(.k-noimg) .ct-tx{ grid-column:1/9; padding:0 }
+}
+/* 스크립트가 준비될 때까지 처음 12편만(그 뒤로는 js 가 hidden 으로 이어받는다). 수는 content.mjs 의 FIRST 와 같다 */
+html.k-js .ct-list[data-first]:not(.is-on) > li:nth-child(n+13){ display:none }
+@media (prefers-reduced-motion:no-preference){ .ct-item.is-new > a{ animation:ct-in .32s var(--k-out) both } .ct-list.is-swap{ animation:ct-fade .22s ease-out } }
+@media (prefers-reduced-motion:reduce){ .ct-item.is-new > a{ animation:ct-fade .2s both } .ct-pic img,.ct-cover .k-shot img{ transition:none } .ct-cover .k-shot:hover img{ transform:none } }
+@keyframes ct-in{ from{ opacity:0; transform:translateY(10px) } } @keyframes ct-fade{ from{ opacity:.25 } }
+
+/* ── 3) 더 보기·빈 화면 ── */
+.ct-more{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:24px } .ct-more[hidden],.ct-none[hidden]{ display:none } .ct-more p{ margin:0; font-size:var(--t-small); color:var(--k-ink-3); font-variant-numeric:tabular-nums }
+@media (max-width:760px){ .ct-more .k-btn{ flex:1 1 100% } .ct-more p{ width:100%; text-align:center } }
+.ct-none{ padding:clamp(36px,5vw,64px) 0; border-top:1px solid var(--k-ink); border-bottom:1px solid var(--k-line) }
+html:root:root:root body .ct-none :is(h2,.ct-none-t){ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink); overflow-wrap:anywhere } .ct-none p{ margin:8px 0 0; font-size:var(--t-body); line-height:1.7; color:var(--k-ink-2) } .ct-none .k-btns{ margin-top:22px }
+
+/* ── 4) 글 ── */
+.ct-post{ padding-bottom:var(--s-m); background:#fff; color:var(--k-ink) } html:root:root:root body:has(.ct-post) .page-header h1,.ct-toc a,.ct-faq summary h3,.ct-mid-t{ min-width:0; overflow-wrap:anywhere } /* 띄어쓰기 없는 긴 말이 들어와도 화면 밖으로 나가지 않게 */
+.ct-by{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:16px; padding:6px 0; border-block:1px solid var(--k-line) } .ct-by > .ct-share{ grid-column:3 }
+html:root:root:root body .ct-by p{ margin:0; font-size:var(--t-small); line-height:1.6; color:var(--k-ink-3); font-variant-numeric:tabular-nums } .ct-by p > * + *{ margin-left:12px } .ct-by a{ position:relative; white-space:nowrap; font-weight:600; color:var(--k-ai-2); } .ct-by a::after{ content:""; position:absolute; inset:-11px -8px } .ct-soon{ color:var(--k-seal) }
+.ct-share{ display:flex; flex:none; gap:2px; margin-right:-12px } .ct-share button{ display:inline-flex; align-items:center; gap:7px; min-height:44px; padding:0 12px; border:0; border-radius:var(--k-r); background:none; color:var(--k-ink-2); font:600 15px/1 var(--font); letter-spacing:-.02em; cursor:pointer; transition:background-color .15s,color .15s,transform .08s } .ct-share button[hidden],html:not(.k-js) .ct-share{ display:none } .ct-share button:hover{ background:var(--k-mist); color:var(--k-ink) } .ct-share button:active{ transform:scale(.96) } .ct-share .k-i{ font-size:20px }
+@media (max-width:760px){ .ct-by{ grid-template-columns:minmax(0,1fr) auto; padding:2px 0 } .ct-by > .ct-share{ grid-column:2; grid-row:1 } .ct-by > .ct-basis{ grid-column:1/-1; padding-bottom:10px } }
+html:root:root:root body:has(.ct-post) .page-header .breadcrumb :is(.current,.sep:nth-last-child(2)){ display:none } /* 바로 아래 제목과 같은 말이라 뺀다 */
+@media (max-width:389px){ .ct-share button{ width:44px; padding:0; justify-content:center } .ct-share button span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) } }
+.ct-grid{ display:grid; grid-template-columns:minmax(0,1fr); gap:20px; padding-top:clamp(20px,2.6vw,36px) } .ct-main{ min-width:0 }
+.ct-cover{ max-width:768px; margin:0 0 clamp(24px,2.8vw,40px); view-transition-name:ct-cover } .ct-cover img{ aspect-ratio:16/9 }
+/* 목차: PC 는 글 옆에 붙어 지금 읽는 곳을 따라가고, 휴대폰은 막대를 누르면 열린다 */
+.ct-toc > p{ margin:0 0 10px; font-size:var(--t-label); font-weight:600; line-height:1.5; color:var(--k-ink-3) } .ct-toc ol{ position:relative; margin:0; padding:0; list-style:none; border-left:1px solid var(--k-line) } .ct-toc li{ margin:0 }
+.ct-toc a{ display:block; padding:8px 0 8px 18px; font-size:15px; line-height:1.5; letter-spacing:-.02em; color:var(--k-ink-3); text-decoration:none; text-wrap:pretty; transition:color .15s } .ct-toc a:hover{ color:var(--k-ink) } .ct-toc a[aria-current]{ color:var(--k-ink); font-weight:600 }
+.ct-toc .ct-mark{ position:absolute; left:-1px; top:0; width:2px; height:var(--h,0); background:var(--k-ai); transform:translateY(var(--y,0)) } @media (prefers-reduced-motion:no-preference){ .ct-toc .ct-mark{ transition:transform .28s var(--k-out),height .28s var(--k-out) } }
+.ct-tocb{ display:none }
+@media (min-width:1081px){
+  .ct-grid{ grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px } .ct-main{ grid-column:1/9; grid-row:1 } .ct-side{ grid-column:10/-1; grid-row:1 }
+  .ct-toc{ position:sticky; top:calc(var(--k-head) + 28px); max-height:calc(100dvh - var(--k-head) - 64px); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin }
+}
+@media (max-width:1080px){
+  .ct-main{ max-width:768px } html.k-js .ct-side{ display:none }
+  html.k-js .ct-tocb{ display:block; position:sticky; top:calc(var(--k-head) + 4px); z-index:60; margin:0 -6px 22px; transition:top .38s var(--k-out) } html.k-js.k-down .ct-tocb{ top:8px }
+  .ct-tocb button{ display:flex; align-items:center; gap:10px; width:100%; height:50px; padding:0 14px; border:0; border-radius:16px; font:500 15px/1.4 var(--font); letter-spacing:-.02em; text-align:left; cursor:pointer } .ct-tocb button.k-glass{ --g-a:.86 } .ct-tocb .k-i{ font-size:20px; color:var(--k-ai-2) } .ct-tocb-l{ flex:none; font-weight:700 } .ct-tocb-n{ flex:1; min-width:0; overflow:hidden; color:var(--k-ink-2); white-space:nowrap; text-overflow:ellipsis }
+}
+/* 읽은 만큼 차는 줄 */
+.ct-read{ position:fixed; inset:0 0 auto; z-index:101; height:3px; background:var(--k-ai-2); transform:scaleX(var(--p,0)); transform-origin:0 50%; pointer-events:none }
+
+/* 본문 */
+.ct-body{ font-size:var(--t-body); line-height:1.86; letter-spacing:-.012em; color:#262d3e; word-break:keep-all; overflow-wrap:anywhere }
+.ct-body > :not(.ct-tw,.ct-mid){ max-width:680px }
+html:root:root:root body .ct-body :is(p,li,td){ font-size:inherit; line-height:inherit; color:inherit; opacity:1 } .ct-body > p{ margin:0 0 1.2em }
+html:root:root:root body .ct-body > p:first-child{ margin-bottom:1.5em; font-size:var(--t-lead); font-weight:500; line-height:1.78; letter-spacing:-.022em; color:var(--k-ink) }
+.ct-body strong{ font-weight:700; color:var(--k-ink) }
+html:root:root:root body :is(.ct-body h2,.ct-faq h2){ margin:0; padding:0; border:0; font-size:var(--t-h2); font-weight:700; line-height:1.4; letter-spacing:-.035em; text-align:left; color:var(--k-ink) } html:root:root:root body .ct-body h2{ margin:clamp(44px,4.4vw,64px) 0 14px } html:root:root:root body .ct-body > h2:first-child{ margin-top:0 }
+html:root:root:root body .ct-body h3{ margin:32px 0 10px; font-size:var(--t-h3); font-weight:700; line-height:1.48; letter-spacing:-.03em; color:var(--k-ink) }
+.ct-body :is(ul,ol){ margin:0 0 1.4em; padding:0; list-style:none } .ct-body li{ position:relative; margin:0; padding:0 0 0 20px } .ct-body li + li{ margin-top:.5em }
+.ct-body ul > li::before{ content:""; position:absolute; left:2px; top:.8em; width:6px; height:6px; border-radius:50%; background:var(--k-ai-2) } .ct-body ol{ counter-reset:ct } .ct-body ol > li{ counter-increment:ct; padding-left:28px } .ct-body ol > li::before{ content:counter(ct) "."; position:absolute; left:0; top:0; font-weight:700; color:var(--k-ai-2); font-variant-numeric:tabular-nums }
+.ct-body :is(p,li,td) a{ color:var(--k-ai-2); font-weight:500; text-decoration:underline; text-decoration-color:rgb(47 76 154/.4); text-decoration-thickness:1px; text-underline-offset:.24em; transition:text-decoration-color .15s } .ct-body :is(p,li,td) a:hover{ text-decoration-color:currentColor }
+.ct-body blockquote{ margin:1.8em 0; padding:2px 0 2px 20px; border-left:3px solid var(--k-ai); font-weight:500; color:var(--k-ink) } .ct-body blockquote > :last-child{ margin-bottom:0 }
+.ct-body img{ display:block; max-width:100%; height:auto; border-radius:var(--k-r-p) }
+/* 표: 글보다 조금 넓게. 칸이 많으면 휴대폰에서 옆으로 밀고, 첫 칸은 붙잡아 둔다 */
+.ct-tw{ margin:1.7em 0 2.2em; overflow-wrap:normal } .ct-tw .k-table{ border-top:1px solid var(--k-ink) } html:root:root:root body .ct-tw .k-table :is(th,td){ padding:13px 14px; font-size:16px; line-height:1.62; letter-spacing:-.015em } html:root:root:root body .ct-tw .k-table thead th{ padding-block:11px; background:none; font-size:var(--t-label); font-weight:600; color:var(--k-ink-3) } html:root:root:root body .ct-tw .k-table :is(th,td):first-child{ padding-left:0 } .ct-tw .k-table tbody th{ min-width:7em; background:none }
+html:root:root:root body .ct-tw .is-dense :is(th,td){ padding:12px 9px; font-size:15px } .ct-tw .is-dense tbody th{ min-width:0 } /* 다섯 칸부터는 촘촘하게 두어 PC 에서 밀지 않고 다 보이게 */
+.ct-tw:focus-visible{ outline:3px solid #3b7cff; outline-offset:4px }
+@media (max-width:760px){
+  html:root:root:root body .ct-tw .k-table :is(th,td){ padding:12px 10px; font-size:15px } .ct-tw .k-table tbody th{ min-width:5em }
+  .ct-tw .is-wide{ min-width:calc(var(--n) * 148px - 56px) }
+  html:root:root:root body .ct-tw .is-wide :is(thead th,tbody th):first-child{ position:sticky; left:0; z-index:1; max-width:128px; background:#fff; transition:box-shadow .15s } .ct-tw.is-moved .is-wide :is(thead th,tbody th):first-child{ box-shadow:10px 0 12px -10px rgb(22 28 44/.22) }
+}
+/* 글 중간 안내 하나 */
+.ct-mid{ display:flex; align-items:center; justify-content:space-between; gap:16px 32px; margin:clamp(36px,4vw,56px) 0; padding:22px 0; border-block:1px solid var(--k-line-2) } html:root:root:root body .ct-mid-t p{ margin:0; font-size:16px; line-height:1.6; color:var(--k-ink-2) } html:root:root:root body .ct-mid-t b{ font-size:19px; font-weight:700; line-height:1.5; letter-spacing:-.03em; color:var(--k-ink) } .ct-mid-b{ display:flex; flex:none; align-items:center; gap:8px 20px }
+html:root:root:root body .ct-mid-b a.k-btn{ color:#fff; text-decoration:none }
+@media (max-width:760px){ .ct-mid{ display:block } .ct-mid-b{ margin-top:14px } }
+/* 자주 묻는 질문·주의 */
+.ct-faq{ max-width:768px; margin-top:clamp(52px,5.4vw,80px) } .ct-faq .k-accs{ margin-top:18px } .ct-faq .k-acc > summary h3{ margin:0; font:inherit; letter-spacing:inherit; color:inherit } .ct-faq .k-acc p{ max-width:680px; margin:0; font-size:var(--t-body); line-height:1.8; color:var(--k-ink-2) } .ct-faq .k-acc p + p{ margin-top:.8em }
+html:root:root:root body .ct-note{ max-width:680px; margin-top:28px; font-size:var(--t-small); line-height:1.7; color:var(--k-ink-3) }
+
+/* ── 5) 함께 읽을 글 ── */
+.ct-rel > .container::before{ content:""; display:block; height:1px; margin-bottom:var(--s-m); background:var(--k-line) } html:root:root:root body .ct-rel{ padding-top:0 } .ct-rel .k-h{ margin-bottom:clamp(14px,2vw,26px) }
+.ct-rl{ margin:0; padding:0; list-style:none } @media (max-width:760px){ .ct-rl{ border-top:1px solid var(--k-ink) } }
+@media (min-width:761px){
+  .ct-rl{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px } .ct-rl .ct-item{ border:0 } html:root:root:root body .ct-rl .ct-item:not(.is-lead) > a{ display:block; padding:0 } .ct-rl .ct-item .ct-tx{ display:block; padding-top:14px }
+  html:root:root:root body .ct-rl .ct-item .ct-mt{ margin:0 0 4px; padding:0 } .ct-rl .ct-item .ct-mt :is(b,time,em){ display:inline } .ct-rl .ct-item .ct-mt b{ margin-right:6px }
+}
+
+/* ── 6) 뉴스 목록 ── */
+html.k-js #news-grid:not(.is-on){ visibility:hidden } /* 저장해 둔 목록은 자리만 잡고, 새 목록이 오거나 못 받았을 때 보인다 */
+/* 원문이 새 창으로 열리는 기사: 제목 끝에 표시. 줄바꿈이 없는 빈칸에 얹어 마지막 낱말과 떨어지지 않는다 */
+:root{ --ct-out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.5 4.5h6v6M19 5l-8 8M17.5 13.5v6h-13v-13h6'/%3E%3C/svg%3E") }
+.ct-news a[target="_blank"] .ct-tt::after,.ct-pn a[target="_blank"] b::after{ content:"\a0"; padding-left:.86em; background:var(--k-ink-3); -webkit-mask:var(--ct-out) right 58%/.86em no-repeat; mask:var(--ct-out) right 58%/.86em no-repeat }
+html:root:root:root body .ct-news .ct-ds.is-src{ display:block; margin-top:3px; font-size:var(--t-small); line-height:1.5; color:var(--k-ink-3) }
+html:root:root:root body .ct-news .ct-mt{ font-size:var(--t-small) }
+/* 큰 소식과 휴대폰 줄은 날짜 옆에 출처 */
+.ct-news .is-lead .ct-tx{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:12px } .ct-news .is-lead .ct-tx > *{ grid-column:1/-1 } html:root:root:root body .ct-news .is-lead .ct-mt{ grid-area:1/1 } html:root:root:root body .ct-news .is-lead .ct-ds.is-src{ grid-area:1/2; margin:0 }
+.ct-news .no-pic .ct-pic{ display:none } html:root:root:root body .ct-news .ct-item.no-pic:not(.is-lead) > a{ grid-template-columns:minmax(0,1fr) }
+.ct-news .ct-pic.is-tall img{ object-fit:contain }
+@media (max-width:760px){ .ct-news .ct-item:not(.is-lead) .ct-tx{ display:grid; grid-template-columns:auto minmax(0,1fr); column-gap:10px; align-content:start } .ct-news .ct-item:not(.is-lead) .ct-tt{ grid-area:2/1/auto/-1 } html:root:root:root body .ct-news .ct-item:not(.is-lead) .ct-ds.is-src{ grid-area:1/2; margin:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+  html:root:root:root body .ct-news .ct-item:not(.is-lead) > a{ grid-template-columns:minmax(0,1fr) 88px } html:root:root:root body .ct-news .ct-item.no-pic:not(.is-lead) > a{ grid-template-columns:minmax(0,1fr) } .ct-news .ct-item:not(.is-lead) .ct-pic img{ aspect-ratio:1 } }
+@media (min-width:761px){ html:root:root:root body .ct-news .ct-item.no-pic:not(.is-lead) > a{ grid-template-columns:var(--ct-c,174px) minmax(0,1fr) } html:root:root:root body .ct-news .ct-item:not(.is-lead) .ct-mt{ padding-top:10px } }
+@media (min-width:961px){ .ct-news .ct-item.is-lead .ct-pic{ grid-column:7/-1 } .ct-news .ct-item.is-lead .ct-tx{ grid-column:1/7; padding:0 24px 0 0 } html:root:root:root body .ct-news .ct-item.is-lead.no-pic > a{ display:block } .ct-news .ct-item.is-lead.no-pic .ct-tx{ max-width:46rem; padding:0 } }
+.ct-sk .ct-pic{ aspect-ratio:auto } .ct-sk .k-skel{ display:block; border-radius:var(--k-r-p) } .ct-sk .ct-pic > .k-skel{ width:100%; aspect-ratio:3/2 } .ct-sk .is-lead .ct-pic > .k-skel{ aspect-ratio:16/9 } .ct-sk .k-sk-line{ max-width:100% } .ct-sk .is-2{ display:none }
+@media (max-width:760px){ .ct-sk .ct-item:not(.is-lead) .ct-pic > .k-skel{ aspect-ratio:1 } .ct-sk .is-2{ display:block } }
+.ct-fail{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin:0 0 16px } .ct-fail p{ margin:0; font-size:var(--t-small); line-height:1.6; color:var(--k-ink-2) }
+
+/* ── 7) 뉴스 보기 ── 왼쪽에 원문·공유, 오른쪽에 사진과 글. 좁은 화면에서는 글 다음에 */
+.ct-nv [hidden]{ display:none!important } #news-header-title:focus{ outline:0 }
+html:root:root:root body:has(.ct-nv) .page-header.is-text :is(h1,h1 ~ p){ grid-column:1/-1 } html:root:root:root body:has(.ct-nv) .page-header.is-text h1{ max-width:22em; text-wrap:balance; overflow-wrap:anywhere } html:root:root:root body:has(.ct-nv) .page-header.is-text h1 ~ p{ margin-top:12px; padding:0; font-variant-numeric:tabular-nums }
+.ct-nv-g{ display:grid; grid-template-columns:minmax(0,1fr); gap:24px; padding-top:clamp(20px,2.6vw,36px); border-top:1px solid var(--k-line) }
+.ct-nv-s > div{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px } .ct-nv-s .ct-share{ margin:0 0 0 -12px }
+/* 사진 칸은 크기(--w, --h)를 먼저 잡는다. 가로 사진은 글 폭에 맞추되 원래 크기의 1.15배를 넘기지 않는다 */
+.ct-nv-p{ width:min(100%,680px,var(--w,600)*1.15px,min(480px,60vh)*var(--w,600)/var(--h,400)); aspect-ratio:var(--w,600)/var(--h,400); margin:0 0 28px; border-radius:var(--k-r-p) } .ct-nv-p img{ display:block; width:100%; height:100%; object-fit:cover; border-radius:inherit; outline:1px solid rgb(0 0 0/.08); outline-offset:-1px; transition:opacity .3s }
+/* 기사를 받는 동안: 제목·날짜·글의 자리를 실제 크기로 잡고 막대를 그린다. 원래 글은 비치지 않게만 하고 남긴다 */
+html:root:root:root.ct-wait body :is(#news-header-title,#news-header-sub){ position:relative; overflow:hidden; color:transparent!important; white-space:nowrap } html:root:root:root.ct-wait body #news-header-title{ width:100%; height:2.6em } html:root:root:root.ct-wait body #news-header-sub{ width:170px }
+.ct-wait :is(#news-header-title,#news-header-sub)::before,.ct-wait #news-header-title::after{ content:""; position:absolute; left:0; border-radius:8px; background:var(--k-mist-2) } .ct-wait #news-header-title::before{ top:.24em; width:92%; height:.82em } .ct-wait #news-header-title::after{ bottom:.24em; width:54%; height:.82em } .ct-wait #news-header-sub::before{ inset:calc(50% - 7px) 0 auto; height:14px }
+.ct-wait #news-detail-content{ position:relative; min-height:100vh; color:transparent } .ct-wait #news-detail-content::before{ content:""; position:absolute; inset:0 auto 0 0; width:min(100%,680px); background:var(--k-mist-2); --m:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='178'%3E%3Crect y='8' width='100%25' height='14' rx='7'/%3E%3Crect y='38' width='97%25' height='14' rx='7'/%3E%3Crect y='68' width='100%25' height='14' rx='7'/%3E%3Crect y='98' width='95%25' height='14' rx='7'/%3E%3Crect y='128' width='58%25' height='14' rx='7'/%3E%3C/svg%3E"); -webkit-mask:var(--m) 0 0/100% 178px; mask:var(--m) 0 0/100% 178px }
+@media (max-width:760px){ html:root:root:root.ct-wait body #news-header-title{ height:3.9em } .ct-wait #news-header-title::before{ box-shadow:0 1.3em var(--k-mist-2) } }
+html:root:root:root body .ct-nv .ct-body > p:first-child{ margin-bottom:1.2em; font-size:inherit; font-weight:400; line-height:inherit; letter-spacing:inherit; color:inherit } .ct-nv .ct-body > p:last-child{ margin-bottom:0 }
+html:root:root:root body .ct-nv .is-none h2{ margin:0 0 14px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) } .ct-nv .is-none .ct-nv-s{ display:none }
+.ct-pn{ display:grid; margin-top:clamp(40px,4.4vw,64px); border-top:1px solid var(--k-ink) } .ct-pn a{ position:relative; display:grid; grid-template-columns:minmax(0,1fr); gap:3px; align-content:start; min-width:0; overflow-wrap:anywhere; padding:18px 0; border-bottom:1px solid var(--k-line); color:var(--k-ink); text-decoration:none } .ct-pn small{ font-size:var(--t-label); line-height:1.5; color:var(--k-ink-3); font-variant-numeric:tabular-nums } .ct-pn b{ font-size:17px; font-weight:600; line-height:1.5; letter-spacing:-.025em; text-wrap:pretty; transition:color .15s } .ct-pn a:hover b{ color:var(--k-ai-2) }
+.ct-back{ margin:26px 0 0 } .ct-back .k-link::after{ order:-1; transform:scaleX(-1) } .ct-back .k-link:hover::after{ transform:translateX(-4px) scaleX(-1) } /* 돌아가는 링크라 화살표를 앞에 왼쪽으로 */
+@media (min-width:761px){ .ct-pn{ grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px } }
+@media (min-width:961px){ .ct-nv-g{ grid-template-columns:repeat(12,minmax(0,1fr)) } .ct-nv-m{ grid-column:4/-1; grid-row:1 } .ct-nv-s{ grid-column:1/4; grid-row:1 } .ct-nv-s > div{ position:sticky; top:calc(var(--k-head) + 28px); display:grid; justify-items:start; gap:10px } .ct-nv .is-none .ct-nv-m{ grid-column:1/-1 } }

@@ -48,15 +48,16 @@
 
         listEl.innerHTML = rows.map(function (item, idx) {
           var domId = 'faq-dyn-' + (idx + 1);
-          return '<div class="faq-item" data-cat="' + escapeHtml(item.category) + '">' +
+          return '<div class="faq-item" id="q-' + ('0' + (idx + 1)).slice(-2) + '" data-cat="' + escapeHtml(item.category) + '">' +
             '<h2 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="' + domId + '">' +
-              escapeHtml(item.question) + '<span class="q-icon"></span>' +
+              '<span class="q-text">' + escapeHtml(item.question) + '</span><span class="q-icon"></span>' +
             '</button></h2>' +
             '<div class="faq-a" id="' + domId + '"><div class="faq-a-inner">' + KinoyaRuntime.cleanHTML(item.answer || '') + '</div></div>' +
           '</div>';
         }).join('');
 
         listEl.querySelectorAll('.faq-item').forEach(bindAccordion);
+        document.dispatchEvent(new CustomEvent('kinoya:faq-ready')); // 찾기·개수·링크 복사(js/ui-menu.js)를 새 목록에 다시 건다
 
         // 주소창에 #cat-xxx 로 진입한 경우를 위해 카테고리 탭을 다시 한번 적용합니다.
         if (window.location.hash && window.location.hash.indexOf('#cat-') === 0) {

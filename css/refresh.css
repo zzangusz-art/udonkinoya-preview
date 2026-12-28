@@ -47,7 +47,6 @@ html:root body .consult-form :is(input:not([type=radio],[type=checkbox]),textare
 html:root body :is([data-cms="cost.disclaimer.top"],[data-cms="cost.disclaimer.bottom"],[data-cms="menu.disclaimer"]){background-color:var(--rf-cream)!important;border-color:var(--rf-line)!important;box-shadow:none}
 html:root body .model-card:has(> [data-cms="cost.summary.included"]),html:root body .model-card:has(> [data-cms="cost.summary.excluded"]),html:root body #partner-contact .cost-disclaimer{background-color:#fff!important;border-color:var(--rf-line)!important}
 html:root body .store-card .badge{color:#fff}
-html:root .blog-body tbody th,html:root :is(.blog-cover img,.bl-thumb){background:var(--rf-cream)}
 
 @media (min-width:641px) and (max-width:900px){html:root body .store-list.is-photo-xl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}}
 @media (max-width:900px){

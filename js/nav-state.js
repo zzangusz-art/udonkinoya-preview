@@ -37,6 +37,11 @@
       return key;
     } catch (_) { return null; }
   }
+  // A link to one spot on a page (contact/#partner-contact) is current only at that spot,
+  // so arriving at /contact/ through the consult button does not light up the menu group that holds it.
+  function spotOf(link) {
+    try { const url = new URL(link.getAttribute('href'), document.baseURI); return route(url) ? url.hash : ''; } catch (_) { return ''; }
+  }
   function update() {
     frame = 0;
     nav.classList.toggle('is-scrolled', window.scrollY > 20);
@@ -62,8 +67,11 @@
     if (!home && active) {
       best = links.map(linkRoute).filter(key => key && key !== '@social' && (active === key || active.startsWith(key + '/'))).sort((a,b) => b.length - a.length)[0] || null;
     }
+    const here = home ? (sectionId ? '#' + sectionId : '') : location.hash;
+    const exact = !!here && links.some(link => spotOf(link) === here && linkRoute(link) === best);
     links.forEach(link => {
-      const selected = !!best && linkRoute(link) === best;
+      const spot = spotOf(link);
+      const selected = !!best && linkRoute(link) === best && (spot ? spot === here : !exact);
       link.classList.toggle('is-active', selected);
       if (selected) link.setAttribute('aria-current', home ? 'location' : 'page');
       else link.removeAttribute('aria-current');

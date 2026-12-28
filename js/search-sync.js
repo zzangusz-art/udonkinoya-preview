@@ -21,6 +21,10 @@
         price: text(card.querySelector('.menu-catalog-price'))
       }))
     })) : null;
+    // 매장이 여럿인 페이지(영어·일본어 매장 목록)는 검색 정보와 매장 카드를 같은 순서로 짝짓는다. 수가 다르면 손대지 않는다
+    const cards = [...document.querySelectorAll('main .store-card')];
+    let shops = 0, shop = 0;
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(script => { try { const d = JSON.parse(script.textContent); shops += (d['@graph'] || [d]).filter(x => x['@type'] === 'Restaurant').length; } catch {} });
     document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
       let data; try { data = JSON.parse(script.textContent); } catch { return; }
       const graph = data['@graph'] || [data];
@@ -44,7 +48,7 @@
           });
         }
         if (item['@type'] === 'Restaurant') {
-          const card = document.querySelector('main .store-card');
+          const card = shops === 1 ? cards[0] : shops === cards.length ? cards[shop++] : null;
           if (!card) return;
           item.name = text(card.querySelector('h3')) || item.name;
           const phone = card.querySelector('a[href^="tel:"]');
