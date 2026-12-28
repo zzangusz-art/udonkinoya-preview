@@ -27,7 +27,7 @@
       const has = (o, l, at) => l.length && l.every((w) => w.some((x) => inc(o.a, x) || inc(o.b, x) || (!at && inc(o.x, x)))), [one, two] = k === 's' ? shop : k === 'f' ? [sets[0], alts(cut.filter((w) => !/^우동집?$/.test(w)))] : sets;
       const l = data[k].map((o) => {
         let n = 0; if (k === 'g' && (f === '우동' || f === 'ㅇㄷ')) return [0, o]; // '우동키노야 사람들' 이 메뉴보다 먼저 나오지 않게
-        if (onlyCho) n = o.c.startsWith(f) ? 60 : o.c.includes(f) ? 40 : 0;
+        if (onlyCho) n = o.c.startsWith(f) ? (k === 'p' || /\?$/.test(o.t) ? 45 : 60) : o.c.includes(f) ? 40 : 0; // 질문과 글은 제목이 문장이라, 첫 글자가 맞아도 매장·메뉴·페이지 이름보다 앞에 두지 않는다
         else {
           same.forEach((f, i) => { n = Math.max(n, (o.a === f ? 100 : o.a.startsWith(f) ? 80 : inc(o.a, f) ? 60 : inc(o.b, f) ? 30 : inc(o.x, f) ? X[k] || 30 : 0) - (i ? 5 : 0)); }); // 적은 그대로 맞는 것이 먼저, 같은 뜻의 말은 그다음
           if (!n && k === 's' && has(o, one, 1)) n = 55 + (o.a.startsWith(one[0][0]) ? 3 : 0); // '부산 우동' 처럼 지역을 적었으면 매장이 글보다 먼저

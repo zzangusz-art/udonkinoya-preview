@@ -372,7 +372,7 @@
     // 받아 오는 동안 버튼이 깜박이고, 8초 안에 오지 않거나 깨져 있으면 매장 찾기로 보낸다
     if (!finder) finder = new Promise((res, rej) => {
       const el = D.createElement('script'), b = D.querySelector('.nav-find'), end = (f) => { clearTimeout(t); if (b) b.removeAttribute('aria-busy'); f(); }, no = () => end(() => { finder = null; el.remove(); rej(); }), t = setTimeout(no, 8000);
-      if (b) b.setAttribute('aria-busy', 'true'); el.src = window.KUI.searchSrc || new URL('k-search.js?v=0aba1a24', new URL('js/', BASE)).href; el.onload = () => end(res); el.onerror = no; D.head.append(el);
+      if (b) b.setAttribute('aria-busy', 'true'); el.src = window.KUI.searchSrc || new URL('k-search.js?v=9e4ed888', new URL('js/', BASE)).href; el.onload = () => end(res); el.onerror = no; D.head.append(el);
     });
     finder.then(() => stack.length || go(), () => (stack.length ? toast('찾기를 열지 못했습니다.', { tone: 'warn', action: { label: '매장 찾기', run: out } }) : out())); // 그사이 다른 창(상담)을 열었으면 적던 글이 사라지지 않게 그대로 둔다
   }
