@@ -1,5 +1,5 @@
-/* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다. 저절로 움직이는 것은 없다.
- * 1) 넘겨 보는 줄  2) 메뉴 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
+/* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다.
+ * 1) 저절로 넘어가는 메뉴·매장 사진 줄(몇 초마다인지는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
@@ -13,10 +13,10 @@
   const saved = (key) => (rows[key] && rows[key].value != null ? String(rows[key].value).trim() : '');
   const text = (html) => one('<i>' + html.replace(/<br\s*\/?>/gi, '\n') + '</i>').textContent;
 
-  /* ── 1) 넘겨 보는 줄 ── */
+  /* ── 1) 저절로 넘어가는 줄 ── */
   const dishes = $('.hm-dishes'), shops = $('.hm-shop-l');
-  K.rail(dishes.parentElement, { track: dishes, head: $('.hm-menu-h') });
-  K.rail(shops.parentElement, { track: shops, label: '매장 사진', head: $('.hm-shops .hm-bar') });
+  K.rail(dishes.parentElement, { track: dishes, head: $('.hm-menu-h'), sec: () => K.num('menu.autoslide.seconds', 4) });
+  K.rail(shops.parentElement, { track: shops, label: '매장 사진', head: $('.hm-shops .hm-bar'), sec: () => K.num('store.autoslide.seconds', 3) });
 
   // 메뉴 사진을 관리자에서 새로 올렸으면 그 사진을 쓴다(지금 저장된 값은 images/dish/ 의 원본이라 그대로 둔다)
   function photos() {
@@ -56,6 +56,40 @@
     const a = e.target.closest('[data-dish]'); if (!a || !window.HTMLDialogElement || e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault(); dish(list.indexOf(a));
   });
+
+  /* 창업 모델 칸: 누르면 그 칸의 사진·금액·설명·사례를 한 창에서 보여 준다. 화살표로 네 가지를 차례로 견줘 본다.
+   * 글은 화면에 있는 것을 그때그때 옮겨 담으므로 관리자에서 고친 값이 그대로 나온다 */
+  const bento = $('.hm-bento'), ways = $$('.hm-way', bento);
+  const bare = (e) => { const c = e.cloneNode(true); [c, ...$$('*', c)].forEach((x) => ['id', 'data-cms', 'data-cms-label'].forEach((n) => x.removeAttribute(n))); return c; };
+  function way(at) {
+    const d = K.dialog({
+      cls: 'hm-dlg hm-dlg--way', title: ' ', body: `<div class="hm-dlg-in"><div class="hm-dlg-p"></div><div class="hm-dlg-t"><div aria-live="polite"></div><div class="hm-dlg-m"></div>
+        <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 모델">${icon('left')}</button><a class="k-btn" data-lk-open data-k-close>이 모델로 상담 신청</a><button type="button" data-go="1" aria-label="다음 모델">${icon('right')}</button></div></div></div>`,
+      onOpen: (x) => x.el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }),
+    });
+    const box = d.body, ask = $('.k-btn', box);
+    function show() {
+      const w = ways[at], a = $('.hm-way-m a', w), more = $('.hm-way-d,.hm-way-l', w);
+      d.title($('h3', w).textContent); $('.hm-dlg-p', box).replaceChildren(bare($('.hm-way-p', w)));
+      $('[aria-live]', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more));
+      ask.href = a.href; ask.dataset.lkMemo = a.dataset.lkMemo; ask.dataset.label = a.dataset.label; box.scrollTop = 0;
+    }
+    const go = (n) => { at = (at + n + ways.length) % ways.length; show(); };
+    box.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
+    ask.addEventListener('click', () => d.el.close()); // 먼저 닫아 두어야 상담 창을 닫은 뒤 초점이 이 칸으로 돌아온다
+    show(); d.open();
+  }
+  if (window.HTMLDialogElement) {
+    $$('summary', bento).forEach((s) => s.setAttribute('aria-haspopup', 'dialog'));
+    bento.addEventListener('click', (e) => {
+      const w = e.target.closest('.hm-way'), s = w && $('summary', w); if (!w || (e.target.closest('a,button,summary') && !e.target.closest('summary')) || String(getSelection()).trim()) return; // 글을 긁어 고르는 중이면 열지 않는다
+      e.preventDefault(); s.focus({ preventScroll: true }); way(ways.indexOf(w));
+    });
+  }
+  // 월매출 막대는 화면에 들어올 때 자란다
+  if (!K.calm.matches && 'IntersectionObserver' in window && bento.getBoundingClientRect().top > innerHeight) {
+    const bars = $('.hm-way-l.is-v', bento), io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); bento.classList.remove('is-wait'); } }, { rootMargin: '0px 0px -12% 0px' }); bento.classList.add('is-wait'); io.observe(bars);
+  }
 
   /* ── 3) 매장 찾기: 적는 대로 판 안에서 고른다. Enter 는 매장 찾기 페이지로(폼 그대로). 찾는 규칙은 그 페이지(js/ui-store.js)와 같게 두어 매장 수가 어긋나지 않는다 ── */
   const form = $('.hm-panel'), input = form.elements.q, wipe = $('.k-field > button', form), found = $('.hm-found', form), chips = $('.k-chips', form);
@@ -114,7 +148,7 @@
   /* ── 5) 유튜브: 구역이 가까워지면 목록을 받는다. 받는 동안은 자리 표시, 못 받으면 채널 안내 한 줄 ── */
   const social = $('#social'), shortBox = $('#shorts-section'), videoBox = $('#videos-section');
   const wait = '<li aria-hidden="true"><span class="hm-clip"><span class="k-photo k-skel"></span><i class="k-sk-line"></i><i class="k-sk-line"></i></span></li>';
-  const rail = (box) => { const ul = $('ul', box); box.hidden = false; ul.innerHTML = wait.repeat(6); return K.rail(box, { track: ul, head: $('.hm-bar', box) }); };
+  const rail = (box) => { const ul = $('ul', box); box.hidden = false; ul.innerHTML = wait.repeat(6); return K.rail(box, { track: ul, name: $('h3', box).textContent.trim(), head: $('.hm-bar', box), sec: () => K.num('social.youtube.autoslide.seconds', 4) }); };
   const clip = (v, isShort) => `<li><a class="hm-clip" href="https://www.youtube.com/${isShort ? 'shorts/' : 'watch?v='}${encodeURIComponent(v.youtube_id)}" target="_blank" rel="noopener noreferrer" data-id="${esc(v.youtube_id)}"><span class="k-photo"><img src="${esc(v.thumbnail || 'https://i.ytimg.com/vi/' + encodeURIComponent(v.youtube_id) + '/hqdefault.jpg')}" alt="" width="480" height="360" loading="lazy" decoding="async"><em>${esc(v.duration || '')}</em></span><b>${esc(v.title)}</b><small>${[v.views && '조회 ' + String(v.views).replace(/\s+회$/, '회'), !isShort && v.published_at].filter(Boolean).map(esc).join(' · ')}</small></a></li>`;
   function fill(box, items, isShort) {
     if (!items.length) { box.hidden = true; return; }

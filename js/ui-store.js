@@ -282,7 +282,7 @@
     const ad = card.querySelector('address'), name = flat((card.querySelector('h3') || {}).textContent).replace(/^우동키노야\s+/, '');
     if (ad) { const b = K.one(copyBtn()); ad.after(b); b.onclick = () => K.copy(flat(ad.textContent), `${name} 주소를 복사했습니다`); }
     const dish = D.querySelector('.st-dish'), near = D.querySelector('.st-near');
-    if (dish) { K.rail(dish, { track: '.st-dish-l', label: '메뉴 사진 넘겨 보기', head: dish.querySelector('.k-h') }); dish.querySelectorAll('.k-photo').forEach((p) => K.skel(p, p.firstElementChild)); }
+    if (dish) { K.rail(dish, { track: '.st-dish-l', label: '메뉴 사진', head: dish.querySelector('.k-h'), sec: () => K.num('menu.autoslide.seconds', 4) }); dish.querySelectorAll('.k-photo').forEach((p) => K.skel(p, p.firstElementChild)); }
     // 관리자에서 고친 값은 적힌 그대로 들어온다. 풀어 쓴 칸과 짧게 적은 줄을 거기에 맞춘다
     const again = () => {
       const row = card.querySelector('.st-raw'), old = card.querySelector('.st-time');

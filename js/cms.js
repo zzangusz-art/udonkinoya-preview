@@ -155,7 +155,7 @@
         }
       });
     }
-    var detailStoreMap = { guri: '1', yongsan: '2', magok: '3', songdo: '4', euljiro: '5', hapjeong: '6', hanammisa: '10', guro: '15', seomyeon: '19', yeomchang: '40', gayang: 'gayang' };
+    var detailStoreMap = { guri: '1', yongsan: '2', magok: '3', euljiro: '5', hapjeong: '6', hanammisa: '10', guro: '15', seomyeon: '19', yeomchang: '40', gayang: 'gayang' };
     document.querySelectorAll('.store-card[id]').forEach(function (card) {
       var m = card.id.match(/^store-(\d+)$/), num = m ? m[1] : Object.prototype.hasOwnProperty.call(detailStoreMap, card.id) ? detailStoreMap[card.id] : '';
       if (!num) return;

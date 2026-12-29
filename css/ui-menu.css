@@ -239,7 +239,8 @@ html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item:nth-of-type(1
 /* ── 4) 창업 FAQ ──────────────────────────────────
    찾기 칸과 분류 탭이 한 판으로 위에 붙는다. 넓은 화면은 왼쪽에 분류 이름, 오른쪽에 질문 */
 .fq{ padding-bottom:var(--s-m) }
-.fq-bar{ position:sticky; top:calc(var(--k-head) + 10px); z-index:60; display:flex; align-items:center; gap:8px; margin-inline:-8px; padding:8px; border-radius:var(--k-r-l); transition:top .38s var(--k-out),background-color .28s } html.k-down .fq-bar{ top:12px }
+.fq-bar{ position:sticky; top:calc(var(--k-head) + 10px); z-index:60; display:flex; align-items:center; gap:8px; margin-inline:-8px; padding:8px; border-radius:var(--k-r-l); transition:top .38s var(--k-out) } html.k-down .fq-bar{ top:12px }
+@media (min-width:1141px){ .fq-bar::before{ content:""; position:absolute; z-index:-1; inset:-10px 0 auto; height:9px; background:#fff } } /* 메뉴바와 이 판 사이 틈으로 질문 글자가 비치지 않게 */
 html:not(.k-js) .fq-bar{ display:none }
 html:has(.fq-find > input:focus){ scroll-padding-top:0!important } /* 위에 붙은 찾기 칸에 적을 때 브라우저가 화면을 되올리지 않게 */
 .fq-find{ flex:0 0 312px } .fq-find > .k-i{ left:14px; width:20px; height:20px; margin-top:-10px } html:root:root .fq-find > input{ height:48px; padding:0 44px 0 42px; border-radius:var(--k-r) } html:root:root .fq-find > button{ top:2px; right:2px }

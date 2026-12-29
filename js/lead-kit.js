@@ -400,7 +400,7 @@
   function dock() {
     if (!window.HTMLDialogElement || document.querySelector('.lk-dock')) return;
     var d = document.createElement('div');
-    d.className = 'lk-dock k-glass';
+    d.className = 'lk-dock';
     d.setAttribute('role', 'complementary');
     d.setAttribute('aria-label', '바로 상담');
     d.innerHTML =

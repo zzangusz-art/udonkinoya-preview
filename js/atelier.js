@@ -7,7 +7,7 @@
     // 맨 위로 단추는 화면 오른쪽 아래에, 목차 단추는 쪽 안 바로가기 줄 끝에 둔다(바로가기가 넘치거나 줄에 없는 구역이 더 있을 때만). 창·글래스는 js/ui-kit.js 것을 쓴다
     const K = window.KUI, calmNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tools = document.createElement('div'); tools.className = 'atelier-tools';
-    const top = document.createElement('button'); top.type = 'button'; top.className = 'k-top k-glass'; top.setAttribute('aria-label', { en: 'Back to top', ja: 'ページの先頭へ' }[document.documentElement.lang] || '맨 위로 이동');
+    const top = document.createElement('button'); top.type = 'button'; top.className = 'k-top'; top.setAttribute('aria-label', { en: 'Back to top', ja: 'ページの先頭へ' }[document.documentElement.lang] || '맨 위로 이동');
     if (K) top.innerHTML = K.icon('up'); else top.textContent = '↑';
     top.onclick = () => window.scrollTo({ top: 0, behavior: calmNow() ? 'instant' : 'smooth' });
     const bar = document.querySelector('main > .section-jump .section-jump-links'), row = bar && (bar.querySelector('.k-scroller') || bar);
@@ -15,7 +15,7 @@
       const names = {'top':'첫 화면','social':'영상','numbers':'숫자로 보는 숙성면','brand-story':'브랜드 이야기','noodle':'48시간 숙성면','people':'우동키노야 사람들','proof':'구리본점 매출 사례','model':'창업 모델','franchise-guide':'창업 방식과 비용','stores':'매장 안내','menu-preview':'메뉴','faq-preview':'창업 FAQ','news-full':'뉴스','resources-full':'자료실','final':'창업 상담','roles':'맡은 일','quick-consult':'상담 신청서'};
       const text = el => { const c = el.cloneNode(true); c.querySelectorAll('.en-deco,[hidden]').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
       const label = s => { const h = s.querySelector('h2,h3'); return s.dataset.toc || (h && text(h)) || names[s.id] || ''; };
-      const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'k-toc-b k-glass k-glass--light'; trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-label', '페이지 목차'); trigger.title = '페이지 목차';
+      const trigger = document.createElement('button'); trigger.type = 'button'; trigger.className = 'k-toc-b k-solid'; trigger.setAttribute('aria-haspopup', 'dialog'); trigger.setAttribute('aria-label', '페이지 목차'); trigger.title = '페이지 목차';
       trigger.innerHTML = K.icon('list');
       trigger.onclick = () => {
         const line = innerHeight * .4, seen = sections.filter(s => s.getClientRects().length && label(s));

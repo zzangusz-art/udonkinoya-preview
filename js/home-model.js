@@ -52,11 +52,11 @@
       while (el && el !== root) { p.unshift(Array.prototype.indexOf.call(el.parentNode.childNodes,el)); el = el.parentNode; }
       return p.join('_');
     }
-    // Add photo slots to all 11 store cards, without removing their badges.
-    doc.querySelectorAll('.hm-shop-l .hm-shop').forEach((card,i) => {
-      const thumb = card.querySelector('.k-photo'); if (!thumb || thumb.querySelector('img')) return;
+    // Add a photo slot to store cards that have none, using the number written on the card itself (home.store.N).
+    doc.querySelectorAll('.hm-shop-l .hm-shop').forEach(card => {
+      const thumb = card.querySelector('.k-photo'), own = card.querySelector('[data-cms^="home.store."]'); if (!thumb || !own || thumb.querySelector('img')) return;
       const img = doc.createElement('img'); img.alt = (card.querySelector('b') || card).textContent.trim() + ' 사진'; img.loading='lazy';
-      img.setAttribute('data-cms', 'home.store.' + (i % 11 + 1) + '.photo'); img.setAttribute('data-cms-type','img');
+      img.setAttribute('data-cms', own.getAttribute('data-cms').replace(/^(home\.store\.\d+)\..*$/, '$1.photo')); img.setAttribute('data-cms-type','img');
       img.style.cssText='width:100%;height:100%;object-fit:cover;position:absolute;inset:0;visibility:hidden;';
       thumb.prepend(img);
     });

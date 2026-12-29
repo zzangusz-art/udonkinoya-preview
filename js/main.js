@@ -11,7 +11,7 @@
 if (!document.getElementById('atelier-script')) {
   var atelierScript = document.createElement('script');
   atelierScript.id = 'atelier-script';
-  atelierScript.src = new URL('atelier.js?v=a441ea93', document.currentScript.src).href;
+  atelierScript.src = new URL('atelier.js?v=dbb2441b', document.currentScript.src).href;
   document.head.append(atelierScript);
 }
 

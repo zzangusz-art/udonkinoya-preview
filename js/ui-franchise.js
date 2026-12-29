@@ -12,19 +12,14 @@
     list.addEventListener('pointerover', function (e) { var t = e.target.closest('[role="tab"]'); if (t) warm(D.getElementById(t.getAttribute('aria-controls'))); });
     list.addEventListener('kui:tab', function (e) {
       var p = e.detail.panel; warm(p); p.querySelectorAll('.k-photo > img').forEach(function (im) { K.skel(im.parentElement, im); });
-      var see = p.querySelector('.fc-see'); if (see) see.scrollLeft = 0;
       try { history.replaceState(Object.assign({}, history.state, { fcModel: p.id }), ''); } catch (x) {}
     });
     var last = history.state && history.state.fcModel;
     if (last && !location.hash && panes.some(function (p) { return p.id === last; })) K.tabs(list).pick(last);
   }
 
-  // 휴대폰에서 옆으로 넘기는 사진과 그림: 키보드로도 넘길 수 있게 초점을 받게 한다
-  function swipe() {
-    var ss = D.querySelectorAll('.fc-see'), mq = matchMedia('(max-width:600px)'); if (!ss.length) return;
-    var run = function () { ss.forEach(function (s) { if (mq.matches) { s.tabIndex = 0; s.setAttribute('role', 'group'); s.setAttribute('aria-label', '사진과 그림, 옆으로 넘겨 보기'); } else ['tabindex', 'role', 'aria-label'].forEach(function (a) { s.removeAttribute(a); }); }); };
-    run(); mq.addEventListener('change', run);
-  }
+  // 휴대폰에서는 모델마다 사진과 배치 그림이 한 줄로 서고, 저절로 넘어간다
+  function swipe() { D.querySelectorAll('.fc-see').forEach(function (s) { K.rail(s, { label: '매장 사진과 배치 그림', sec: 6 }); }); }
 
   // 견적표: 휴대폰에서는 이름을 누르면 포함 내역이 펼쳐진다. 넓은 화면으로 바뀌면 원래 표로 되돌린다
   function costRows() {
@@ -92,9 +87,9 @@
     addEventListener('load', function () { D.fonts.ready.then(function () { setTimeout(function () { if (!used) el.scrollIntoView({ block: 'start', behavior: 'instant' }); root.style.scrollBehavior = ''; }, 80); }); });
   }
 
-  // 리뉴얼 사례: 좁은 화면에서는 옆으로 넘겨 본다
+  // 리뉴얼 사례: 좁은 화면에서는 한 줄로 서서 저절로 넘어간다
   function renewals() {
     var box = D.querySelector('.fc-ren'), row = box && box.querySelector('.fc-ren-l'); if (!row) return;
-    K.rail(box.querySelector('.container'), { track: row, label: '리뉴얼 사례', head: box.querySelector('.k-h') });
+    K.rail(box.querySelector('.container'), { track: row, label: '리뉴얼 사례', head: box.querySelector('.k-h'), sec: 5 });
   }
 })();

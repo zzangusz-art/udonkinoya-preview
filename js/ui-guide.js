@@ -7,6 +7,7 @@
  *  days   서류를 모두 받은 날을 고르면 계약 전 숙고 기간을 하루씩 세어 보여 준다(14일, 자문을 받으면 7일)
  *  check  계약 전에 적어 볼 여섯 가지에 표시 칸을 단다. 표시는 이 브라우저에만 남는다
  *  answers 키노야 안내의 답 모두 펼치기와 지역 단추   docs  자료실 목록(관리자 저장값)과 미리보기 자리 표시
+ *  rail   휴대폰에서 한 줄로 서는 사진(조리 과정·메뉴·사례)은 저절로 넘어간다
  *  terms  어려운 말의 뜻. 관리자에서 고치는 글 안에 단추를 넣으면 저장할 때 글자가 빠지므로 화면에서만 붙인다 */
 (function () {
   'use strict';
@@ -142,7 +143,7 @@
     $$('[data-gd-pick]').forEach((b) => redo.push(pick(b)));
     $$('[data-gd-days]').forEach(days);
     $$('[data-gd-check]').forEach((t) => redo.push(check(t)));
-    $$('.gd-film').forEach((f) => { const fit = () => (f.scrollWidth - f.clientWidth > 4 ? f.setAttribute('tabindex', '0') : f.removeAttribute('tabindex')); fit(); addEventListener('resize', fit, { passive: true }); }); // 옆으로 밀 것이 없는 폭에서는 Tab 이 서지 않게
+    [['.gd-film', '조리 과정', 3], ['.gd-dish', '메뉴 사진', 4], ['.gd-cases', '업종변경 사례', 8]].forEach(([sel, name, sec]) => $$(sel).forEach((f) => K.rail(f, { name, sec }))); // 휴대폰에서 한 줄로 서는 사진. 읽을 숫자가 있는 사례는 천천히 넘긴다
     $$('[data-gd-all]').forEach(answers); $$('#resources-list').forEach(docs);
     bars(); parts(); terms();
     D.addEventListener('kinoya:cms-ready', () => redo.forEach((f) => f())); // 관리자 저장값이 들어온 다음 한 번 더

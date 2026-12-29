@@ -45,6 +45,7 @@ html:root:root body .nd-step > h3{ margin:0; font-size:var(--t-h3); font-weight:
   .nd-line.is-down{ left:0; top:0; width:calc((100% - 120px)/6 + 24px); height:100% } .nd-line.is-down .is-ink{ clip-path:inset(-4px -20px calc(100% - var(--tip,100%)) -20px) }
   .nd-line.is-flat{ display:none }
 }
+@media (min-width:1141px){ html.k-js .nd-stage{ top:calc(var(--k-head) + 84px); height:min(640px,calc(100vh - var(--k-head) - 124px)) } } /* 메뉴바와 바로가기 아래에 붙는다 */
 @media (max-width:960px){
   .nd-h{ margin-bottom:26px }
   html.k-js .nd-stage{ --strip:26px; position:sticky; top:0; z-index:5; height:calc(clamp(210px,33svh,360px) + var(--strip)); margin-inline:calc(-1*var(--k-gut)); background:var(--k-cloth) }
