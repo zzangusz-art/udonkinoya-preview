@@ -45,7 +45,7 @@ html:root:root body .nd-step > h3{ margin:0; font-size:var(--t-h3); font-weight:
   .nd-line.is-down{ left:0; top:0; width:calc((100% - 120px)/6 + 24px); height:100% } .nd-line.is-down .is-ink{ clip-path:inset(-4px -20px calc(100% - var(--tip,100%)) -20px) }
   .nd-line.is-flat{ display:none }
 }
-@media (min-width:1141px){ html.k-js .nd-stage{ top:calc(var(--k-head) + 84px); height:min(640px,calc(100vh - var(--k-head) - 124px)) } } /* 메뉴바와 바로가기 아래에 붙는다 */
+@media (min-width:1141px){ html.k-js .nd-stage{ top:calc(var(--k-head) + 76px); height:min(640px,calc(100vh - var(--k-head) - 116px)) } } /* 메뉴바와 바로가기 아래에 붙는다 */
 @media (max-width:960px){
   .nd-h{ margin-bottom:26px }
   html.k-js .nd-stage{ --strip:26px; position:sticky; top:0; z-index:5; height:calc(clamp(210px,33svh,360px) + var(--strip)); margin-inline:calc(-1*var(--k-gut)); background:var(--k-cloth) }
@@ -61,7 +61,7 @@ html:root:root body .nd-step > h3{ margin:0; font-size:var(--t-h3); font-weight:
   html[lang] main #numbers{ scroll-margin-top:16px } html:root main .nd-walk button{ scroll-margin-top:84px }
 }
 
-@media (min-width:901px) and (max-width:1100px){ .br-story{ padding-right:14px } .nd-scale{ margin-right:14px } } /* 오른쪽에 떠 있는 단추에 글 끝이 닿지 않게 */
+@media (min-width:901px) and (max-width:1100px){ .br-story{ padding-right:14px } .nd-scale{ margin-right:14px } } /* 오른쪽에 떠 있는 버튼에 글 끝이 닿지 않게 */
 
 /* 본사와 매장이 하는 일 */
 .nd-tech-h.is-top{ align-items:start; margin-bottom:0 } .nd-tech-h:not(.is-top){ align-items:end } .nd-tech-h .k-t.is-lead + .k-t{ margin-top:10px } html[lang="en"] .nd-tech-h .is-lead br{ display:none } @media (max-width:640px){ html[lang="en"] .nd-tech-h h2 br{ display:none } }
@@ -101,7 +101,7 @@ html:root:root body .nd-flow h3{ margin:0 0 28px; font-size:var(--t-h3); font-we
 .br-story > h3,html:root:root body .br-story h3{ margin:0 0 12px; font-size:var(--t-h3); font-weight:700; line-height:1.45; letter-spacing:-.03em; color:var(--k-ink) }
 html:root:root body .br-story h3:not(:first-child),html:root:root body .br-more > h3{ margin-top:44px }
 .br-story .k-t{ color:var(--k-ink) } .br-more > p{ max-width:36em; margin:0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink) } .br-more > p + p{ margin-top:1em } .br-more b{ font-weight:700 }
-/* 스크립트가 켜지기 전부터 접힌 모양으로 그려, 연 뒤에 아래 구역이 밀리지 않게 한다. 58px 는 뒤이어 붙는 단추 자리. 스크립트를 못 받으면 4초 뒤에 글을 편다 */
+/* 스크립트가 켜지기 전부터 접힌 모양으로 그려, 연 뒤에 아래 구역이 밀리지 않게 한다. 58px 는 뒤이어 붙는 버튼 자리. 스크립트를 못 받으면 4초 뒤에 글을 편다 */
 html.k-js #br-more:not([data-on]){ padding-bottom:58px } @keyframes br-open{ to{ height:auto; margin-top:1em; visibility:visible } }
 html.k-js:root:root body #br-more:not([data-on]) > p:nth-of-type(n+3),html.k-js:root:root body #br-more:not([data-on]) > p:nth-of-type(n+3) ~ *{ height:0; margin:0; overflow:hidden; visibility:hidden; animation:br-open 1ms 4s forwards }
 .br-more > .br-in{ margin:32px 0 0 } .br-more > [hidden]{ margin:0!important; padding:0 } .br-more-b{ margin-top:14px } .br-more-b::after{ -webkit-mask-image:var(--k-chev); mask-image:var(--k-chev) } .br-more-b:hover::after{ transform:translateY(3px) } .br-more-b[aria-expanded="true"]::after{ transform:rotate(180deg) }
@@ -150,7 +150,7 @@ html:root:root body .pp-set > h3{ grid-column:1/-1; margin:0 0 calc(20px - clamp
 }
 .pp-one .k-photo img{ transform:scale(var(--z,1)); transform-origin:var(--zo,50% 40%); transition:transform .6s var(--k-out) } .pp-one .k-photo img[data-cms-type="img"]{ visibility:visible!important; animation:none!important }
 html:root:root body .pp-one h4{ margin:0; font-size:var(--t-h3); font-weight:700; line-height:1.4; letter-spacing:-.03em; color:var(--k-ink) } .pp-one p{ margin:0 } .pp-role{ font-size:var(--t-small); font-weight:600; line-height:1.6; color:var(--k-ink) } .pp-one .pp-d{ max-width:24em; margin-top:8px; font-size:var(--t-body); line-height:1.65; color:var(--k-ink-2) }
-.pp-cat{ font-size:var(--t-small); color:var(--k-ink-3) } html.k-js .pp-cat{ display:none } /* 분야 이름은 창 안의 고르는 단추에 쓴다 */
+.pp-cat{ font-size:var(--t-small); color:var(--k-ink-3) } html.k-js .pp-cat{ display:none } /* 분야 이름은 창 안의 고르는 버튼에 쓴다 */
 .pp-open{ position:absolute; inset:0; width:100%; padding:0; border:0; border-radius:var(--k-r-p); background:none; cursor:pointer; -webkit-tap-highlight-color:transparent } .pp-open:focus-visible{ outline:3px solid var(--k-ai-2); outline-offset:4px }
 .pp-one .pp-plus{ position:absolute; right:12px; bottom:12px; display:grid; place-items:center; width:36px; height:36px; border-radius:12px; background:rgb(var(--k-night-rgb)/.72); color:#fff; transition:background-color .2s } .pp-plus .k-i{ width:20px; height:20px }
 @media (hover:hover){ .pp-one:hover .k-photo img{ transform:scale(calc(var(--z,1)*1.03)) } .pp-one:hover .pp-plus{ background:var(--k-ai) } }
@@ -171,7 +171,7 @@ html:root:root body .pp-one h4{ margin:0; font-size:var(--t-h3); font-weight:700
 .pp-pick span{ display:block; margin-bottom:6px; border-radius:var(--k-r-p); overflow:hidden; box-shadow:0 0 0 0 var(--k-ai); transition:box-shadow .2s } .pp-pick img{ display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; opacity:.62; transition:opacity .2s } .pp-pick [aria-current="true"]{ color:var(--k-ai); font-weight:700 } .pp-pick [aria-current="true"] span{ box-shadow:0 0 0 2px #fff,0 0 0 4px var(--k-ai) } .pp-pick [aria-current="true"] img{ opacity:1 } @media (hover:hover){ .pp-pick button:hover img{ opacity:1 } }
 @media (max-width:640px){
   .pp-dlg .k-dlg-h{ inset:0 0 auto; padding:24px 10px 8px; justify-content:flex-end } .pp-dlg .k-x{ background:rgb(255 255 255/.82); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--k-ink) } .pp-v-t{ flex:none; gap:20px; padding:20px 20px calc(20px + env(safe-area-inset-bottom,0px)) } .pp-v-t .pp-d{ margin-top:12px; min-height:5.2em }
-  .pp-v{ display:flex; flex-direction:column; max-height:calc(min(88dvh,100dvh - 40px) - 16px) } .pp-v-p{ flex:0 1 auto; aspect-ratio:auto; height:min(104vw,44svh); min-height:170px } /* 화면이 낮으면 사진이 줄어 아래 고르는 단추까지 한눈에 들어온다 */
+  .pp-v{ display:flex; flex-direction:column; max-height:calc(min(88dvh,100dvh - 40px) - 16px) } .pp-v-p{ flex:0 1 auto; aspect-ratio:auto; height:min(104vw,44svh); min-height:170px } /* 화면이 낮으면 사진이 줄어 아래 고르는 버튼까지 한눈에 들어온다 */
 }
 @media (max-width:640px) and (max-height:600px){ .pp-v-t{ gap:12px; padding-block:14px 14px } .pp-pick{ padding-top:14px } .pp-pick img{ aspect-ratio:1/1; object-position:50% 20% } }
 @media (min-width:641px) and (max-height:600px){ .pp-v-p{ aspect-ratio:auto } .pp-v-t{ gap:16px; padding:24px 20px 20px 24px } .pp-pick{ padding-top:14px } } /* 옆으로 눕힌 휴대폰 */

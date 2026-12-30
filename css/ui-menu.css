@@ -33,7 +33,7 @@ html:root:root:root body .mn-grid .mn-temp{ grid-area:3/1; margin-top:10px }
 html:root:root:root body .mn-grid .menu-catalog-price{ grid-area:3/2; margin-top:10px }
 html:root:root:root body .mn-grid .menu-catalog-price:has(br){ grid-area:3/1/auto/-1; font-size:var(--t-small); font-weight:600; line-height:1.7 }
 
-/* 칸 전체가 단추. 스크립트가 넣는다 */
+/* 칸 전체가 버튼. 스크립트가 넣는다 */
 .mn-open{ position:absolute; inset:0; z-index:2; width:100%; height:100%; padding:0; border:0; border-radius:var(--k-r-p); background:none; cursor:pointer; -webkit-tap-highlight-color:transparent }
 .mn-open:focus-visible{ outline-offset:6px }
 .mn-zoom{ position:absolute; right:10px; bottom:10px; z-index:2; display:grid; place-items:center; width:36px; height:36px; border-radius:12px; font-size:19px; opacity:0; transition:opacity .2s }
@@ -137,7 +137,7 @@ html:root:root:root body .qa-item.k-acc > summary h3{ margin:0; color:inherit } 
 .mn-d-t .k-btn{ align-self:stretch; margin-top:auto } .mn-d-k + .k-btn{ position:relative } .mn-d-k::after{ content:""; display:block; height:20px }
 @media (max-width:760px){
   .mn-dlg .k-dlg-in{ height:min(88dvh,712px) } .mn-dlg .k-dlg-b{ display:flex }
-  .mn-d{ flex:1; display:flex; flex-direction:column; min-height:100% } .mn-d-p{ flex:1 0 auto; min-height:min(75vw,46dvh) } /* 창 높이를 고정해 이전·다음 단추가 손가락 밑에서 움직이지 않게 하고, 남는 자리는 사진이 채운다 */
+  .mn-d{ flex:1; display:flex; flex-direction:column; min-height:100% } .mn-d-p{ flex:1 0 auto; min-height:min(75vw,46dvh) } /* 창 높이를 고정해 이전·다음 버튼이 손가락 밑에서 움직이지 않게 하고, 남는 자리는 사진이 채운다 */
   .mn-d-t{ padding:20px 20px calc(18px + env(safe-area-inset-bottom,0px)) } .mn-d-c{ padding:0 } .mn-d-t h2{ font-size:22px; margin-top:2px } .mn-d-d{ margin-top:6px!important; font-size:16px } .mn-d-w{ margin-top:16px!important } .mn-d-w > div{ padding:10px 0 }
   .mn-d-n{ top:min(37.5vw,23dvh); width:44px; height:44px; margin-top:-22px } .mn-d-n.is-prev{ left:10px } .mn-d-n.is-next{ right:10px } .mn-d-no{ bottom:10px }
   .mn-dlg .k-x{ background:rgb(var(--k-night-rgb)/.56); -webkit-backdrop-filter:blur(16px) saturate(1.5); backdrop-filter:blur(16px) saturate(1.5); box-shadow:inset 0 1px 0 rgb(255 255 255/.36); color:#fff }
@@ -147,7 +147,7 @@ html:root:root:root body .qa-item.k-acc > summary h3{ margin:0; color:inherit } 
 }
 
 /* ── 3) 창업 상담 ─────────────────────────────────
-   넓은 화면은 왼쪽에 전화번호·주소, 오른쪽에 신청서. 휴대폰은 전화 단추 → 세 단계 신청서 */
+   넓은 화면은 왼쪽에 전화번호·주소, 오른쪽에 신청서. 휴대폰은 전화 버튼 → 세 단계 신청서 */
 html:root:root:root body main:has(> .ct-form) > .page-header{ padding-bottom:0 }
 html:root:root:root body main:has(> .ct-form) > .page-header > .container{ display:block }
 html:root:root:root body main:has(> .ct-form) > .page-header p{ max-width:32em; margin-top:14px }
@@ -201,7 +201,7 @@ html:root:root:root body .ct-help h2{ font-size:17px; font-weight:700; line-heig
 
 @media (min-width:961px){
   main:has(> .ct-form){ display:grid; grid-template-columns:var(--k-edge) minmax(0,471fr) 123fr minmax(0,571fr) var(--k-edge); grid-template-rows:auto auto auto auto 1fr; padding-bottom:var(--s-l) }
-  main:has(> .ct-form) > *{ grid-column:1/-1; min-width:0 }
+  main:has(> .ct-form) > :where(.page-header,.ct-call,.ct-form,.ct-info,.ct-help,.qa-brief){ grid-column:1/-1; min-width:0 }
   html:root:root:root body main:has(> .ct-form) > .page-header{ grid-area:1/2 } html:root:root:root body main:has(> .ct-form) > .page-header > .container{ max-width:none; padding:0 }
   main > .ct-call{ grid-area:2/2; position:relative; margin-top:28px; padding:18px 0 20px; border-top:1px solid var(--k-ink) } .ct-tel{ display:inline-block } .ct-tel b{ margin:2px 0 4px; font-size:48px }
   .ct-copy{ position:absolute; right:0; top:38px; display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:0; border-radius:12px; background:var(--k-mist); color:var(--k-ink); font:600 15px/1 var(--font); letter-spacing:-.02em; cursor:pointer; transition:background-color .15s,transform .08s } .ct-copy:hover{ background:var(--k-mist-2) } .ct-copy:active{ transform:scale(.96) } .ct-copy .k-i{ font-size:19px }
@@ -223,7 +223,7 @@ html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item:nth-of-type(1
 @media (max-width:640px){
   .ct-info{ display:none } /* 주소와 이메일은 아래 사업자 정보에 그대로 있다 */
   html:root:root:root body main:has(> .ct-form) > .qa-brief{ padding:28px 0 var(--s-m) }
-  html.k-js .ct-f:not(.is-steps)::before{ content:""; display:block; height:64px } html.k-js .ct-f .ct-act{ min-height:56px } /* 단계 표시와 다음 단추가 들어올 자리 */
+  html.k-js .ct-f:not(.is-steps)::before{ content:""; display:block; height:64px } html.k-js .ct-f .ct-act{ min-height:56px } /* 단계 표시와 다음 버튼이 들어올 자리 */
   .ct-f.is-steps .ct-steps{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:0 0 20px; padding:0; list-style:none }
   .ct-steps button{ display:block; width:100%; min-height:44px; padding:10px 0 0; border:0; border-top:3px solid var(--k-line-2); background:none; color:var(--k-ink-3); font:600 14px/1.4 var(--font); letter-spacing:-.02em; text-align:left; vertical-align:top; cursor:pointer; transition:border-color .2s,color .2s } .ct-steps li{ display:flex; align-items:flex-start } .ct-steps .is-on button{ border-color:var(--k-ai); color:var(--k-ai) } .ct-steps .is-done button{ border-color:var(--k-ai) }
   html.k-js .ct-f .ct-step:not(.is-on),html.k-js .ct-f:not([data-at="2"]) :is(.form-submit,.form-note){ display:none!important }
@@ -240,7 +240,7 @@ html:root:root:root body main:has(> .ct-form) > .qa-brief .qa-item:nth-of-type(1
    찾기 칸과 분류 탭이 한 판으로 위에 붙는다. 넓은 화면은 왼쪽에 분류 이름, 오른쪽에 질문 */
 .fq{ padding-bottom:var(--s-m) }
 .fq-bar{ position:sticky; top:calc(var(--k-head) + 10px); z-index:60; display:flex; align-items:center; gap:8px; margin-inline:-8px; padding:8px; border-radius:var(--k-r-l); transition:top .38s var(--k-out) } html.k-down .fq-bar{ top:12px }
-@media (min-width:1141px){ .fq-bar::before{ content:""; position:absolute; z-index:-1; inset:-10px 0 auto; height:9px; background:#fff } } /* 메뉴바와 이 판 사이 틈으로 질문 글자가 비치지 않게 */
+@media (min-width:1141px){ .fq-bar{ top:var(--k-head); transition:border-radius .2s } html:not(.k-down) .fq-bar.is-stuck{ border-radius:0 0 var(--k-r-l) var(--k-r-l) } html:has(.fq-bar){ scroll-padding-top:calc(var(--k-head) + 72px)!important } } /* PC: 메뉴바 아래 끝에 붙는다. 질문 주소(#q-NN)로 오거나 탭 키로 옮겨 가면 이 판 아래에 선다 */
 html:not(.k-js) .fq-bar{ display:none }
 html:has(.fq-find > input:focus){ scroll-padding-top:0!important } /* 위에 붙은 찾기 칸에 적을 때 브라우저가 화면을 되올리지 않게 */
 .fq-find{ flex:0 0 312px } .fq-find > .k-i{ left:14px; width:20px; height:20px; margin-top:-10px } html:root:root .fq-find > input{ height:48px; padding:0 44px 0 42px; border-radius:var(--k-r) } html:root:root .fq-find > button{ top:2px; right:2px }
@@ -304,7 +304,7 @@ html:root:root:root body main:has(> .mn) > .section-jump .section-jump-links a{ 
 @media (max-width:360px){ .ct-opts.is-s label > span{ padding-inline:2px } .ct-opts.is-s b{ white-space:nowrap } .ct-opts:not(.is-s) label > span{ padding-inline:12px } }
 @media (min-width:961px){ html[lang="ja"]:root:root:root body main:has(> .ct-form) > .page-header p{ max-width:25em } }
 html[lang="ja"]:root:root:root body main:has(> .mn-duo) .page-header h1{ max-width:11em } /* 제목 폭이 칸과 거의 같아 글꼴이 오기 전후로 한 줄과 두 줄을 오가던 것을 두 줄로 고정 */
-/* 휴대폰 글자 크기를 1.5배 넘게 키운 화면(ui-kit.js 가 html.k-big 을 붙인다): 고르기 단추는 한 줄에 하나, 단계 이름과 가격은 칸에 맞춘다 */
+/* 휴대폰 글자 크기를 1.5배 넘게 키운 화면(ui-kit.js 가 html.k-big 을 붙인다): 고르기 버튼은 한 줄에 하나, 단계 이름과 가격은 칸에 맞춘다 */
 html.k-big .ct-opts,html.k-big .ct-opts.is-s{ grid-template-columns:minmax(0,1fr) } html.k-big .ct-opts.is-s label > span{ align-items:flex-start; padding-inline:14px } html.k-big .ct-steps button{ font-size:11px }
 @media (max-width:760px){ html.k-big:root:root:root:root .has-strips .ph-photo.is-strips figcaption{ font-size:8px } html.k-big .has-strips .ph-photo figcaption :is(a,span){ overflow-wrap:normal } }
 html.k-big .mn-d-w > div{ flex-wrap:wrap; gap:0 16px } html.k-big .mn-d-w dd{ overflow-wrap:normal }

@@ -38,6 +38,7 @@
         <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 메뉴">${icon('left')}</button><a class="k-btn">메뉴판에서 보기</a><button type="button" data-go="1" aria-label="다음 메뉴">${icon('right')}</button></div></div></div>`,
       onOpen: (x) => x.el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }),
     });
+    $('.k-dlg-t', d.el).setAttribute('aria-live', 'polite'); // 다음 메뉴로 넘기면 이름도 읽어 준다
     const box = d.body, img = $('img', box), row = (dt, dd, won) => `<div><dt>${esc(dt)}</dt><dd${won ? ' class="is-won"' : ''}>${esc(dd)}</dd></div>`;
     function show() {
       const a = list[at], key = a.dataset.dish, [group, id] = key.split('.'), cat = ((window.MenuCatalog || {}).categories || []).find((c) => c.id === group), it = (cat && cat.items.find((x) => x[0] === id)) || [], im = $('img', a);
@@ -61,17 +62,19 @@
    * 글은 화면에 있는 것을 그때그때 옮겨 담으므로 관리자에서 고친 값이 그대로 나온다 */
   const bento = $('.hm-bento'), ways = $$('.hm-way', bento);
   const bare = (e) => { const c = e.cloneNode(true); [c, ...$$('*', c)].forEach((x) => ['id', 'data-cms', 'data-cms-label'].forEach((n) => x.removeAttribute(n))); return c; };
+  // 금액에 들지 않는 항목도 창 안에서 함께 읽게 한다(낱말 풀이 버튼은 글자만)
+  const extra = () => { const n = bare($('.hm-way-n .k-note', bento)); $$('.k-term', n).forEach((b) => b.replaceWith(b.textContent)); return n; };
   function way(at) {
     const d = K.dialog({
       cls: 'hm-dlg hm-dlg--way', title: ' ', body: `<div class="hm-dlg-in"><div class="hm-dlg-p"></div><div class="hm-dlg-t"><div aria-live="polite"></div><div class="hm-dlg-m"></div>
         <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 모델">${icon('left')}</button><a class="k-btn" data-lk-open data-k-close>이 모델로 상담 신청</a><button type="button" data-go="1" aria-label="다음 모델">${icon('right')}</button></div></div></div>`,
       onOpen: (x) => x.el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }),
     });
-    const box = d.body, ask = $('.k-btn', box);
+    const box = d.body, ask = $('.k-btn', box); $('.k-dlg-t', d.el).setAttribute('aria-live', 'polite'); // 다음 모델로 넘기면 이름도 읽어 준다
     function show() {
       const w = ways[at], a = $('.hm-way-m a', w), more = $('.hm-way-d,.hm-way-l', w);
       d.title($('h3', w).textContent); $('.hm-dlg-p', box).replaceChildren(bare($('.hm-way-p', w)));
-      $('[aria-live]', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more));
+      $('[aria-live]', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more), extra());
       ask.href = a.href; ask.dataset.lkMemo = a.dataset.lkMemo; ask.dataset.label = a.dataset.label; box.scrollTop = 0;
     }
     const go = (n) => { at = (at + n + ways.length) % ways.length; show(); };
@@ -81,8 +84,9 @@
   }
   if (window.HTMLDialogElement) {
     $$('summary', bento).forEach((s) => s.setAttribute('aria-haspopup', 'dialog'));
+    let was = ''; bento.addEventListener('pointerdown', () => { was = String(getSelection()); });
     bento.addEventListener('click', (e) => {
-      const w = e.target.closest('.hm-way'), s = w && $('summary', w); if (!w || (e.target.closest('a,button,summary') && !e.target.closest('summary')) || String(getSelection()).trim()) return; // 글을 긁어 고르는 중이면 열지 않는다
+      const w = e.target.closest('.hm-way'), s = w && $('summary', w), now = String(getSelection()); if (!w || (e.target.closest('a,button,summary') && !e.target.closest('summary')) || (e.detail && now.trim() && now !== was)) return; // 이 칸의 글을 긁어 고르는 중이면 열지 않는다. 다른 곳에 골라 둔 글은 상관없다
       e.preventDefault(); s.focus({ preventScroll: true }); way(ways.indexOf(w));
     });
   }

@@ -52,7 +52,7 @@
     const set = () => { const r = rest(); r.forEach((e) => (open ? e.removeAttribute('hidden') : e.setAttribute('hidden', 'until-found'))); btn.hidden = !r.length; btn.setAttribute('aria-expanded', String(open)); btn.firstChild.data = open ? '접기' : '이어서 읽기'; };
     const turn = (to, quiet) => {
       if (to === open) return; const h0 = box.offsetHeight, y0 = btn.getBoundingClientRect().top; open = to; set(); try { history.replaceState({ ...(history.state || {}), brMore: to }, ''); } catch (e) {}
-      if (!to) { scrollBy({ top: btn.getBoundingClientRect().top - y0, behavior: 'instant' }); return; } // 접어도 단추가 눈앞에 그대로 있게
+      if (!to) { scrollBy({ top: btn.getBoundingClientRect().top - y0, behavior: 'instant' }); return; } // 접어도 버튼이 눈앞에 그대로 있게
       if (quiet || K.calm.matches || !box.animate) return;
       box.animate([{ height: h0 + 'px', overflow: 'clip' }, { height: box.offsetHeight + 'px', overflow: 'clip' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
     };
@@ -61,7 +61,7 @@
     box.after(btn); set(); box.dataset.on = ''; D.addEventListener('kinoya:cms-ready', set); // 관리자에서 고친 글로 바뀐 뒤에도 같은 자리에서 접는다
   }
 
-  /* ── 우동키노야 사람들: 누르면 큰 사진과 소개. 분야 단추, 화살표, 사진 밀기로 다른 사람을 본다 ── */
+  /* ── 우동키노야 사람들: 누르면 큰 사진과 소개. 분야 버튼, 화살표, 사진 밀기로 다른 사람을 본다 ── */
   function people(cards) {
     const get = (c, s) => { const e = c.querySelector(s); return e ? e.textContent.trim() : ''; };
     const pic = (c) => { const i = c.querySelector('img'); return i && !i.hidden && i.getAttribute('src') ? i.src : ''; };

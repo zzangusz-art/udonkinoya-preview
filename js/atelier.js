@@ -4,7 +4,7 @@
   function enhance() {
     if (document.querySelector('.atelier-tools') || !document.querySelector('main')) return;
     const sections = [...document.querySelectorAll('main > section[id]')].filter(el => el.getClientRects().length && getComputedStyle(el).display !== 'none');
-    // 맨 위로 단추는 화면 오른쪽 아래에, 목차 단추는 쪽 안 바로가기 줄 끝에 둔다(바로가기가 넘치거나 줄에 없는 구역이 더 있을 때만). 창·글래스는 js/ui-kit.js 것을 쓴다
+    // 맨 위로 버튼은 화면 오른쪽 아래에, 목차 버튼은 쪽 안 바로가기 줄 끝에 둔다(바로가기가 넘치거나 줄에 없는 구역이 더 있을 때만). 창·글래스는 js/ui-kit.js 것을 쓴다
     const K = window.KUI, calmNow = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
     const tools = document.createElement('div'); tools.className = 'atelier-tools';
     const top = document.createElement('button'); top.type = 'button'; top.className = 'k-top'; top.setAttribute('aria-label', { en: 'Back to top', ja: 'ページの先頭へ' }[document.documentElement.lang] || '맨 위로 이동');

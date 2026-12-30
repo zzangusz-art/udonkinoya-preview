@@ -46,7 +46,7 @@
       var c = src.cloneNode(true); c.removeAttribute('data-cms'); c.removeAttribute('data-cms-label');
       var box = D.createElement('div'); if (h) { var t = D.createElement('h3'); t.innerHTML = h.innerHTML; box.append(t); } box.append(c); box.append(K.one('<p class="fc-letter-n">우동키노야 대표 김민찬</p>'));
       var d = K.dialog({ kind: 'modal', title: '대표가 드리는 말씀', body: box, cls: 'fc-letter-d', foot: '<a class="k-btn" href="' + new URL('contact/', K.base).href + '" data-lk-open data-lk-memo="창업안내 페이지, 대표 말씀을 읽고 문의" data-label="franchise_letter" data-k-close>창업 상담 신청</a>' }).open();
-      d.el.querySelector('.k-dlg-f [data-lk-open]').addEventListener('click', function () { d.el.close(); }); // 먼저 닫아 두어야 상담 창을 닫은 뒤 초점이 이 단추로 돌아온다
+      d.el.querySelector('.k-dlg-f [data-lk-open]').addEventListener('click', function () { d.el.close(); }); // 먼저 닫아 두어야 상담 창을 닫은 뒤 초점이 이 버튼으로 돌아온다
     });
   }
 

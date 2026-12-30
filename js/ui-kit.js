@@ -67,7 +67,7 @@
 
   /* ── 창 ── */
   const stack = [];
-  const lock = () => H.classList.toggle('k-lock', stack.length > 0);
+  const lock = () => H.classList.toggle('k-lock', stack.length > 0 || !!D.querySelector('.nav-mobile-panel.is-open')); // 휴대폰 메뉴에서 연 창을 닫아도 뒤 페이지는 멈춰 둔다
   // o: { kind, title, label, body(문자열·노드), foot, cls, onOpen(d), onClose(d), keep, url }
   function dialog(o) {
     const id = 'k-dlg-' + (++seq);
@@ -280,6 +280,11 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); addEventListener('resize', run); run();
   }
 
+  /* ── PC: 메뉴바 바로 아래에 붙은 줄에 .is-stuck. 붙어 있는 동안 위쪽 모서리를 펴서 메뉴바와 한 덩어리로 보이게 한다 ── */
+  function stuck(el) {
+    if (!('IntersectionObserver' in window)) return; new IntersectionObserver((v) => { const e = v[v.length - 1]; el.classList.toggle('is-stuck', e.intersectionRatio < 1 && e.boundingClientRect.top < 90); }, { rootMargin: '-77px 0px 0px', threshold: 1 }).observe(el);
+  }
+
   /* ── 탭: [role=tablist] 안의 [role=tab][aria-controls]. 처음 고른 칸은 aria-selected="true" ──
         칸을 숨길 때 hidden="until-found" 를 써서 브라우저의 '페이지에서 찾기'로도 열린다. o: { onChange(tab, panel) } */
   function tabs(list, o) {
@@ -313,10 +318,20 @@
     if (reveal(el)) requestAnimationFrame(() => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
   }
 
-  /* ── 상단 막대의 색: 늘 흰색. 관리자에서 로고를 바꿨으면(남색 바탕에 맞춘 밝은 로고) 남색 막대로 둔다 ── */
+  /* ── 상단 막대의 색: 늘 흰색. 관리자에서 로고를 바꿨으면 그 그림을 보고 정한다. 진한 로고와 바탕이 채워진 로고는 흰 막대에 그대로(own), 바탕이 비치는 밝은 로고는 남색 막대에(dark) ── */
   function logoTone() {
     const h = D.querySelector('.k-header'), g = h && h.querySelector('.nav-logo img:not(.is-ink)'); if (!g) return;
-    const set = () => { const s = g.getAttribute('src'), t = s && !/logo-header/.test(s) ? 'dark' : 'light'; if (h.dataset.tone !== t) h.dataset.tone = t; };
+    const pale = () => {
+      try {
+        const c = D.createElement('canvas'), x = c.getContext('2d'); c.width = 90; c.height = 30; x.drawImage(g, 0, 0, 90, 30); const p = x.getImageData(0, 0, 90, 30).data; let sum = 0, n = 0, full = 0;
+        for (let i = 0; i < p.length; i += 4) { const a = p[i + 3] / 255; sum += a * (.2126 * p[i] + .7152 * p[i + 1] + .0722 * p[i + 2]); n += a; if (a > .9) full++; }
+        return full < 2600 && n > 0 && sum / n > 150;
+      } catch { return true; } // 다른 곳에 있는 그림이라 읽을 수 없으면 예전처럼 밝은 로고로 본다
+    };
+    const set = () => {
+      const s = g.getAttribute('src'), own = !!s && !/logo-header/.test(s); if (own && !(g.complete && g.naturalWidth)) { g.addEventListener('load', set, { once: true }); return; } // 새 로고가 도착할 때까지는 기본 로고를 보여 준다
+      const t = !own || g.naturalWidth < 8 ? 'light' : pale() ? 'dark' : 'own'; /* 파일이 없으면 서버가 1px 그림을 준다. 그때는 기본 로고 */ if (h.dataset.tone !== t) h.dataset.tone = t;
+    };
     set(); new MutationObserver(set).observe(g, { attributes: true, attributeFilter: ['src'] });
   }
 
@@ -337,7 +352,7 @@
     return (l.length ? l : all).map((w) => (loose ? w.replace(/^(.{2,}?)(역점|점|역)$/, '$1') : w));
   }
 
-  /* ── 홈페이지 안에서 찾기: 단추, / 키, Ctrl+K. 실제 화면은 js/k-search.js ── */
+  /* ── 홈페이지 안에서 찾기: 버튼, / 키, Ctrl+K. 실제 화면은 js/k-search.js ── */
   let finder = null;
   function search(q) {
     const out = () => { location.href = new URL('store/', BASE).href; }, go = () => (window.KUI.openSearch ? window.KUI.openSearch(q || '') : out()); if (window.KUI.openSearch) return go();
@@ -442,6 +457,7 @@
       g.addEventListener('focusout', (e) => { if (!g.contains(e.relatedTarget)) set(g, false); });
     });
     D.addEventListener('pointerdown', (e) => { if (!e.target.closest('.nav-g')) only(null); });
+    D.addEventListener('keydown', (e) => { if (e.key === 'Escape') { clearTimeout(t); only(null); } }); // 마우스로 펼친 것도 Esc 로 닫힌다
     if (menu) ink(menu, { on: '.nav-g:has(a.is-active) > .nav-t, .nav-menu > a.is-active', hover: '.nav-t, .nav-menu > a' });
     // 휴대폰 드로어: 여닫기는 main.js, 어두운 바탕과 닫기 버튼만 여기서 잇는다
     const panel = D.querySelector('.nav-mobile-panel'), btn = nav.querySelector('.nav-mobile-toggle');
@@ -452,6 +468,7 @@
       const me = { close: () => { if (panel.classList.contains('is-open')) btn.click(); } };
       new MutationObserver(() => { const on = panel.classList.contains('is-open'); H.classList.toggle('k-lock', on || stack.length > 0); on ? held(me) : freed(me); }).observe(panel, { attributes: true, attributeFilter: ['class'] });
     }
+    addEventListener('pageshow', (e) => { if (!e.persisted) return; clearTimeout(t); only(null); if (panel && btn && panel.classList.contains('is-open')) btn.click(); }); // 뒤로 가기로 돌아왔을 때 떠날 때 펼쳐 둔 메뉴가 그대로 남지 않게
   }
 
   /* ── 전화번호 칸: 적는 대로 010-0000-0000 모양으로 ── */
@@ -497,17 +514,20 @@
     bad[0].focus(); return false;
   }
 
-  /* ── 상단 메뉴는 PC 에서 늘 떠 있다(2026-12-29). 좁거나 낮은 화면에서만 내려가는 동안 치우고(.k-down), 24px 넘게 올라가면 되돌린다. 많이 내려오면 '맨 위로' 버튼을 보인다 ── */
+  /* ── 상단 메뉴는 PC 에서 늘 떠 있다(2026-12-29). 좁거나 낮은 화면에서만 내려가는 동안 치우고(.k-down. 폭 641~1140px 이고 높이가 480px 를 넘으면 바로가기·찾기 판·목차처럼 둘째 줄이 있는 페이지만), 24px 넘게 올라가면 되돌린다. 많이 내려오면 '맨 위로' 버튼을 보인다 ── */
   function scrolls() {
     let y0 = null, up = 0, raf = 0, hold = 0; const small = matchMedia('(max-width:1140px),(max-height:480px)'); small.addEventListener('change', () => { if (!small.matches) H.classList.remove('k-down'); });
     const head = D.querySelector('main .page-header,.hero'); let past = 0; addEventListener('resize', () => { past = 0; }); // 머리 높이는 처음 필요할 때 잰다(여는 동안 배치 계산을 재촉하지 않게)
     const run = () => {
-      raf = 0; const y = scrollY; if (y0 == null) y0 = y; const d = y - y0; if (!past) past = head ? Math.max(200, head.offsetTop + head.offsetHeight - 80) : 340; H.classList.toggle('k-far', y > innerHeight * 1.2); H.classList.toggle('k-past', y > past); if (Math.abs(d) < 2) return; y0 = y;
-      if (D.querySelector('.nav-mobile-panel.is-open')) return; const jumping = performance.now() < hold;
-      if (d > 0) { up = 0; if (y > 200 && small.matches) H.classList.add('k-down'); } else if (!jumping) { up -= d; if (up > 24 || y < 120) H.classList.remove('k-down'); } if (y < 120 && !jumping) H.classList.remove('k-down');
+      raf = 0; const y = scrollY, now = performance.now(); if (y0 == null) { y0 = y; if (y > 200 && small.matches && now < hold) H.classList.add('k-down'); } const d = y - y0; if (!past) past = head ? Math.max(200, head.offsetTop + head.offsetHeight - 80) : 340; H.classList.toggle('k-far', y > innerHeight * 1.2); H.classList.toggle('k-past', y > past); if (Math.abs(d) < 2) return; y0 = y;
+      if (D.querySelector('.nav-mobile-panel.is-open,.nav-g.is-open')) return; const jumping = now < hold; if (jumping) hold = Math.max(hold, now + 200); // 멀리 옮겨 갈 때는 1.1초를 넘긴다. 움직이는 동안에는 계속 붙잡는다
+      if (d > 0) { up = 0; if (y > 200 && small.matches) H.classList.add('k-down'); } else if (!jumping) { up -= d; if (up > 24 || y < 120) H.classList.remove('k-down'); } if (y < 120 && (!jumping || d < 0)) H.classList.remove('k-down');
     };
+    // #주소로 들어온 화면은 내려와 있는 것으로 본다. 글꼴과 그림이 자리를 잡으며 조금 되올라가도 메뉴바를 꺼내지 않는다(찾아온 자리를 가린다)
+    const aimed = () => { if (location.hash.length > 1) hold = performance.now() + 1500; }; aimed(); addEventListener('load', aimed, { once: true }); addEventListener('hashchange', aimed);
     // 쪽 안 링크로 위쪽 구역에 갈 때 상단 메뉴가 되돌아와 제목을 가리지 않게 잠깐 붙잡는다
-    D.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute('href').length > 1) { hold = performance.now() + 1100; if (small.matches && H.classList.contains('k-jump')) H.classList.add('k-down'); } });
+    D.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a[href^="#"]:not(.skip-link)'); if (a && a.getAttribute('href').length > 1) { hold = performance.now() + 1100; if (small.matches && H.classList.contains('k-jump')) H.classList.add('k-down'); } });
+    ['wheel', 'touchstart', 'keydown'].forEach((n) => addEventListener(n, () => { hold = 0; }, { passive: true })); // 손으로 움직이기 시작하면 놓는다
     // 입력칸이나 푸터가 보이는 동안에는 떠 있는 버튼을 감춘다(가림 방지)
     if ('IntersectionObserver' in window) { const on = new Set(), io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? on.add(e.target) : on.delete(e.target))); H.classList.toggle('k-form', on.size > 0); }, { rootMargin: '-30% 0px -12% 0px' }); D.querySelectorAll('main [data-lead-form], main .consult-form, .footer').forEach((e) => io.observe(e)); }
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); D.addEventListener('focusin', (e) => { if (e.target.closest && e.target.closest('.k-header')) H.classList.remove('k-down'); }); raf = requestAnimationFrame(run);
@@ -516,12 +536,15 @@
   /* ── 사진 줄(자동 롤링) ── 몇 초마다 한 칸씩 저절로 넘어간다. 이전·다음 버튼, 몇 번째인지, 멈춤 버튼, 끌어서 넘기기도 된다.
      끝에 닿으면 첫 칸이 이어진다. 칸을 복사하지 않고 화면 밖으로 나간 칸을 반대쪽 끝으로 옮긴다(같은 글이 두 번 읽히지 않고, 관리자에서 고친 값도 그대로 남는다).
      칸이 모자라 이을 수 없는 줄은 끝에서 처음으로 돌아간다.
-     저절로 넘기지 않는 때: 화면 밖, 다른 탭, 창이 떠 있을 때, 손가락이나 마우스가 줄을 움직일 때, 키보드로 보는 중, 멈춤을 눌렀을 때.
+     저절로 넘기지 않는 때: 화면 밖, 다른 탭, 창이 떠 있을 때, 손가락이나 마우스가 줄을 움직일 때, 줄 안의 글을 골라 두었을 때, 화면을 확대해 볼 때, 키보드로 보는 중, 멈춤을 눌렀을 때.
      기기에서 '동작 줄이기'를 켠 사람에게는 재생 버튼을 누르기 전까지 움직이지 않는다.
      root 안의 track(넘치는 줄)과 그 자식들이 대상.
      o: { track, label(줄 이름), name(버튼 묶음에만 쓰는 이름), head(버튼을 넣을 곳. 없으면 줄 바로 아래), sec(몇 초마다. 숫자나 함수), each(보이는 것만 셀 때의 선택자) } */
   const mouse = { x: -1, y: -1, t: -1e4 }; // 페이지를 굴릴 때 멈춰 있는 마우스 밑으로 줄이 지나가면 움직인 것으로 치지 않는다
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.clientX !== mouse.x || e.clientY !== mouse.y)) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); } }, { capture: true, passive: true });
+  let hand = false; // 마지막으로 줄을 만진 것이 손(마우스·손가락)인지. 마우스로 창을 열고 Esc 로 닫거나 누른 뒤 스페이스로 페이지를 내리면, 브라우저는 키보드로 보는 중으로 여겨 줄이 멈춰 있게 된다
+  addEventListener('pointerdown', () => { hand = true; }, { capture: true, passive: true });
+  addEventListener('keydown', (e) => { if (!stack.length && (e.key === 'Tab' || (/^Arrow(Left|Right)$/.test(e.key) && e.target.classList && e.target.classList.contains('k-rail')))) hand = false; }, true); // 창 안에서 누른 화살표는 치지 않는다
   function rail(root, o) {
     if (!root || root.dataset.kRail) return null; root.dataset.kRail = '1'; o = o || {};
     const track = typeof o.track === 'string' ? root.querySelector(o.track) : o.track || root; if (!track) return null;
@@ -537,7 +560,7 @@
     const read = () => { const k = track.getBoundingClientRect().left, p = pad(); return { w: track.clientWidth, c: items().map((e) => { const r = e.getBoundingClientRect(); return { e, l: r.left - k, r: r.right - k, at: r.left - k - p }; }) }; };
     const end = () => track.scrollWidth - track.clientWidth - track.scrollLeft < 4;
     const lead = () => { const { c } = read(); if (!c.length) return null; return !loop && track.scrollLeft > 4 && end() ? c[c.length - 1].e : c.reduce((a, b) => (Math.abs(b.at) < Math.abs(a.at) ? b : a)).e; };
-    const keys = () => { const a = D.activeElement; return !!a && track.contains(a) && a.matches(':focus-visible'); };
+    const keys = () => { const a = D.activeElement; return !hand && !!a && track.contains(a) && a.matches(':focus-visible'); };
     const show = () => { const l = ring(items()); if (now) no.textContent = (l.indexOf(now) + 1) + ' / ' + l.length; };
 
     // 칸 하나를 반대쪽 끝으로 옮긴다. 눈에 보이는 자리는 그대로 둔다
@@ -589,7 +612,8 @@
     const rest = (ms) => { held = Math.max(held, performance.now() + ms); };
     const every = () => Math.max(2, Math.min(60, +(typeof o.sec === 'function' ? o.sec() : o.sec) || 4)) * 1000;
     const arm = (ms) => { clearTimeout(timer); timer = on && seen && bound && !D.hidden && !nav.hidden ? setTimeout(beat, ms == null ? every() : ms) : 0; };
-    const beat = () => { const b = down || stack.length || H.classList.contains('k-lock') || keys() || getComputedStyle(nav).visibility === 'hidden' ? 600 : held - performance.now(); if (b > 0) { arm(b); return; } last = performance.now(); turn(1); arm(); };
+    const picked = () => { const s = getSelection(); return !!s && !s.isCollapsed && track.contains(s.anchorNode); }, zoomed = () => !!window.visualViewport && visualViewport.scale > 1.1;
+    const beat = () => { const b = down || stack.length || H.classList.contains('k-lock') || keys() || picked() || zoomed() || getComputedStyle(nav).visibility === 'hidden' ? 600 : held - performance.now(); if (b > 0) { arm(b); return; } last = performance.now(); turn(1); arm(); };
     const paint = () => { sw.innerHTML = icon(on ? 'pause' : 'play'); sw.setAttribute('aria-label', on ? W.stop : W.play); };
     sw.onclick = () => { on = !on; asked = on; held = 0; paint(); arm(250); }; paint();
     prev.onclick = () => { rest(6000); turn(-1, true); arm(); }; next.onclick = () => { rest(6000); turn(1, true); arm(); };
@@ -601,7 +625,7 @@
       const k = kids(); if (k.some((e) => e.kNo == null)) { halt(); k.forEach((e, i) => { e.kNo = i; }); track.scrollLeft = 0; now = null; size = ''; } // 목록이 새로 채워졌다
       const l = items(), s = () => track.clientWidth + '/' + l.length + '/' + (l[0] ? l[0].offsetWidth : 0); if (down || s() === size) return; halt(); track.classList.remove('is-roll');
       if (bound) { track.classList.add('is-loop'); const { w, c } = read(), a = c[0], z = c[c.length - 1]; loop = c.length > 2 && z.r - a.r > w + 2 && z.l - a.l > w + 2; if (!loop) { track.classList.remove('is-loop'); back(); } }
-      size = s(); if (loop) { if (now && l.includes(now)) track.scrollLeft += at(now); even(); } run(); arm();
+      size = s(); if (loop) { if (now && l.includes(now)) track.scrollLeft += at(now); even(); } else if (now) { clearTimeout(idle); idle = setTimeout(settle, 180); } run(); arm();
     };
     const run = () => {
       raf = 0; if (tw) return; nav.hidden = track.scrollWidth - track.clientWidth < 8;
@@ -615,7 +639,7 @@
       [i + 1, i + 2, j - 1 + n].forEach((x) => l[x % n].querySelectorAll('img[loading=lazy]').forEach((m) => { m.loading = 'eager'; }));
     };
     new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; ahead(); }, { rootMargin: '200px 0px' }).observe(track);
-    new IntersectionObserver((v) => { const e = v[v.length - 1], s = e.intersectionRatio >= .4 || e.intersectionRect.height > innerHeight * .4; if (s !== seen) { seen = s; arm(1600); } }, { threshold: [0, .2, .4, .6] }).observe(track); // 보이면 곧 한 칸 넘겨, 움직이는 줄인 것을 알린다
+    new IntersectionObserver((v) => { const e = v[v.length - 1], s = e.intersectionRatio >= .4 || e.intersectionRect.height > innerHeight * .4; if (s !== seen) { seen = s; arm(every() > 4000 ? every() : 1600); } }, { threshold: [0, .2, .4, .6] }).observe(track); // 사진 줄은 보이면 곧 한 칸 넘겨, 움직이는 줄인 것을 알린다. 글을 읽을 줄(4초보다 느린 줄)은 정한 시간을 다 준다
     new ResizeObserver(fit).observe(track); new MutationObserver(fit).observe(track, { childList: true });
     const bind = () => { if (!bound) { bound = true; size = ''; fit(); } }; cmsReady(bind); setTimeout(bind, 6000);
 
@@ -624,22 +648,23 @@
     track.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && performance.now() - mouse.t < 50) rest(4000); }, { passive: true }); track.addEventListener('pointerleave', (e) => { if (down || e.pointerType !== 'mouse') return; const t = performance.now(); if (held > t + 700) { held = t + 700; arm(Math.max(700, last + every() - t)); } });
     // 손가락: 줄을 옆으로 밀었을 때만 오래 쉰다. 사진 위에서 페이지를 내린 것이면 곧 다시 움직인다
     let tx = 0, ty = 0, side = false;
-    track.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; side = false; down = true; halt(); }, { passive: true });
+    track.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; side = false; down = true; halt(); ['touchend', 'touchcancel'].forEach((n) => e.target.addEventListener(n, up, { once: true, passive: true })); }, { passive: true }); // 짚은 칸이 새 목록으로 바뀌어 사라지면 떼는 신호가 줄까지 올라오지 않는다. 짚은 것에도 걸어 둔다
     track.addEventListener('touchmove', (e) => { const x = Math.abs(e.touches[0].clientX - tx); if (x > 8 && x > Math.abs(e.touches[0].clientY - ty)) side = true; }, { passive: true });
-    ['touchend', 'touchcancel'].forEach((n) => track.addEventListener(n, () => { down = false; rest(side ? 5000 : 900); clearTimeout(idle); idle = setTimeout(settle, 180); }, { passive: true }));
-    // 키보드: 줄에 들어오면 지금 보이는 칸이 첫 칸이 되게 돌려 놓는다. 탭으로 옮긴 칸이 걸쳐 있으면 다 보이게 넘긴다
-    track.addEventListener('keydown', (e) => { if (e.target !== track || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return; e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1, true); });
+    const up = () => { if (!down) return; down = false; rest(side ? 5000 : 900); clearTimeout(idle); idle = setTimeout(settle, 180); fit(); };
+    ['touchend', 'touchcancel'].forEach((n) => track.addEventListener(n, up, { passive: true }));
+    // 키보드: 줄에 들어올 때와 줄에서 칸으로 들어갈 때, 지금 보이는 칸이 첫 칸이 되게 돌려 놓는다. 탭으로 옮긴 칸이 걸쳐 있으면 다 보이게 넘긴다
+    const land = () => { if (tw) { const t = tw.to; halt(); track.scrollLeft += at(t); track.classList.remove('is-roll'); } }, front = () => { land(); const l = items(), i = l.indexOf(now); if (loop && i > 0) l.slice(0, i).forEach((x) => put(x, null)); };
+    track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'Tab' && !e.shiftKey) front(); if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1, true); });
     track.addEventListener('focusin', (e) => {
-      if (!e.target.matches(':focus-visible')) return; if (tw) { const t = tw.to; halt(); track.scrollLeft += at(t); track.classList.remove('is-roll'); }
-      if (e.target === track) { const l = items(), i = l.indexOf(now); if (loop && i > 0) l.slice(0, i).forEach((x) => put(x, null)); return; }
+      if (!e.target.matches(':focus-visible')) return; land(); if (e.target === track) { front(); return; }
       const it = items().find((x) => x.contains(e.target)); if (it) requestAnimationFrame(() => { const r = it.getBoundingClientRect(), k = track.getBoundingClientRect(); if (r.left < k.left + pad() - 2 || r.right > Math.min(k.right, H.clientWidth) + 2) slide(at(it), calm.matches ? 0 : 320, it, true); });
     });
     track.addEventListener('focusout', () => { rest(1500); clearTimeout(idle); idle = setTimeout(settle, 300); });
     // 마우스로 끌기: 6px 넘게 움직였을 때만 끌기로 보고, 그때 따라오는 누름은 무시한다(카드 누르기를 막지 않게)
     let x0 = null, s0 = 0, moved = false;
     track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; halt(); x0 = e.clientX; s0 = track.scrollLeft; moved = false; down = true; });
-    addEventListener('pointermove', (e) => { if (x0 == null) return; const d = e.clientX - x0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; track.classList.add('is-drag'); } const x = track.scrollLeft; if (s0 - d !== x) way = s0 - d > x ? 1 : -1; track.scrollLeft = s0 - d; s0 += feed(way); });
-    const lift = () => { if (x0 == null) return; x0 = null; down = false; if (moved) { rest(5000); track.classList.add('is-roll'); track.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); } settle(); };
+    addEventListener('pointermove', (e) => { if (x0 == null) return; if (!(e.buttons & 1)) { lift(); return; } /* 떼는 신호가 오지 않았다(맥의 Ctrl+클릭) */ const d = e.clientX - x0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; track.classList.add('is-drag'); } const x = track.scrollLeft; if (s0 - d !== x) way = s0 - d > x ? 1 : -1; track.scrollLeft = s0 - d; s0 += feed(way); });
+    const lift = () => { if (x0 == null) return; x0 = null; down = false; if (moved) { rest(5000); track.classList.add('is-roll'); track.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); } fit(); settle(); };
     addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true); track.addEventListener('dragstart', (e) => e.preventDefault());
     fit(); return { refresh: fit, go: (d) => turn(d, true) };
@@ -678,7 +703,7 @@
     footer(); header(); logoTone(); scrolls(); shots(D); answers();
     D.querySelectorAll('[data-lens]').forEach(lens);
     D.querySelectorAll('.section-jump').forEach((n) => { const row = n.querySelector('.k-scroller') || n.querySelector('.section-jump-links'); spy(n); ink(row); scroller(row); });
-    D.querySelectorAll('.faq-category-tabs,.mobile-bottom-nav').forEach((n) => ink(n)); D.querySelectorAll('.k-chips.is-scroll').forEach(scroller);
+    D.querySelectorAll('main > .section-jump,.fq-bar').forEach(stuck); D.querySelectorAll('.faq-category-tabs,.mobile-bottom-nav').forEach((n) => ink(n)); D.querySelectorAll('.k-chips.is-scroll').forEach(scroller);
     D.querySelectorAll('[data-k-tabs]').forEach((n) => tabs(n));
     skelAll(D); noren(D); hashOpen(); addEventListener('hashchange', hashOpen);
     // 나중에 채워지는 목록(영상·소식·매장)도 같은 자리 표시를 쓴다

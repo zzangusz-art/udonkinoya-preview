@@ -11,7 +11,7 @@
 if (!document.getElementById('atelier-script')) {
   var atelierScript = document.createElement('script');
   atelierScript.id = 'atelier-script';
-  atelierScript.src = new URL('atelier.js?v=dbb2441b', document.currentScript.src).href;
+  atelierScript.src = new URL('atelier.js?v=a01aa903', document.currentScript.src).href;
   document.head.append(atelierScript);
 }
 
@@ -55,7 +55,7 @@ if (document.querySelector('.hero > .hero-video') && !document.getElementById('h
 if (document.getElementById('nav') && !document.getElementById('nav-state-script')) {
   var navStateScript = document.createElement('script');
   navStateScript.id = 'nav-state-script';
-  navStateScript.src = new URL('nav-state.js?v=20a49696', document.currentScript.src).href;
+  navStateScript.src = new URL('nav-state.js?v=216df2a0', document.currentScript.src).href;
   navStateScript.async = true;
   document.head.appendChild(navStateScript);
 }
@@ -81,10 +81,11 @@ function initKinoyaFirst() {
     }
     toggle.addEventListener('click', function () { setMenuOpen(!panel.classList.contains('is-open'), true); });
     panel.querySelectorAll('a').forEach(function (a) {
-      a.addEventListener('click', function () { setMenuOpen(false, true); });
+      // 다른 자리로 옮겨 가는 링크는 이동이 시작된 다음에 닫는다. 먼저 닫으면 그때 부르는 '뒤로 가기'가 이동을 취소해 제자리에 머문다
+      a.addEventListener('click', function () { if (/^https?:$/.test(a.protocol)) setTimeout(setMenuOpen, 0, false, true); else setMenuOpen(false, true); });
     });
     document.addEventListener('keydown', function (event) {
-      if (!panel.classList.contains('is-open')) return;
+      if (!panel.classList.contains('is-open') || document.querySelector('dialog[open]')) return; // 메뉴 위에 찾기 창이 떠 있으면 글쇠는 그 창의 것이다
       if (event.key === 'Escape') { event.preventDefault(); setMenuOpen(false, true); }
       if (event.key === 'Tab') {
         var items = (panel.querySelector('.panel-x') ? [] : [toggle]).concat(Array.from(panel.querySelectorAll('a[href],button:not([disabled]),summary')).filter(function (el) { return el.getClientRects().length; }));
@@ -544,7 +545,7 @@ function initKinoyaPage() {
         })
         .catch(function () {
           var say = CONSULT_TEXT || {}, failMsg = say.fail || '전송하지 못했습니다. 잠시 뒤 다시 시도하시거나 대표번호로 전화해 주세요.';
-          var act = consultForm.querySelector('.ct-act'); if (act) { // 단추 바로 위에 글로 남긴다
+          var act = consultForm.querySelector('.ct-act'); if (act) { // 버튼 바로 위에 글로 남긴다
             var p = document.createElement('p'); p.className = 'k-err lk-fail'; p.setAttribute('role', 'alert'); act.parentNode.insertBefore(p, act); var a = document.createElement('a'), cut = failMsg.split('1551-8748'); a.href = 'tel:1551-8748'; a.className = 'nb'; a.textContent = '1551-8748'; p.append(cut.length > 1 ? cut[0] : failMsg + ' ', a, cut.length > 1 ? cut.slice(1).join('') : ''); /* 글에 번호가 있으면 그 자리를 누르게 */
           } else if (window.KUI) window.KUI.toast(failMsg, { tone: 'warn', ms: 8000, action: { label: say.call || '전화 걸기', run: function () { location.href = 'tel:1551-8748'; } } }); else alert(failMsg);
         })

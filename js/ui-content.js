@@ -202,7 +202,7 @@
     // 사진 칸의 크기: 줄여 둔 사진은 크기를 알고 있으므로(data-size) 받기 전에 자리를 잡고, 새로 올린 사진은 받은 뒤에 맞춘다
     const SIZE = new Map((box.dataset.size || '').split(' ').filter(Boolean).map((x) => { const [k, w, h] = x.split(/[:x]/); return [k, [w, h]]; })), room = (w, h) => { pic.style.setProperty('--w', w); pic.style.setProperty('--h', h); };
     const ready = () => { root.classList.remove('ct-wait'); pic.classList.remove('k-skel'); box.removeAttribute('aria-busy'); };
-    let again = false; const land = () => { if (!again) return; again = false; h1.tabIndex = -1; h1.focus({ preventScroll: true }); }; // 다시 불러오기를 누르면 그 단추가 없어지므로 초점을 제목으로 옮긴다
+    let again = false; const land = () => { if (!again) return; again = false; h1.tabIndex = -1; h1.focus({ preventScroll: true }); }; // 다시 불러오기를 누르면 그 버튼이 없어지므로 초점을 제목으로 옮긴다
     // 줄바꿈 없이 한 덩어리로 올라온 긴 기사는 문장 몇 개씩 문단으로 나눠 보인다(글은 그대로)
     const paras = (t) => { const ps = t.split(/\n+/).map((x) => x.trim()).filter(Boolean); if (ps.length > 1 || t.length < 400) return ps; const out = ['']; for (const x of t.match(/[^.!?]+(?:[.!?]+[”’"']*(?=\s|$)|[.!?]+|$)\s*/g) || [t]) { if (out[out.length - 1].length > 190) out.push(''); out[out.length - 1] += x; } if (out.length > 1 && out[out.length - 1].length < 80) out.splice(-2, 2, out[out.length - 2] + out[out.length - 1]); return out.map((x) => x.trim()); };
     function tell(t, p, list) { // 찾는 소식이 없거나 못 받았을 때

@@ -53,7 +53,7 @@
     const late = () => Promise.resolve(window.MenuPhotos && window.MenuPhotos.ready).then(() => setTimeout(warm, 100));
     if (D.readyState === 'complete') late(); else addEventListener('load', late, { once: true });
 
-    // 사진이 있는 칸만 단추가 된다. 관리자 값이 늦게 와서 사진이 바뀌어도 다시 맞춘다
+    // 사진이 있는 칸만 버튼이 된다. 관리자 값이 늦게 와서 사진이 바뀌어도 다시 맞춘다
     function dress() {
       cat.querySelectorAll('.menu-catalog-card').forEach((c) => {
         const b = c.querySelector('.mn-open'), p = photo(c);
@@ -235,7 +235,7 @@
     // 고르거나 찾은 결과의 첫 줄이 붙어 있는 판에 가리면 목록 맨 위로. 상단 메뉴가 물러나 있었으면 그대로 두어, 누르던 탭이 손 밑에서 움직이지 않게 한다
     let quiet = false; // 되살리는 동안에는 화면을 옮기지 않는다
     const top = () => {
-      if (quiet) return; const y = box.getBoundingClientRect().top, H = D.documentElement, down = H.classList.contains('k-down'), at = !down ? 90 : matchMedia('(max-width:1140px)').matches && D.activeElement !== input ? -57 : 12;
+      if (quiet) return; const y = box.getBoundingClientRect().top, H = D.documentElement, down = H.classList.contains('k-down'), at = !down ? parseFloat(getComputedStyle(tabs.closest('.fq-bar')).top) || 90 : matchMedia('(max-width:1140px)').matches && D.activeElement !== input ? -57 : 12;
       if (y >= at - 8) return;
       if (down) addEventListener('scroll', () => requestAnimationFrame(() => H.classList.add('k-down')), { once: true });
       scrollTo({ top: scrollY + y - at, behavior: 'instant' });
@@ -246,7 +246,7 @@
     input.addEventListener('keydown', (e) => { if (e.isComposing) return; if (e.key === 'Escape' && input.value) { e.preventDefault(); set(''); } else if (e.key === 'Enter') { e.preventDefault(); keep(); const f = items().find((it) => it.offsetParent); if (K.fine.matches && f) f.querySelector('.faq-q').focus(); else input.blur(); } });
     wipe.addEventListener('click', () => { set(''); input.focus(); });
     tabs.addEventListener('click', (e) => { const b = e.target.closest('button[data-cat]'); if (!b) return; run(); top(); if (tabs.scrollWidth > tabs.clientWidth + 4) tabs.scrollTo({ left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: K.calm.matches ? 'auto' : 'smooth' }); });
-    // 누른 단추는 결과가 뜨면 사라진다. 초점은 찾기 칸(터치 화면에서는 자판이 결과를 가리니 '전체' 탭)으로 옮긴다
+    // 누른 버튼은 결과가 뜨면 사라진다. 초점은 찾기 칸(터치 화면에서는 자판이 결과를 가리니 '전체' 탭)으로 옮긴다
     none.addEventListener('click', (e) => { if (e.target.closest('[data-site]')) return K.search(input.value.trim()); const w = e.target.closest('[data-word]'); if (!w && !e.target.closest('[data-all]')) return; btns[0].click(); if (w) set(w.dataset.word); (w && K.fine.matches ? input : btns[0]).focus({ preventScroll: true }); });
 
     // 펼친 답의 높이를 고정하지 않는다: 화면을 돌리거나 글자를 키워도 잘리지 않게
@@ -274,7 +274,7 @@
       quiet = false;
     }
     const again = () => { dress(); run(); };
-    if (D.readyState === 'complete') back(); else D.addEventListener('DOMContentLoaded', () => setTimeout(back, 0), { once: true }); // 펼치기와 분류 단추는 js/main.js 가 그때 건다
+    if (D.readyState === 'complete') back(); else D.addEventListener('DOMContentLoaded', () => setTimeout(back, 0), { once: true }); // 펼치기와 분류 버튼은 js/main.js 가 그때 건다
     D.addEventListener('kinoya:faq-ready', () => { again(); byLink(); back(); }); D.addEventListener('kinoya:cms-ready', () => setTimeout(again, 0));
     addEventListener('hashchange', byLink);
     dress(); const q0 = new URLSearchParams(location.search).get('q'); if (q0) input.value = q0.trim().slice(0, 40); run(); byLink();

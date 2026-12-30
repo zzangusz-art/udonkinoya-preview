@@ -1885,7 +1885,7 @@ html:is([lang="en"], [lang="ja"]):root body .store-updated { opacity: .8; }
 @media (max-width: 900px) {
   html:is([lang="en"], [lang="ja"]):root body .commits[style*="repeat(4"] { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
-/* 매장 카드: 단추 글자가 단추 밖으로 나오던 것 수정(국문 쪽과 같은 모양) */
+/* 매장 카드: 버튼 글자가 버튼 밖으로 나오던 것 수정(국문 쪽과 같은 모양) */
 @media (max-width: 900px) {
   html:is([lang="en"], [lang="ja"]):root body .store-list .store-card { gap: 0; padding: 0; overflow: hidden; }
   html:is([lang="en"], [lang="ja"]):root body .store-list .store-card .store-thumb { padding: 0; border-radius: 0; }

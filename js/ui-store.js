@@ -101,7 +101,7 @@
       if (nameEl && !nameEl.querySelector('.st-x')) nameEl.innerHTML = wrapName(d.full);
       if (addrEl && !addrEl.querySelector('.st-x')) addrEl.innerHTML = wrapAddr(d.addr);
       if (hrEl && !hrEl.querySelector('.st-hr')) hrEl.innerHTML = wrapHours(d.hours);
-      const tel = telOf(d); el.classList.toggle('has-tel', !!tel); if (tel) tel.setAttribute('aria-label', `${d.name} 전화하기`); // 휴대폰에서는 줄 오른쪽에 전화 단추로 보인다
+      const tel = telOf(d); el.classList.toggle('has-tel', !!tel); if (tel) tel.setAttribute('aria-label', `${d.name} 전화하기`); // 휴대폰에서는 줄 오른쪽에 전화 버튼으로 보인다
       return d;
     };
     const scan = () => { rows = GROUPS.flatMap((g) => [...g.box.querySelectorAll('.store-card')].map((el) => read(el, g))); };
@@ -123,7 +123,7 @@
       if (st.region) all.removeAttribute('aria-current'); else all.setAttribute('aria-current', 'true'); all.lastElementChild.textContent = base.length;
       F.forEach((b) => { const k = b.dataset.f, n = hit.filter((d) => here(d) && pass(d, k) && d[k]).length; b.setAttribute('aria-pressed', String(st[k])); b.lastElementChild.textContent = n; b.disabled = !n && !st[k]; });
       const g = GROUPS.find((x) => x.id === st.region), word = st.q ? `‘${flat(st.q)}’` : '', of = [g ? g.ko : '', word].filter(Boolean).join(' '), by = F.filter((b) => st[b.dataset.f]).map((b) => b.dataset.name).join(', ');
-      // 고른 조건은 옆 단추에 보이므로 수를 적을 때는 화면낭독기에만 읽어 준다. 조건만 골랐으면 '전체' 도 눈에는 적지 않는다(전체가 12곳인 줄 알게 된다)
+      // 고른 조건은 옆 버튼에 보이므로 수를 적을 때는 화면낭독기에만 읽어 준다. 조건만 골랐으면 '전체' 도 눈에는 적지 않는다(전체가 12곳인 줄 알게 된다)
       const say = shown.length ? `${by ? (of ? `${esc(of)}<span class="visually-hidden">, ${by}</span> ` : `<span class="visually-hidden">전체, ${by} </span>`) : `${esc(of || '전체')} `}매장 <b>${shown.length}</b>곳` : `${esc([g ? g.ko + '에' : '', word, by].filter(Boolean).join(' '))} 매장이 없습니다`; if (count.innerHTML !== say) count.innerHTML = say;
       reset.hidden = [st.q, st.region, st.park, st.daily].filter(Boolean).length < 2 || !shown.length; // 하나만 골랐으면 그 자리에서 바로 푼다
       wrap.classList.toggle('is-one', !!g); clear.hidden = !st.q; bar.classList.toggle('has-q', !!st.q);
@@ -230,11 +230,11 @@
       if (!dlg) {
         dlg = K.dialog({ url: true, kind: 'drawer', title: d.name, cls: 'st-dlg', body: '', foot: '<a class="k-btn is-line">매장 페이지</a>', onClose: closed });
         const x = dlg.el.querySelector('.k-x'), step = K.one(`<span class="st-step"><button type="button" class="k-x" data-step="-1" aria-label="이전 매장">${K.icon('left')}</button><button type="button" class="k-x" data-step="1" aria-label="다음 매장">${K.icon('right')}</button></span>`); x.before(step); dlg.el.querySelector('.k-dlg-t').setAttribute('aria-live', 'polite');
-        // 이전·다음 단추는 닫기 단추와 모양만 같다. 창이 닫히지 않게 먼저 받는다
+        // 이전·다음 버튼은 닫기 버튼과 모양만 같다. 창이 닫히지 않게 먼저 받는다
         step.addEventListener('click', (e) => { const b = e.target.closest('[data-step]'); e.stopPropagation(); if (b) go(+b.dataset.step); });
         dlg.el.addEventListener('keydown', (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && !e.altKey && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(k); } });
         dlg.el.addEventListener('click', (e) => { const c = e.target.closest('.st-copy'), a = e.target.closest('a'); if (c) K.copy(cur.addr, `${cur.name} 주소를 복사했습니다`); if (a) tally(a); });
-        const t0 = performance.now(); dlg.el.addEventListener('click', (e) => { if (performance.now() - t0 < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // 줄을 두 번 누르면 둘째 누름이 창 밖이나 막 올라온 지도 단추에 닿는다. 잠깐 받지 않는다
+        const t0 = performance.now(); dlg.el.addEventListener('click', (e) => { if (performance.now() - t0 < 400) { e.preventDefault(); e.stopImmediatePropagation(); } }, true); // 줄을 두 번 누르면 둘째 누름이 창 밖이나 막 올라온 지도 버튼에 닿는다. 잠깐 받지 않는다
         fill(d); dlg.open();
       } else { refill(d); if (dir && !K.calm.matches) dlg.body.animate([{ opacity: 0, transform: `translateX(${dir * 16}px)` }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.22,1,.36,1)' }); }
       if (how === 'push') { history.pushState({ st: 1 }, '', '#' + d.el.id); mine = true; } else if (how === 'step') history.replaceState(history.state, '', '#' + d.el.id);
@@ -252,7 +252,7 @@
       dlg.el.querySelectorAll('[data-step]').forEach((b) => { b.disabled = !l[i + +b.dataset.step]; });
       if (view) peek(d);
     }
-    // 내용이 바뀌면 누르고 있던 자리도 사라진다. 같은 이름의 단추로, 없으면 창으로 초점을 옮긴다
+    // 내용이 바뀌면 누르고 있던 자리도 사라진다. 같은 이름의 버튼으로, 없으면 창으로 초점을 옮긴다
     function refill(d) {
       const f = D.activeElement, t = dlg.el.contains(f) ? f.textContent.trim() : null; fill(d); const now = D.activeElement;
       if (t === null || (dlg.el.contains(now) && !now.disabled)) return;
