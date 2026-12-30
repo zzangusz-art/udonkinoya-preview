@@ -132,7 +132,7 @@
       const caption = el => (el.getAttribute('data-cms-label') || el.getAttribute('alt') || el.textContent || el.tagName).trim().replace(/\s+/g,' ').slice(0,65);
       root.querySelectorAll('[data-cms]').forEach(el => {
         const key=el.dataset.cms, t=el.dataset.cmsType || 'text';
-        if (t==='text'||t==='html') add(key,g,caption(el),'html',el.innerHTML,v=>{el.innerHTML=root.dataset.homeFull&&window.HomeFull?HomeFull.sanitize(doc,v,HomeFull.pageBase(root.dataset.homeFull)):cleanHTML(doc,v);});
+        if (t==='text'||t==='html') add(key,g,caption(el),'html',el.innerHTML,v=>{el.innerHTML=root.dataset.homeFull&&window.HomeFull?HomeFull.sanitize(doc,v,HomeFull.pageBase(root.dataset.homeFull)):cleanHTML(doc,String(v==null?'':v).replace(/(\S)(<br\s*\/?>)/gi,'$1 $2'));}); /* 줄바꿈을 끄는 화면 폭에서 앞뒤 낱말이 붙지 않게 */
         if (['img','bg','favicon','meta'].includes(t)) {
           let initial = t==='img' ? el.getAttribute('src') : t==='favicon' ? el.getAttribute('href') : t==='meta' ? el.content : ((el.style.backgroundImage.match(/url\(["']?(.*?)["']?\)/)||[])[1] || '');
           const image = t!=='meta' || key.endsWith('.image');

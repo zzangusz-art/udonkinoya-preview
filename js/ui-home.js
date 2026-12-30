@@ -30,7 +30,7 @@
 
   // 메뉴 사진을 관리자에서 새로 올렸으면 그 사진을 쓴다(지금 저장된 값은 images/dish/ 의 원본이라 그대로 둔다)
   function photos() {
-    $$('main img[srcset][data-cms]').forEach((img) => { if (saved(img.dataset.cms)) img.removeAttribute('srcset'); }); // srcset 이 남으면 바꾼 사진이 보이지 않는다
+    $$('main img[srcset][data-cms]').forEach((img) => { const v = saved(img.dataset.cms).replace(/^(?:https?:\/\/[^/]+)?\//, ''); if (!v || img.srcset.includes(v)) return; img.removeAttribute('srcset'); img.parentElement.style.removeProperty('--z'); }); // srcset 이 남으면 바꾼 사진이 보이지 않는다. 얼굴을 키우는 값(--z)도 원래 사진에만 맞는다
     $$('[data-dish]', dishes).forEach((a) => {
       const k = 'menu.catalog.' + a.dataset.dish, v = saved(k + '.bg'), img = $('img', a), name = saved(k + '.name'), about = saved(k + '.description');
       if (name) $('b', a).textContent = text(name); if (about) $('b + span', a).textContent = text(about); // 관리자에서 메뉴 이름·설명을 고치면 홈 카드도 메뉴판과 같은 글

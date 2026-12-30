@@ -153,7 +153,7 @@
       '<label class="lk-field"><span>성함 <em>*</em></span><input name="name" autocomplete="name" required maxlength="30" placeholder="홍길동"></label>' +
       '<label class="lk-field"><span>연락처 <em>*</em></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="010-0000-0000"></label></div>';
     var region = '<div class="lk-row2 is-one"><label class="lk-field"><span>희망 지역</span><input name="region" maxlength="40" placeholder="예: 경기 고양시 일산"></label></div>';
-    var consent = '<label class="lk-consent"><input type="checkbox" name="consent" required> <span>개인정보(성함, 연락처, 희망 지역, 상담 구분, 예산, 문의 내용, 방문 경로) 수집·이용에 동의합니다. 상담 안내에만 쓰고 처리 후 파기합니다. <a href="' + path('contact/') + '#consult-form" data-privacy>자세히 보기</a></span></label>';
+    var consent = '<label class="lk-consent"><input type="checkbox" name="consent" required> <span>개인정보(성함, 연락처, 희망 지역, ' + (full ? '상담 구분, 예산, 문의 내용' : '관심 모델') + ', 방문 경로) 수집·이용에 동의합니다. 상담 안내에만 쓰고 처리 후 파기합니다. <a href="' + path('contact/') + '#consult-form" data-privacy>자세히 보기</a></span></label>';
     return '' +
       '<div class="lk-card">' +
       (opt.compact ? '' : '<div class="lk-head"><p class="lk-eyebrow">창업 상담</p>' +
@@ -365,8 +365,9 @@
       m = modals[kind] = K.dialog({ kind: 'modal', cls: 'k-lead', keep: true, title: '창업 상담', body:
         '<p class="k-lead-t">전화로 바로 묻거나, 연락처를 남겨 주세요.</p>' +
         '<a class="k-lead-call" href="tel:' + TEL + '" data-label="consult_modal">' + K.icon('phone') + '<span>본사 창업 상담 전화</span><b>' + TEL + '</b><em>전화 걸기</em></a>' +
-        '<p class="k-lead-or">연락처를 남겨 주시면 본사 창업 담당자가 연락드립니다. 상담을 신청해도 계약 의무는 없습니다.</p>' +
-        '<div data-lead-form data-compact ' + (short ? 'data-short data-form="consult_bar" data-tag="[하단 상담 바]" data-memo="' + esc(pageMemo()) + '"' : 'data-memo="바로 상담 창"') + '></div>' });
+        '<p class="k-lead-or">연락처를 남겨 주시면 본사 창업 담당자가 연락드립니다. <span>상담을 신청해도 계약 의무는 없습니다.</span></p>' +
+        '<div data-lead-form data-compact ' + (short ? 'data-short data-form="consult_bar" data-tag="[하단 상담 바]" data-memo="' + esc(pageMemo()) + '"' : 'data-memo="바로 상담 창"') + '></div>' +
+        (short ? '<a class="k-lead-tel" href="tel:' + TEL + '" data-label="consult_modal">전화로 묻기 <b>' + TEL + '</b></a>' : '') });
       bind(m.body.querySelector('[data-lead-form]'));
     }
     if (m.el.open) return;
@@ -375,6 +376,7 @@
     // 고른 모델(또는 업종변경 안내 페이지)에 맞는 상담 구분을 미리 골라 둔다
     var ty = memo ? typeOf(memo) : /\/franchise\/conversion\//.test(location.pathname) ? '업종전환' : /\/franchise\/beginner\//.test(location.pathname) ? '신규창업' : '';
     if (mf) pickType(mf, ty);
+    m.el.classList.toggle('is-form', short && !!focusForm); // 신청 버튼으로 연 세 칸짜리 창은 적는 칸이 먼저 나오고 전화는 아래 한 줄이다. [전화 상담]으로 열면 전화번호가 먼저다
     m.open();
     track('consult_modal_open', { label: label || '' });
     var f = m.body.querySelector(focusForm ? (short ? '[name="name"]' : '[name="region"]') : '.k-lead-call');
@@ -383,7 +385,7 @@
   /* 개인정보 수집·이용 안내: 동의 칸 옆 '자세히 보기'. 폼이 실제로 받는 항목만 적는다 */
   function openPrivacy() {
     window.KUI.dialog({ kind: 'modal', cls: 'k-privacy', title: '개인정보 수집·이용 안내', body:
-      '<dl><dt>수집 항목</dt><dd>성함, 연락처(필수)<br>희망 지역, 예상 예산, 상담 구분, 문의 내용(적으신 경우)<br>신청하신 페이지와 홈페이지 방문 경로</dd>' +
+      '<dl><dt>수집 항목</dt><dd>성함, 연락처(필수)<br>희망 지역, 관심 모델, 예상 예산, 상담 구분, 문의 내용(고르거나 적으신 경우)<br>신청하신 페이지와 홈페이지 방문 경로</dd>' +
       '<dt>이용 목적</dt><dd>창업 상담과 문의 안내</dd>' +
       '<dt>전달 방법</dt><dd>접수 알림은 메일 전송 서비스(FormSubmit)를 거쳐 본사 메일로 전달됩니다.</dd>' +
       '<dt>보유 기간</dt><dd>상담 처리가 끝나면 관련 법령에 따라 파기합니다.</dd>' +
@@ -413,13 +415,13 @@
     // 마우스로 쓰는 PC 에서는 전화 버튼도 창을 연다(번호를 크게 보여 줌). 휴대폰·태블릿은 바로 전화가 걸린다.
     var finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     document.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[data-lk-open], [data-lk-call], .mobile-bottom-nav a[href$="contact/"]');
-      if (!t) return;
+      var t = e.target.closest && e.target.closest('[data-lk-open], [data-lk-call], .mobile-bottom-nav a[href$="contact/"], [data-home-layout] :is(.nav-cta,.panel-cta)');
+      if (!t || (t.localName === 'a' && (e.ctrlKey || e.metaKey || e.shiftKey))) return; // 새 탭으로 여는 누름은 링크 그대로
       if (t.hasAttribute('data-lk-call') && !finePointer) return; // 휴대폰: tel: 그대로
       e.preventDefault();
       // 홈에서는 어느 상담 버튼이든 세 칸짜리 창을 연다. 예산과 상담 구분까지 적는 폼은 홈 맨 아래와 창업 상담 페이지에 있다
-      var home = document.documentElement.hasAttribute('data-home-layout'), spot = home && (t.closest('.mobile-bottom-nav') ? '홈 아래 메뉴' : t.closest('.lk-dock') ? '홈 오른쪽 버튼' : '');
-      openModal(t.getAttribute('data-label') || (t.hasAttribute('data-lk-open') ? 'dock_form' : 'bottom_nav'), !t.hasAttribute('data-lk-call'), t.getAttribute('data-lk-open') || (home ? 'short' : ''), t.getAttribute('data-lk-memo'), t.getAttribute('data-lk-tag') || spot);
+      var home = document.documentElement.hasAttribute('data-home-layout'), spot = home && (t.closest('.mobile-bottom-nav') ? '홈 아래 메뉴' : t.closest('.lk-dock') ? '홈 오른쪽 버튼' : t.closest('.nav-cta') ? '홈 상단 버튼' : t.closest('.panel-cta') ? '홈 메뉴 버튼' : '');
+      openModal(t.getAttribute('data-label') || (t.hasAttribute('data-lk-open') ? 'dock_form' : t.closest('.panel-cta') ? 'nav' : 'bottom_nav'), !t.hasAttribute('data-lk-call'), t.getAttribute('data-lk-open') || (home ? 'short' : ''), t.getAttribute('data-lk-memo'), t.getAttribute('data-lk-tag') || spot);
     });
   }
 
