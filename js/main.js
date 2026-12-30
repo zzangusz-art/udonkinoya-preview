@@ -28,7 +28,7 @@ if (!window.KinoyaRuntimeReady) {
     var script=document.createElement('script');
     // Run the runtime after the bridge so its first table read can reach Firebase.
     script.async = false;
-    script.src=new URL('site-runtime.js?v=f13524c7',curSrc).href;
+    script.src=new URL('site-runtime.js?v=800b5289',curSrc).href;
     script.onload=function(){resolve(window.KinoyaRuntime);};script.onerror=function(){reject(new Error('공통 API를 불러오지 못했습니다.'));};document.head.append(script);
   });
 }

@@ -5,7 +5,7 @@
 .kv.is-static{height:auto}
 .kv-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:flex-end}
 .kv.is-static .kv-stage{position:relative;min-height:100vh;min-height:100svh}
-.kv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:#0b1219}
+.kv-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;background:#0b1219 url(../images/hero2-poster.webp) center/cover no-repeat} /* 영상이 나오기 전에 보이는 첫 장면. 가로·세로 화면이 서로 다른 그림이라 poster 대신 배경으로 깐다 */
 .kv-shade{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:linear-gradient(90deg,rgba(8,14,20,.84) 0%,rgba(8,14,20,.58) 42%,rgba(8,14,20,.12) 100%),linear-gradient(0deg,rgba(8,14,20,.72) 0%,rgba(8,14,20,0) 58%);
   opacity:clamp(.06,calc(var(--kv-p,1) * 2.4),1);transition:opacity .25s linear}
@@ -47,6 +47,7 @@
 
 @media (max-width:768px){
   .kv{height:210vh;height:210svh}
+  .kv-video{background-image:url(../images/hero2-poster-m.webp)}
   .kv-shade{background:linear-gradient(0deg,rgba(8,14,20,.92) 0%,rgba(8,14,20,.62) 46%,rgba(8,14,20,.08) 80%)}
   /* 모바일 하단 메뉴(약 66px)·목차 버튼 위로 문구가 오도록 */
   .kv-copy{padding-left:20px;padding-right:20px;padding-bottom:calc(150px + env(safe-area-inset-bottom,0px))}

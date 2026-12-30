@@ -1,5 +1,5 @@
 /* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다.
- * 1) 저절로 넘어가는 메뉴·매장 사진 줄(몇 초마다인지는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
+ * 0) 숙성면 구역 영상  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
@@ -12,6 +12,17 @@
   D.addEventListener('home-cms-loaded', (e) => take(e.detail && e.detail.rows));
   const saved = (key) => (rows[key] && rows[key].value != null ? String(rows[key].value).trim() : '');
   const text = (html) => one('<i>' + html.replace(/<br\s*\/?>/gi, '\n') + '</i>').textContent;
+
+  /* ── 0) 숙성면 구역 영상: 화면 가까이 왔을 때 받아서 틀고, 벗어나거나 다른 탭으로 가면 멈춘다. 기기에서 '동작 줄이기'나 데이터 절약을 켰으면 재생 버튼을 누르기 전까지 사진만 보인다 ── */
+  const film = $('.hm-film');
+  if (film) {
+    const net = navigator.connection, b = one('<button type="button" class="hm-film-b"></button>'); let want = !K.calm.matches && !(net && net.saveData), near = false;
+    const paint = () => { b.innerHTML = icon(want ? 'pause' : 'play'); b.setAttribute('aria-label', want ? '영상 멈춤' : '영상 재생'); };
+    const run = () => { if (!want || !near || D.hidden || film.hidden) { film.pause(); return; } film.muted = true; const p = film.play(); if (p && p.catch) p.catch(() => {}); };
+    film.addEventListener('playing', () => film.classList.add('is-on')); film.addEventListener('emptied', () => { film.classList.remove('is-on'); setTimeout(run); }); // 관리자에서 다른 영상으로 바꾸면 그 영상으로 다시 튼다
+    b.onclick = () => { want = !want; paint(); run(); }; K.calm.addEventListener('change', () => { want = !K.calm.matches; paint(); run(); }); D.addEventListener('visibilitychange', run);
+    new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; run(); }, { rootMargin: '200px 0px' }).observe(film.parentElement); film.after(b); paint();
+  }
 
   /* ── 1) 저절로 넘어가는 줄 ── */
   const dishes = $('.hm-dishes'), shops = $('.hm-shop-l');

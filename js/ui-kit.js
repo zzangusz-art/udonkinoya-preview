@@ -7,7 +7,7 @@
  *  tabs    탭. 스크립트가 꺼져 있으면 모든 칸이 보이고, 주소(#)와 브라우저 찾기로도 열린다
  *  logoTone 관리자에서 로고를 밝은 색으로 바꾸면 상단 메뉴를 남색으로 바꾼다
  *  search  홈페이지 안에서 찾기(js/k-search.js 를 처음 열 때 받는다)
- *  rail    사진 줄. 몇 초마다 한 칸씩 저절로 넘어간다(이전·다음·멈춤 버튼, 몇 번째인지, 끌기)
+ *  rail    사진 줄. 쉬지 않고 이어서 천천히 흐른다(이전·다음·멈춤 버튼, 몇 번째인지, 끌기)
  *  .k-shot 누르면 크게 보는 사진
  *  term    용어 뜻 보기
  *  lens    글래스 가장자리 굴절(PC 크롬 계열만). 나머지는 CSS 흐림으로 보인다
@@ -517,7 +517,7 @@
   /* ── 상단 메뉴는 PC 에서 늘 떠 있다(2026-12-29). 좁거나 낮은 화면에서만 내려가는 동안 치우고(.k-down. 폭 641~1140px 이고 높이가 480px 를 넘으면 바로가기·찾기 판·목차처럼 둘째 줄이 있는 페이지만), 24px 넘게 올라가면 되돌린다. 많이 내려오면 '맨 위로' 버튼을 보인다 ── */
   function scrolls() {
     let y0 = null, up = 0, raf = 0, hold = 0; const small = matchMedia('(max-width:1140px),(max-height:480px)'); small.addEventListener('change', () => { if (!small.matches) H.classList.remove('k-down'); });
-    const head = D.querySelector('main .page-header,.hero'); let past = 0; addEventListener('resize', () => { past = 0; }); // 머리 높이는 처음 필요할 때 잰다(여는 동안 배치 계산을 재촉하지 않게)
+    const head = D.querySelector('main .page-header,.hero,.kv'); let past = 0; addEventListener('resize', () => { past = 0; }); // 머리 높이는 처음 필요할 때 잰다(여는 동안 배치 계산을 재촉하지 않게)
     const run = () => {
       raf = 0; const y = scrollY, now = performance.now(); if (y0 == null) { y0 = y; if (y > 200 && small.matches && now < hold) H.classList.add('k-down'); } const d = y - y0; if (!past) past = head ? Math.max(200, head.offsetTop + head.offsetHeight - 80) : 340; H.classList.toggle('k-far', y > innerHeight * 1.2); H.classList.toggle('k-past', y > past); if (Math.abs(d) < 2) return; y0 = y;
       if (D.querySelector('.nav-mobile-panel.is-open,.nav-g.is-open')) return; const jumping = now < hold; if (jumping) hold = Math.max(hold, now + 200); // 멀리 옮겨 갈 때는 1.1초를 넘긴다. 움직이는 동안에는 계속 붙잡는다
@@ -533,13 +533,13 @@
     addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(run); }, { passive: true }); D.addEventListener('focusin', (e) => { if (e.target.closest && e.target.closest('.k-header')) H.classList.remove('k-down'); }); raf = requestAnimationFrame(run);
   }
 
-  /* ── 사진 줄(자동 롤링) ── 몇 초마다 한 칸씩 저절로 넘어간다. 이전·다음 버튼, 몇 번째인지, 멈춤 버튼, 끌어서 넘기기도 된다.
+  /* ── 사진 줄(자동 롤링) ── 쉬지 않고 이어서 천천히 흐른다. 이전·다음 버튼, 몇 번째인지, 멈춤 버튼, 끌어서 넘기기도 된다.
      끝에 닿으면 첫 칸이 이어진다. 칸을 복사하지 않고 화면 밖으로 나간 칸을 반대쪽 끝으로 옮긴다(같은 글이 두 번 읽히지 않고, 관리자에서 고친 값도 그대로 남는다).
-     칸이 모자라 이을 수 없는 줄은 끝에서 처음으로 돌아간다.
-     저절로 넘기지 않는 때: 화면 밖, 다른 탭, 창이 떠 있을 때, 손가락이나 마우스가 줄을 움직일 때, 줄 안의 글을 골라 두었을 때, 화면을 확대해 볼 때, 키보드로 보는 중, 멈춤을 눌렀을 때.
+     칸이 모자라 이을 수 없는 줄은 끝까지 흘러갔다가 잠시 쉬고 되돌아온다.
+     저절로 흐르지 않는 때: 화면 밖, 다른 탭, 창이 떠 있을 때, 손가락이나 마우스가 줄을 움직일 때, 줄 안의 글을 골라 두었을 때, 화면을 확대해 볼 때, 키보드로 보는 중, 멈춤을 눌렀을 때.
      기기에서 '동작 줄이기'를 켠 사람에게는 재생 버튼을 누르기 전까지 움직이지 않는다.
      root 안의 track(넘치는 줄)과 그 자식들이 대상.
-     o: { track, label(줄 이름), name(버튼 묶음에만 쓰는 이름), head(버튼을 넣을 곳. 없으면 줄 바로 아래), sec(몇 초마다. 숫자나 함수), each(보이는 것만 셀 때의 선택자) } */
+     o: { track, label(줄 이름), name(버튼 묶음에만 쓰는 이름), head(버튼을 넣을 곳. 없으면 줄 바로 아래), sec(빠르기. 한 칸이 sec×1.5초쯤에 지나간다. 숫자나 함수), each(보이는 것만 셀 때의 선택자) } */
   const mouse = { x: -1, y: -1, t: -1e4 }; // 페이지를 굴릴 때 멈춰 있는 마우스 밑으로 줄이 지나가면 움직인 것으로 치지 않는다
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && (e.clientX !== mouse.x || e.clientY !== mouse.y)) { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); } }, { capture: true, passive: true });
   let hand = false; // 마지막으로 줄을 만진 것이 손(마우스·손가락)인지. 마우스로 창을 열고 Esc 로 닫거나 누른 뒤 스페이스로 페이지를 내리면, 브라우저는 키보드로 보는 중으로 여겨 줄이 멈춰 있게 된다
@@ -554,7 +554,8 @@
     if (o.head) o.head.append(nav); else { nav.classList.add('is-under'); track.after(nav); }
 
     let bound = false, loop = false, on = !calm.matches, asked = false, seen = false, near = false, down = false, was = null; // bound: 관리자 값이 제자리에 들어간 뒤(그 전에 칸 순서를 바꾸면 값이 옆 칸으로 간다)
-    let held = 0, last = 0, timer = 0, idle = 0, raf = 0, size = '', now = null, tw = null, way = 1, lastX = 0;
+    let held = 0, timer = 0, idle = 0, raf = 0, size = '', now = null, tw = null, way = 1, lastX = 0;
+    let fl = null, mine = null, cache = null, dir = 1, fresh = false; // fl: 흐르는 중, fresh: 방금 칸을 옮겼다(그 장면에는 줄을 세워 둔다), mine: 흐름이 마지막으로 놓은 자리(그대로 서 있으면 칸을 맞추려고 움직이지 않는다), dir: 이을 수 없는 줄이 가는 쪽
     const kids = () => [...track.children], items = () => kids().filter((e) => e.offsetWidth && (!o.each || e.matches(o.each))), ring = (l) => [...l].sort((a, b) => a.kNo - b.kNo);
     const pad = () => parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0, at = (e) => e.getBoundingClientRect().left - track.getBoundingClientRect().left - pad(); // 0 이면 맨 앞자리
     const read = () => { const k = track.getBoundingClientRect().left, p = pad(); return { w: track.clientWidth, c: items().map((e) => { const r = e.getBoundingClientRect(); return { e, l: r.left - k, r: r.right - k, at: r.left - k - p }; }) }; };
@@ -564,7 +565,7 @@
     const show = () => { const l = ring(items()); if (now) no.textContent = (l.indexOf(now) + 1) + ' / ' + l.length; };
 
     // 칸 하나를 반대쪽 끝으로 옮긴다. 눈에 보이는 자리는 그대로 둔다
-    const put = (e, before) => { const ref = items().find((x) => x !== e), a = ref.getBoundingClientRect().left; if (track.moveBefore) track.moveBefore(e, before); else track.insertBefore(e, before); const d = ref.getBoundingClientRect().left - a; if (d) track.scrollLeft += d; return d; };
+    const put = (e, before) => { const ref = items().find((x) => x !== e), a = ref.getBoundingClientRect().left; if (track.moveBefore) track.moveBefore(e, before); else track.insertBefore(e, before); const d = ref.getBoundingClientRect().left - a; if (d) track.scrollLeft += d; cache = null; fresh = true; return d; };
     // 가는 쪽에 빈자리가 보이기 전에 채운다
     const feed = (d) => {
       let sum = 0; if (!loop) return sum;
@@ -575,7 +576,7 @@
     const prep = (d) => { let sum = 0; if (loop) for (let n = 0; n < 20; n++) { const { w, c } = read(), a = c[0], z = c[c.length - 1]; if (d > 0 && z.r < w + d + 1 && a.r <= .5) sum += put(a.e, null); else if (d < 0 && a.l > d - 1 && z.l >= w - .5) sum += put(z.e, a.e); else break; } return sum; };
     // 서 있을 때는 양쪽에 숨은 칸 수를 고르게 해, 어느 쪽으로 밀어도 이어진다
     const even = () => {
-      if (!loop || tw || down || keys()) return;
+      if (!loop || tw || fl || down || keys()) return;
       for (let n = 0; n < 20; n++) {
         const { w, c } = read(), a = c[0], z = c[c.length - 1], L = c.filter((k) => k.r <= .5).length, R = c.filter((k) => k.l >= w - .5).length;
         if ((a.l > c[1].l - a.r + 1 && R) || R > L + 1) put(z.e, a.e); else if ((z.r < w - 1 && L) || L > R + 1) put(a.e, null); else break;
@@ -583,14 +584,14 @@
     };
 
     const soft = (p) => (p < .5 ? 4 * p * p * p : 1 - Math.pow(2 - 2 * p, 3) / 2), quick = (p) => 1 - Math.pow(1 - p, 3);
-    const halt = () => { if (tw) { cancelAnimationFrame(tw.raf); tw = null; } };
-    const slide = (dist, ms, to, still) => { // dist 만큼 움직여 to 를 맨 앞자리에 세운다
-      halt(); now = to; show(); track.classList.add('is-roll'); if (!still) prep(dist);
+    const halt = () => { if (tw) { cancelAnimationFrame(tw.raf); tw = null; } if (fl) { cancelAnimationFrame(fl.raf); fl = null; arm(300); } }, still = () => mine != null && Math.abs(track.scrollLeft - mine) < 1;
+    const slide = (dist, ms, to, fix) => { // dist 만큼 움직여 to 를 맨 앞자리에 세운다
+      halt(); mine = null; now = to; show(); track.classList.add('is-roll'); if (!fix) prep(dist);
       const me = tw = { to, left: dist, pos: track.scrollLeft, raf: 0 }, curve = ms > 600 ? soft : quick; let t0 = 0, t1 = 0, done = 0;
       const frame = (t) => {
-        if (tw !== me) return; if (!t0) t0 = t1 = t - 16; const f = ms && !still ? prep(me.left) : 0; if (f) { me.pos += f; t0 += t - t1; t1 = t; me.raf = requestAnimationFrame(frame); return; } t1 = t;
+        if (tw !== me) return; if (ms && !t0 && fresh) { fresh = false; me.raf = requestAnimationFrame(frame); return; } if (!t0) t0 = t1 = t - 16; const f = ms && !fix ? prep(me.left) : 0; if (f) { me.pos += f; t0 += t - t1; t1 = t; me.raf = requestAnimationFrame(frame); return; } t1 = t;
         const p = ms ? Math.min(1, (t - t0) / ms) : 1, go = dist * curve(p); me.pos += go - done; done = go; me.left = dist - go; track.scrollLeft = me.pos;
-        const s = still ? 0 : feed(dist); if (s) { me.pos += s; track.scrollLeft = me.pos; }
+        const s = fix ? 0 : feed(dist); if (s) { me.pos += s; track.scrollLeft = me.pos; }
         if (p < 1) { me.raf = requestAnimationFrame(frame); return; }
         tw = null; const off = at(to); if (off && (loop || !end())) track.scrollLeft += off; track.classList.remove('is-roll'); lastX = track.scrollLeft; ask(); clearTimeout(idle); idle = setTimeout(settle, 180); // 끝자락은 1px 도 안 움직여 scroll 신호가 없을 수 있다
       };
@@ -604,31 +605,62 @@
     };
     // 손을 뗀 뒤 두 칸 사이에 걸쳐 있으면 가던 쪽 칸에 맞춘다
     const settle = () => {
-      if (tw || down || nav.hidden) return; even(); const { c } = read(), t = way > 0 ? c.find((k) => k.at > -.2 * (k.r - k.l)) : [...c].reverse().find((k) => k.at < .2 * (k.r - k.l));
+      if (tw || fl || down || nav.hidden || still()) return; even(); const { c } = read(), t = way > 0 ? c.find((k) => k.at > -.2 * (k.r - k.l)) : [...c].reverse().find((k) => k.at < .2 * (k.r - k.l));
       if (!t || Math.abs(t.at) < 2 || (!loop && end()) || keys()) { track.classList.remove('is-roll'); return; } slide(t.at, calm.matches && !asked ? 0 : 320, t.e);
     };
 
-    // 언제 넘길지
+    // 쭉 이어지는 흐름. 브라우저는 줄을 화면의 점(물리 픽셀) 단위로만 옮길 수 있어, 원하는 빠르기에 가장 가까운 '한 장면에 몇 점'으로 맞춘다. 그래야 떨림 없이 고르게 흐른다
+    const plan = () => cache || (cache = (() => { const { w, c } = read(), x = track.scrollLeft; return { w, c: c.map((k) => ({ e: k.e, l: k.l + x, r: k.r + x })) }; })()); // 칸 자리를 재어 두고 칸을 옮겼을 때만 다시 잰다
+    const grain = () => { const r = 1 / (window.devicePixelRatio || 1), x = track.scrollLeft; track.scrollLeft = x > 2 ? x - r : x + r; const m = Math.abs(track.scrollLeft - x); track.scrollLeft = x; return Math.abs(m - r) < .1 ? r : 1; }; // 소수 자리로 옮기지 못하는 브라우저에서는 1px 씩
+    const pace = (me) => { // 한 장면에 몇 점을 옮길지
+      const { c } = plan(), v = (c.length > 1 ? c[1].l - c[0].l : 300) / (every() / 1000 * 1.5), p = (v > 64 ? 64 + (v - 64) * .4 : v) * me.dt / 1000 / me.u, far = (b) => Math.abs(Math.log(b / p)) + (b < 1 && b / me.dt < .04 ? .35 : 0), near = (l) => l.reduce((a, b) => (far(b) < far(a) ? b : a)); // 드문드문 움직이면 끊겨 보이므로, 비슷하면 장면마다 움직이는 쪽을 고른다
+      return near(p < 1 ? [1, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 6, 1 / 8, 1 / 10, 1 / 14, 1 / 20] : me.u < .85 ? [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8] : [1, 2, 3, 4, 5]);
+    };
+    // 지나간 칸을 뒤로 보낸다. 줄이 움직이는 장면에서 옮기면 화면이 밀린 것(CLS)으로 세므로, 옮기는 장면에서는 줄을 세워 두고 그만큼은 다음 장면에서 나아간다
+    const swap = (x) => { const { w, c } = plan(), a = c[0], z = c[c.length - 1]; if (c.length < 3 || a.r - x > -.5) return false; let L = 0, R = 0; c.forEach((k) => { if (k.r - x <= .5) L++; else if (k.l - x >= w - .5) R++; }); if (L <= R + 1 && z.r - x > w + 120) return false; put(a.e, null); return true; };
+    const flow = () => {
+      if (tw || fl) return; track.classList.add('is-roll');
+      const me = fl = { g: 0, acc: 0, lost: 0, t: 0, tick: 0, gaps: [], dt: 1000 / 60, u: grain(), q: 0, raf: 0, stop: false }; me.pos = track.scrollLeft; mine = me.pos; me.q = pace(me);
+      const frame = (t) => {
+        if (fl !== me) return; me.raf = requestAnimationFrame(frame); if (!me.t) { me.t = me.tick = t; return; }
+        const gap = t - me.t, x = track.scrollLeft; me.t = t; if (Math.abs(x - me.pos) > 2) me.pos = mine = x; /* 찾기나 초점으로 줄이 옮겨졌으면 그 자리에서 이어 간다 */ if (gap > 2) { me.gaps.push(gap); if (me.gaps.length > 30) me.gaps.shift(); }
+        if (t - me.tick > 240) { // 1초에 네 번: 멈출 까닭이 있는지, 몇 번째 칸인지, 화면 주사율이 달라졌는지 본다
+          me.tick = t; me.stop = busy(); now = lead(); show(); ahead(); const s = [...me.gaps].sort((a, b) => a - b), d = s[s.length >> 1]; if (s.length > 10 && Math.abs(d / me.dt - 1) > .06) me.dt = d; me.q = pace(me);
+        }
+        const go = ready() && !me.stop && held <= performance.now(); me.g = Math.max(0, Math.min(1, me.g + (go ? gap : -gap) / 400));
+        if (!me.g && !go) { fl = null; cancelAnimationFrame(me.raf); now = lead(); show(); arm(me.stop ? 600 : Math.max(60, held - performance.now())); return; }
+        const n = Math.min(4, Math.max(1, Math.round(gap / me.dt))); // 놓친 장면이 있으면 그만큼 더 간다
+        if (loop && swap(me.pos)) { me.pos = mine = track.scrollLeft; me.lost = n; return; }
+        const max = loop ? 0 : track.scrollWidth - track.clientWidth, left = loop ? 99 : dir > 0 ? max - me.pos : me.pos;
+        if (left <= .6) { fl = null; cancelAnimationFrame(me.raf); dir = -dir; now = lead(); show(); arm(1500); return; } // 이을 수 없는 줄: 끝에서 쉬었다가 되돌아온다
+        me.acc += me.q * me.g * me.g * (3 - 2 * me.g) * (n + me.lost) * Math.min(1, .15 + left / 40); me.lost = 0; const k = Math.floor(me.acc + 1e-6); if (!k) return;
+        me.acc -= k; me.pos += (loop ? 1 : dir) * k * me.u; if (!loop) me.pos = Math.max(0, Math.min(max, me.pos)); mine = me.pos; track.scrollLeft = me.pos;
+      };
+      me.raf = requestAnimationFrame(frame);
+    };
+
+    // 언제 흐를지
     const rest = (ms) => { held = Math.max(held, performance.now() + ms); };
     const every = () => Math.max(2, Math.min(60, +(typeof o.sec === 'function' ? o.sec() : o.sec) || 4)) * 1000;
-    const arm = (ms) => { clearTimeout(timer); timer = on && seen && bound && !D.hidden && !nav.hidden ? setTimeout(beat, ms == null ? every() : ms) : 0; };
+    const ready = () => on && seen && bound && !D.hidden && !nav.hidden, arm = (ms) => { clearTimeout(timer); timer = ready() ? setTimeout(start, ms == null ? 600 : ms) : 0; };
     const picked = () => { const s = getSelection(); return !!s && !s.isCollapsed && track.contains(s.anchorNode); }, zoomed = () => !!window.visualViewport && visualViewport.scale > 1.1;
-    const beat = () => { const b = down || stack.length || H.classList.contains('k-lock') || keys() || picked() || zoomed() || getComputedStyle(nav).visibility === 'hidden' ? 600 : held - performance.now(); if (b > 0) { arm(b); return; } last = performance.now(); turn(1); arm(); };
+    const busy = () => !!(down || stack.length || H.classList.contains('k-lock') || keys() || picked() || zoomed() || getComputedStyle(nav).visibility === 'hidden');
+    const start = () => { const b = tw || busy() ? 600 : held - performance.now(); if (b > 0) arm(b); else flow(); };
     const paint = () => { sw.innerHTML = icon(on ? 'pause' : 'play'); sw.setAttribute('aria-label', on ? W.stop : W.play); };
     sw.onclick = () => { on = !on; asked = on; held = 0; paint(); arm(250); }; paint();
-    prev.onclick = () => { rest(6000); turn(-1, true); arm(); }; next.onclick = () => { rest(6000); turn(1, true); arm(); };
+    prev.onclick = () => { rest(2500); turn(-1, true); arm(); }; next.onclick = () => { rest(2500); turn(1, true); arm(); };
     calm.addEventListener('change', () => { on = !calm.matches; asked = false; paint(); arm(); }); D.addEventListener('visibilitychange', () => arm());
 
     // 폭이나 칸 수가 달라지면 이어서 돌 수 있는지 다시 본다. 이을 수 없으면 원래 순서로 되돌린다
     const back = () => { const k = kids(); if (k.some((e, i) => i && k[i - 1].kNo > e.kNo)) { ring(k).forEach((e) => track.append(e)); track.scrollLeft = 0; now = null; } };
     const fit = () => {
       const k = kids(); if (k.some((e) => e.kNo == null)) { halt(); k.forEach((e, i) => { e.kNo = i; }); track.scrollLeft = 0; now = null; size = ''; } // 목록이 새로 채워졌다
-      const l = items(), s = () => track.clientWidth + '/' + l.length + '/' + (l[0] ? l[0].offsetWidth : 0); if (down || s() === size) return; halt(); track.classList.remove('is-roll');
+      const l = items(), s = () => track.clientWidth + '/' + l.length + '/' + (l[0] ? l[0].offsetWidth : 0); if (down || s() === size) return; const was0 = size.split('/'), kept = mine != null && !!was0[2] && +was0[1] === l.length && +was0[2] === (l[0] ? l[0].offsetWidth : 0); /* 창이 열리고 닫히며 스크롤 막대만큼 폭이 달라진 것뿐이면 흐르던 자리를 지킨다 */ halt(); cache = null; if (!kept) { mine = null; track.classList.remove('is-roll'); }
       if (bound) { track.classList.add('is-loop'); const { w, c } = read(), a = c[0], z = c[c.length - 1]; loop = c.length > 2 && z.r - a.r > w + 2 && z.l - a.l > w + 2; if (!loop) { track.classList.remove('is-loop'); back(); } }
-      size = s(); if (loop) { if (now && l.includes(now)) track.scrollLeft += at(now); even(); } else if (now) { clearTimeout(idle); idle = setTimeout(settle, 180); } run(); arm();
+      size = s(); if (loop) { if (!kept && now && l.includes(now)) track.scrollLeft += at(now); even(); if (kept) mine = track.scrollLeft; } else if (now && !kept) { clearTimeout(idle); idle = setTimeout(settle, 180); } run(); arm();
     };
     const run = () => {
-      raf = 0; if (tw) return; nav.hidden = track.scrollWidth - track.clientWidth < 8;
+      raf = 0; if (tw || fl) return; nav.hidden = track.scrollWidth - track.clientWidth < 8;
       if (nav.hidden !== was) { was = nav.hidden; if (was) track.removeAttribute('tabindex'); else track.tabIndex = 0; if (o.label) { if (was) { track.removeAttribute('role'); track.removeAttribute('aria-label'); } else { track.setAttribute('role', 'group'); track.setAttribute('aria-label', o.label); } } } // 넘칠 것이 없는 폭에서는 Tab 이 서지 않게
       if (was) return; now = lead(); show(); ahead();
     };
@@ -639,32 +671,32 @@
       [i + 1, i + 2, j - 1 + n].forEach((x) => l[x % n].querySelectorAll('img[loading=lazy]').forEach((m) => { m.loading = 'eager'; }));
     };
     new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; ahead(); }, { rootMargin: '200px 0px' }).observe(track);
-    new IntersectionObserver((v) => { const e = v[v.length - 1], s = e.intersectionRatio >= .4 || e.intersectionRect.height > innerHeight * .4; if (s !== seen) { seen = s; arm(every() > 4000 ? every() : 1600); } }, { threshold: [0, .2, .4, .6] }).observe(track); // 사진 줄은 보이면 곧 한 칸 넘겨, 움직이는 줄인 것을 알린다. 글을 읽을 줄(4초보다 느린 줄)은 정한 시간을 다 준다
+    new IntersectionObserver((v) => { const e = v[v.length - 1], s = e.intersectionRatio >= .4 || e.intersectionRect.height > innerHeight * .4; if (s !== seen) { seen = s; arm(600); } }, { threshold: [0, .2, .4, .6] }).observe(track); // 화면에 들어오면 곧 흐르기 시작한다
     new ResizeObserver(fit).observe(track); new MutationObserver(fit).observe(track, { childList: true });
     const bind = () => { if (!bound) { bound = true; size = ''; fit(); } }; cmsReady(bind); setTimeout(bind, 6000);
 
-    track.addEventListener('scroll', () => { const x = track.scrollLeft; if (!tw && Math.abs(x - lastX) > 1) way = x > lastX ? 1 : -1; lastX = x; if (tw) return; ask(); clearTimeout(idle); idle = setTimeout(settle, 180); }, { passive: true });
-    track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { halt(); track.classList.remove('is-roll'); rest(5000); } }, { passive: true });
-    track.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && performance.now() - mouse.t < 50) rest(4000); }, { passive: true }); track.addEventListener('pointerleave', (e) => { if (down || e.pointerType !== 'mouse') return; const t = performance.now(); if (held > t + 700) { held = t + 700; arm(Math.max(700, last + every() - t)); } });
+    track.addEventListener('scroll', () => { const x = track.scrollLeft; if (tw || fl || still()) { lastX = x; return; } mine = null; if (Math.abs(x - lastX) > 1) way = x > lastX ? 1 : -1; lastX = x; ask(); clearTimeout(idle); idle = setTimeout(settle, 180); }, { passive: true });
+    track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) { halt(); rest(2500); } }, { passive: true });
+    track.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && performance.now() - mouse.t < 50) rest(4000); }, { passive: true }); track.addEventListener('pointerleave', (e) => { if (down || e.pointerType !== 'mouse') return; const t = performance.now(); if (held > t + 700) { held = t + 700; arm(700); } });
     // 손가락: 줄을 옆으로 밀었을 때만 오래 쉰다. 사진 위에서 페이지를 내린 것이면 곧 다시 움직인다
     let tx = 0, ty = 0, side = false;
     track.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; side = false; down = true; halt(); ['touchend', 'touchcancel'].forEach((n) => e.target.addEventListener(n, up, { once: true, passive: true })); }, { passive: true }); // 짚은 칸이 새 목록으로 바뀌어 사라지면 떼는 신호가 줄까지 올라오지 않는다. 짚은 것에도 걸어 둔다
     track.addEventListener('touchmove', (e) => { const x = Math.abs(e.touches[0].clientX - tx); if (x > 8 && x > Math.abs(e.touches[0].clientY - ty)) side = true; }, { passive: true });
-    const up = () => { if (!down) return; down = false; rest(side ? 5000 : 900); clearTimeout(idle); idle = setTimeout(settle, 180); fit(); };
+    const up = () => { if (!down) return; down = false; rest(side ? 2500 : 700); clearTimeout(idle); idle = setTimeout(settle, 180); fit(); };
     ['touchend', 'touchcancel'].forEach((n) => track.addEventListener(n, up, { passive: true }));
     // 키보드: 줄에 들어올 때와 줄에서 칸으로 들어갈 때, 지금 보이는 칸이 첫 칸이 되게 돌려 놓는다. 탭으로 옮긴 칸이 걸쳐 있으면 다 보이게 넘긴다
-    const land = () => { if (tw) { const t = tw.to; halt(); track.scrollLeft += at(t); track.classList.remove('is-roll'); } }, front = () => { land(); const l = items(), i = l.indexOf(now); if (loop && i > 0) l.slice(0, i).forEach((x) => put(x, null)); };
+    const land = () => { if (fl) { halt(); now = lead(); show(); } if (tw) { const t = tw.to; halt(); track.scrollLeft += at(t); track.classList.remove('is-roll'); } }, front = () => { land(); const l = items(), i = l.indexOf(now); if (loop && i > 0) l.slice(0, i).forEach((x) => put(x, null)); };
     track.addEventListener('keydown', (e) => { if (e.target !== track) return; if (e.key === 'Tab' && !e.shiftKey) front(); if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; e.preventDefault(); turn(e.key === 'ArrowRight' ? 1 : -1, true); });
     track.addEventListener('focusin', (e) => {
-      if (!e.target.matches(':focus-visible')) return; land(); if (e.target === track) { front(); return; }
+      if (!e.target.matches(':focus-visible')) return; land(); if (e.target === track) { front(); if (now && Math.abs(at(now)) > 2) slide(at(now), calm.matches ? 0 : 320, now, true); return; }
       const it = items().find((x) => x.contains(e.target)); if (it) requestAnimationFrame(() => { const r = it.getBoundingClientRect(), k = track.getBoundingClientRect(); if (r.left < k.left + pad() - 2 || r.right > Math.min(k.right, H.clientWidth) + 2) slide(at(it), calm.matches ? 0 : 320, it, true); });
     });
     track.addEventListener('focusout', () => { rest(1500); clearTimeout(idle); idle = setTimeout(settle, 300); });
     // 마우스로 끌기: 6px 넘게 움직였을 때만 끌기로 보고, 그때 따라오는 누름은 무시한다(카드 누르기를 막지 않게)
     let x0 = null, s0 = 0, moved = false;
     track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; halt(); x0 = e.clientX; s0 = track.scrollLeft; moved = false; down = true; });
-    addEventListener('pointermove', (e) => { if (x0 == null) return; if (!(e.buttons & 1)) { lift(); return; } /* 떼는 신호가 오지 않았다(맥의 Ctrl+클릭) */ const d = e.clientX - x0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; track.classList.add('is-drag'); } const x = track.scrollLeft; if (s0 - d !== x) way = s0 - d > x ? 1 : -1; track.scrollLeft = s0 - d; s0 += feed(way); });
-    const lift = () => { if (x0 == null) return; x0 = null; down = false; if (moved) { rest(5000); track.classList.add('is-roll'); track.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); } fit(); settle(); };
+    addEventListener('pointermove', (e) => { if (x0 == null) return; if (!(e.buttons & 1)) { lift(); return; } /* 떼는 신호가 오지 않았다(맥의 Ctrl+클릭) */ const d = e.clientX - x0; if (!moved && Math.abs(d) < 6) return; if (!moved) { moved = true; mine = null; track.classList.add('is-drag'); } const x = track.scrollLeft; if (s0 - d !== x) way = s0 - d > x ? 1 : -1; track.scrollLeft = s0 - d; s0 += feed(way); });
+    const lift = () => { if (x0 == null) return; x0 = null; down = false; if (moved) { rest(2500); track.classList.add('is-roll'); track.classList.remove('is-drag'); setTimeout(() => { moved = false; }, 0); } fit(); settle(); };
     addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
     track.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true); track.addEventListener('dragstart', (e) => e.preventDefault());
     fit(); return { refresh: fit, go: (d) => turn(d, true) };

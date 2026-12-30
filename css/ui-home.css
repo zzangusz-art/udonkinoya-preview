@@ -19,9 +19,12 @@ html:root:root main > :is(#stores.hm-stores,#noodle)[id]{ scroll-margin-top:-20p
 
 /* ── 2) 숙성면: 글은 남색 바탕, 사진은 화면 오른쪽 끝까지 ── */
 #noodle{ position:relative; background:var(--k-night-2); color:#fff; overflow:hidden }
-#noodle .hm-noodle-p{ position:absolute; inset:0 0 0 max(41%,calc(50% - 130px)); isolation:isolate; background:var(--k-night) } #noodle .hm-noodle-p img{ display:block; width:100%; height:100%; object-fit:cover; object-position:36% 60% }
-#noodle .container{ position:relative; align-items:center; min-height:clamp(480px,38.5vw,600px); padding-block:var(--s-m) }
-#noodle .hm-noodle-t{ padding-right:clamp(16px,3vw,44px) } #noodle .k-h{ margin-bottom:20px } #noodle b{ font-weight:700; color:#fff } #noodle .k-link{ margin-top:16px }
+#noodle .hm-noodle-p{ position:absolute; inset:0 0 0 max(41%,calc(50% - 130px)); isolation:isolate; background:var(--k-night) } #noodle .hm-noodle-p img{ display:block; width:100%; height:100%; object-fit:cover }
+/* 사진 위에서 도는 영상(js/ui-home.js). 첫 장면이 사진과 같아 이어져 보인다 */
+#noodle .hm-film{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity .5s } #noodle .hm-film.is-on{ opacity:1 } #noodle .hm-film[hidden],#noodle .hm-film[hidden] ~ .hm-film-b{ display:none }
+#noodle .hm-film-b{ position:absolute; right:16px; bottom:16px; z-index:2; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:rgb(19 30 69/.6); color:#fff; font-size:18px; cursor:pointer; transition:background-color .15s } #noodle .hm-film-b:hover{ background:rgb(19 30 69/.86) } #noodle .hm-film-b:focus-visible{ outline:3px solid #fff; outline-offset:2px }
+#noodle .container{ position:relative; pointer-events:none; align-items:center; min-height:clamp(480px,38.5vw,600px); padding-block:var(--s-m) }
+#noodle .hm-noodle-t{ padding-right:clamp(16px,3vw,44px); pointer-events:auto } #noodle .k-h{ margin-bottom:20px } #noodle b{ font-weight:700; color:#fff } #noodle .k-link{ margin-top:16px }
 
 /* ── 3) 메뉴 ── */
 #menu-preview .hm-menu-h{ display:flex; flex-direction:column; align-items:flex-start } #menu-preview .k-h{ margin-bottom:12px }
@@ -152,7 +155,7 @@ html:not([lang="ko"]) #numbers .k-h{ padding-right:24px } html[lang="ja"]:root:r
 }
 @media (max-width:760px){
   #numbers .hm-nums > div{ grid-template-columns:132px minmax(0,1fr); column-gap:12px; min-height:92px; padding:12px 0 } #numbers dd.k-num{ grid-row:1; align-self:end } #numbers dt{ grid-column:1; grid-row:2; align-self:start; margin-top:2px; font-size:15px; color:var(--k-ink-2) } #numbers dd:last-child{ grid-row:1/3; align-self:center; font-size:16px; line-height:1.55 }
-  #noodle .hm-noodle-p img{ aspect-ratio:3/2; object-position:30% 50% } #noodle .container{ padding-block:28px 40px }
+  #noodle .hm-noodle-p img{ aspect-ratio:3/2 } #noodle .container{ padding-block:28px 40px }
   .hm-dish{ width:min(300px,78vw) }
   #stores .hm-find{ display:block; min-height:0; padding:0; background:#fff; overflow:visible } #stores .hm-find-p{ position:relative } #stores .hm-find-p img{ aspect-ratio:3/2; height:auto; object-position:0 50% } #stores .hm-find > .container{ margin-top:-40px; padding-inline:12px } #stores .hm-panel{ --g-a:.86; width:auto; padding:22px 18px 20px }
   #stores .hm-shops{ padding-block:32px var(--s-m) } #stores .hm-shop{ width:200px }

@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="ko" data-home-layout="compact">
-<head><script>window.KINOYA_PREVIEW=true;</script>
+<head>
+<script>window.KINOYA_PREVIEW=true;</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="우동키노야 창업 가이드" href="https://www.udonkinoya.com/blog/feed.xml">
 <link rel="stylesheet" href="css/lead-kit.css?v=57f39478">
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" as="image" href="images/logo-header.webp" fetchpriority="high">
@@ -18,7 +18,6 @@
 <meta name="description" content="우동에 인생을 건 사람들의 이야기. 48시간 숙성 원칙으로 전국 최고의 우동 브랜드를 만들어갑니다.">
 <meta name="keywords" content="우동키노야, 우동 전문점, 48시간 숙성 우동, 숙성면, 우동 맛집, 우동 프랜차이즈, 우동 창업, 외식 프랜차이즈, 소자본 창업, 업종전환 창업">
 <link rel="canonical" href="https://www.udonkinoya.com/">
-
 <meta property="og:locale" content="ko_KR">
 <link rel="alternate" type="text/plain" href="llms.txt" title="우동키노야 공식 정보 요약">
 <link rel="alternate" hreflang="ko" href="https://www.udonkinoya.com/">
@@ -47,8 +46,9 @@
 <link rel="stylesheet" href="css/pointer-motion.css?v=fa830fa1">
 <link rel="stylesheet" href="css/home-premium.css?v=182f5ea0">
 <link rel="stylesheet" href="css/atelier.css?v=2a419f80">
-<link rel="stylesheet" href="css/home-compact.css?v=89c490c1">
-<link rel="preload" as="image" href="images/hero-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="css/home-compact.css?v=fa8c281d">
+<link rel="preload" as="image" href="images/hero2-poster.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" href="images/hero2-poster-m.webp" media="(max-width: 768px)" fetchpriority="high">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -233,11 +233,11 @@
 <link rel="stylesheet" href="css/clean.css?v=0d073415">
 <link rel="stylesheet" href="css/guide-links.css?v=e7538378">
 <link rel="stylesheet" href="css/refresh.css?v=1e378b85">
-<link rel="stylesheet" href="css/ui-kit.css?v=0a044b71">
+<link rel="stylesheet" href="css/ui-kit.css?v=84a1c4b3">
 <script>(function(c){c.add('k-js');try{sessionStorage.kn||(sessionStorage.kn=1,c.add('k-first'))}catch(e){}setTimeout(function(){window.KUI||c.remove('k-js')},4000)})(document.documentElement.classList)</script>
-<script src="js/ui-kit.js?v=b73f4a55" defer></script>
-<link rel="stylesheet" href="css/ui-home.css?v=d5c7f1ae">
-<script src="js/ui-home.js?v=e6c09077" defer></script>
+<script src="js/ui-kit.js?v=d7c19bca" defer></script>
+<link rel="stylesheet" href="css/ui-home.css?v=b350fea3">
+<script src="js/ui-home.js?v=5a74f692" defer></script>
 </head>
 <body class="kinoya-home">
 <div class="kinoya-preview-bar">미리보기 화면 · 운영 반영 전 · 상담 접수 안 됨</div>
@@ -305,13 +305,15 @@
 <!-- ============ 01. HERO — 영상 먼저, 스크롤하면 문구가 차례로 (2026-12-01) ============ -->
 <section class="kv" id="top" aria-labelledby="kv-title">
   <div class="kv-stage">
-    <video class="kv-video" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="images/hero-poster.webp" aria-hidden="true" tabindex="-1" title="우동키노야 면 삶는 과정">
-      <source src="images/hero-m.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"' media="(max-width: 768px)">
-      <source src="images/hero-m.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' media="(max-width: 768px)">
-      <source src="images/hero-m.mp4" type="video/mp4" media="(max-width: 768px)">
-      <source src="images/hero-pc.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-      <source src="images/hero-pc.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"'>
-      <source src="images/hero-main.mp4" type="video/mp4">
+    <video class="kv-video" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" title="우동키노야 우동을 만들고 담는 과정">
+      <source src="images/hero2-m.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(max-width: 768px)">
+      <source src="images/hero2-m.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L120.90"' media="(max-width: 768px)">
+      <source src="images/hero2-m.mp4" type="video/mp4" media="(max-width: 768px)">
+      <!-- 큰 화면과 촘촘한 화면에는 4K, 나머지 PC 에는 그보다 가벼운 것 -->
+      <source src="images/hero2-4k.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L153.90"' media="(min-width: 2000px), (min-width: 1200px) and (min-resolution: 1.4dppx)">
+      <source src="images/hero2-pc.av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
+      <source src="images/hero2-pc.hevc.mp4" type='video/mp4; codecs="hvc1.1.6.L150.90"'>
+      <source src="images/hero2-pc.mp4" type="video/mp4">
     </video>
     <div class="kv-shade" aria-hidden="true"></div>
     <div class="container kv-copy">
@@ -361,7 +363,11 @@
 <!-- ============ 48시간 숙성면 ============ -->
 <section class="hm-noodle is-night" id="noodle" data-ground="dark">
   <div class="hm-noodle-p" data-noren>
-    <img src="images/cook/lift.webp" srcset="images/cook/lift-s.webp 800w, images/cook/lift.webp 1600w" sizes="(max-width: 760px) 100vw, 62vw" alt="삶은 우동면을 긴 나무젓가락으로 들어 올리는 모습" width="1600" height="900" loading="lazy" decoding="async" data-cms="home.noodle.bg" data-cms-type="img" data-cms-label="[홈] 누들 섹션 사진">
+    <img src="images/cook/film.webp" srcset="images/cook/film-s.webp 800w, images/cook/film.webp 1600w" sizes="(max-width: 960px) 100vw, 62vw" alt="밀가루를 뿌린 작업대에서 갓 썬 우동면을 들어 올리는 모습" width="1600" height="896" loading="lazy" decoding="async" data-cms="home.noodle.bg" data-cms-type="img" data-cms-label="[홈] 누들 섹션 사진 (영상이 나오기 전에 보임)">
+    <video class="hm-film" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" data-cms="home.noodle.video" data-cms-label="[홈] 누들 섹션 영상 (MP4 주소. 비우면 사진만 보임)">
+      <source src="images/noodle-film.av1.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+      <source src="images/noodle-film.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="container k-cols">
     <div class="hm-noodle-t" style="--c:1/6">
@@ -793,8 +799,8 @@
 <script src="js/noodle-order.js?v=66b826ed"></script>
 <script src="js/home-runtime.js?v=9ac4a17b"></script>
 <script src="js/menu-rows.js?v=8e969c96"></script>
-<script src="js/main.js?v=ce39b54d"></script>
-<script src="js/cms.js?v=f0ac8f2b"></script>
+<script src="js/main.js?v=dfc9772f"></script>
+<script src="js/cms.js?v=1629caa3"></script>
 <script src="js/pointer-motion.js?v=a3a3d48a"></script>
 <script src="js/home-premium.js?v=4227d925"></script>
 <script src="js/hero-sequence.js?v=d142b533"></script>

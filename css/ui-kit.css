@@ -104,16 +104,17 @@ html:root:root:root main .section :is(.tech-head,.fr-ba-head){ max-width:46rem; 
 }
 
 /* ── 3) 상단 메뉴 ───────────────────────────────
-   화면 폭을 다 쓰는 불투명한 흰 막대. 어느 페이지, 어느 자리에서도 색이 바뀌지 않는다. 고른 메뉴는 막대 아래 끝의 굵은 줄로 표시한다.
+   화면 폭을 다 쓰는 흰 막대. 뒤가 비치게 80%만 칠한다(2026-12-30). 첫 화면 영상과 머리 사진 위에서는 그대로 비치고, 글이 있는 곳으로 내려오면(.k-past) 뒤를 흐려 메뉴 글자와 겹쳐 읽히지 않게 한다. 펼친 메뉴는 불투명하다. 고른 메뉴는 막대 아래 끝의 굵은 줄로 표시한다.
    관리자에서 로고를 바꾸면 그 그림의 밝기를 보고 정한다(js/ui-kit.js 의 logoTone). 밝은 로고는 남색 막대(data-tone="dark"), 진한 로고는 흰 막대 그대로(data-tone="own") */
-.k-header{ --h-bg:#fff; --h-on:var(--k-ink); --h-on-2:var(--k-ink-2); --h-hover:var(--k-mist); --h-line:var(--k-line); --h-accent:var(--k-ai-2); --h-cta:var(--k-ai); --h-cta-on:#fff }
-.k-header[data-tone="dark"]{ --h-bg:var(--k-night); --h-on:#fff; --h-on-2:var(--k-on-2); --h-hover:rgb(255 255 255/.12); --h-line:var(--k-line-on); --h-accent:var(--k-cream); --h-cta:var(--k-cream); --h-cta-on:var(--k-night) }
+.k-header{ --h-bg:#fff; --h-bar:rgb(255 255 255/.8); --h-on:var(--k-ink); --h-on-2:var(--k-ink-2); --h-hover:var(--k-mist); --h-line:var(--k-line); --h-accent:var(--k-ai-2); --h-cta:var(--k-ai); --h-cta-on:#fff }
+.k-header[data-tone="dark"]{ --h-bg:var(--k-night); --h-bar:rgb(19 30 69/.8); --h-on:#fff; --h-on-2:var(--k-on-2); --h-hover:rgb(255 255 255/.12); --h-line:var(--k-line-on); --h-accent:var(--k-cream); --h-cta:var(--k-cream); --h-cta-on:var(--k-night) }
 html:root:root:root .k-header .nav{
   position:fixed; inset:0 0 auto; z-index:100; display:flex; align-items:center; justify-content:flex-start; gap:6px; min-height:0; height:var(--k-head); padding:0 var(--k-edge);
-  background:var(--h-bg); border:0!important; border-radius:0; box-shadow:0 1px 0 var(--h-line); backdrop-filter:none; -webkit-backdrop-filter:none; mask-image:none; -webkit-mask-image:none; overflow:visible; color:var(--h-on);
+  background:var(--h-bar); border:0!important; border-radius:0; box-shadow:0 1px 0 var(--h-line); backdrop-filter:none; -webkit-backdrop-filter:none; mask-image:none; -webkit-mask-image:none; overflow:visible; color:var(--h-on);
   transition:transform .38s var(--k-out),box-shadow .28s;
 }
-html.k-past:root:root:root .k-header .nav{ box-shadow:0 1px 0 var(--h-line),0 14px 28px -22px rgb(19 30 69/.5) }
+html.k-past:root:root:root .k-header .nav{ box-shadow:0 1px 0 var(--h-line),0 14px 28px -22px rgb(19 30 69/.5); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px) }
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){ html .k-header{ --h-bar:var(--h-bg) } }
 html.k-down.k-jump:root:root:root .k-header .nav{ transform:translateY(calc(-100% - 24px)) } /* 좁은 화면(1140px 이하)에서 페이지 안 바로가기가 있는 페이지는 내려가는 동안 자리를 내준다. PC 에서는 .k-down 이 붙지 않아 늘 떠 있다 */
 html:root:root:root .k-header .nav > *{ position:relative }
 html:root:root:root .k-header .nav-logo{ flex:0 0 auto; width:auto; margin:0 14px 0 0; display:flex; align-items:center; height:48px }
