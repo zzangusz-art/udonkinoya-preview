@@ -565,7 +565,7 @@
     const show = () => { const l = ring(items()); if (now) no.textContent = (l.indexOf(now) + 1) + ' / ' + l.length; };
 
     // 칸 하나를 반대쪽 끝으로 옮긴다. 눈에 보이는 자리는 그대로 둔다
-    const put = (e, before) => { const ref = items().find((x) => x !== e), a = ref.getBoundingClientRect().left; if (track.moveBefore) track.moveBefore(e, before); else track.insertBefore(e, before); const d = ref.getBoundingClientRect().left - a; if (d) track.scrollLeft += d; cache = null; fresh = true; return d; };
+    const put = (e, before) => { track.classList.add('is-roll'); /* 칸을 옮기는 동안 브라우저가 자리를 맞추려고 줄을 튕기지 않게 */ const ref = items().find((x) => x !== e), a = ref.getBoundingClientRect().left; if (track.moveBefore) track.moveBefore(e, before); else track.insertBefore(e, before); const d = ref.getBoundingClientRect().left - a; if (d) track.scrollLeft += d; cache = null; fresh = true; return d; };
     // 가는 쪽에 빈자리가 보이기 전에 채운다
     const feed = (d) => {
       let sum = 0; if (!loop) return sum;
@@ -606,7 +606,7 @@
     // 손을 뗀 뒤 두 칸 사이에 걸쳐 있으면 가던 쪽 칸에 맞춘다
     const settle = () => {
       if (tw || fl || down || nav.hidden || still()) return; even(); const { c } = read(), t = way > 0 ? c.find((k) => k.at > -.2 * (k.r - k.l)) : [...c].reverse().find((k) => k.at < .2 * (k.r - k.l));
-      if (!t || Math.abs(t.at) < 2 || (!loop && end()) || keys()) { track.classList.remove('is-roll'); return; } slide(t.at, calm.matches && !asked ? 0 : 320, t.e);
+      if (!t || Math.abs(t.at) < 2 || (!loop && end())) { track.classList.remove('is-roll'); return; } if (keys()) return; /* 걸친 채로 자리 맞춤을 켜면 줄이 한 번에 튄다 */ slide(t.at, calm.matches && !asked ? 0 : 320, t.e);
     };
 
     // 쭉 이어지는 흐름. 브라우저는 줄을 화면의 점(물리 픽셀) 단위로만 옮길 수 있어, 원하는 빠르기에 가장 가까운 '한 장면에 몇 점'으로 맞춘다. 그래야 떨림 없이 고르게 흐른다
