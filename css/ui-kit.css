@@ -236,6 +236,7 @@ html:root:root:root .mobile-bottom-nav{ display:none }
   html:root:root:root .mobile-bottom-nav a{ position:relative; z-index:1; flex:1 1 0; min-width:0; min-height:0; height:54px; padding:0 2px; gap:4px; border-radius:12px; color:var(--b-on); opacity:1; font:600 12px/1 var(--font); letter-spacing:-.03em; text-decoration:none; transition:color .15s }
   .mobile-bottom-nav .k-i{ width:22px; height:22px }
   html:root:root:root .mobile-bottom-nav a.is-active{ color:var(--b-hot); font-weight:700 }
+  html:root:root:root .mobile-bottom-nav a[data-event="franchise_cta_click"]{ height:48px; margin:3px 4px; background:var(--k-ai); color:#fff; font-weight:700 } /* 창업 상담은 늘 눈에 띄게 */
   html:root:root:root .mobile-bottom-nav a.is-active::before{ display:none }
   .mobile-bottom-nav .k-ink{ background:none } .mobile-bottom-nav .k-ink::after{ content:""; position:absolute; left:16px; right:16px; top:-3px; height:3px; border-radius:0 0 3px 3px; background:var(--b-hot) } /* 지금 있는 메뉴: 막대 위 끝의 굵은 줄 */
   html[lang="ko"]:root:root body .footer::after{ height:calc(72px + env(safe-area-inset-bottom,0px)) }

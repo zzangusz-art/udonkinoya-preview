@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <link rel="alternate" type="application/rss+xml" title="우동키노야 창업 가이드" href="https://www.udonkinoya.com/blog/feed.xml">
-<link rel="stylesheet" href="css/lead-kit.css?v=57f39478">
+<link rel="stylesheet" href="css/lead-kit.css?v=f2c80852">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preload" as="image" href="images/logo-header.webp" fetchpriority="high">
@@ -232,11 +232,11 @@
 <link rel="stylesheet" href="css/clean.css?v=0d073415">
 <link rel="stylesheet" href="css/guide-links.css?v=e7538378">
 <link rel="stylesheet" href="css/refresh.css?v=1e378b85">
-<link rel="stylesheet" href="css/ui-kit.css?v=2bc5581f">
+<link rel="stylesheet" href="css/ui-kit.css?v=9a20cdc7">
 <script>(function(c){c.add('k-js');try{sessionStorage.kn||(sessionStorage.kn=1,c.add('k-first'))}catch(e){}setTimeout(function(){window.KUI||c.remove('k-js')},4000)})(document.documentElement.classList)</script>
 <script src="js/ui-kit.js?v=fbf1a40f" defer></script>
-<link rel="stylesheet" href="css/ui-home.css?v=c88b4352">
-<script src="js/ui-home.js?v=ef97d251" defer></script>
+<link rel="stylesheet" href="css/ui-home.css?v=38fbac41">
+<script src="js/ui-home.js?v=939402a2" defer></script>
 </head>
 <body class="kinoya-home">
 <div class="kinoya-preview-bar">미리보기 화면 · 운영 반영 전 · 상담 접수 안 됨</div>
@@ -327,37 +327,261 @@
   </div>
 </section>
 
-<!-- ============ 숫자로 보는 숙성면 ============ -->
-<section class="k-sec is-m" id="numbers">
-  <div class="container k-cols">
-    <div class="k-h" style="--c:1/6">
-      <h2 data-cms="home.numbers.title" data-cms-label="[홈] 숫자 섹션 제목">우동키노야 면의 기준</h2>
-      <p data-cms="home.numbers.lead" data-cms-label="[홈] 숫자 섹션 설명문">면 연구 기간과 숙성 시간, 면 한 가닥의 길이입니다.</p>
+<!-- ============ 네 가지 창업 모델(벤토 그리드): 금액·대상·사례·지원 내용은 빌드가 src/data.mjs 의 값으로 채운다(tools/ui/home.mjs). 칸을 누르면 자세한 내용 창이 열린다(js/ui-home.js) ============ -->
+<!-- ============ 키노야의 신념: 48시간 숙성면(영상) + 면의 기준 숫자 ============ -->
+<!-- ============ 함께하는 사람들: 사진·이름·직책·소개는 people/ 페이지와 같은 관리자 항목이라 한 번 고치면 두 곳이 함께 바뀐다 ============ -->
+<!-- ============ 매출 사례 ============ -->
+<!-- 창업 안내(2026-12-02): 내용은 빌드가 src/data.mjs 의 공개 금액·사례로 채우고(tools/build.mjs), 금액 줄은 위 벤토 그리드로 옮긴다(tools/ui/home.mjs) -->
+<section class="k-sec is-cloth hm-start" id="start" aria-labelledby="start-h">
+  <div class="container">
+    <div class="k-h">
+      <h2 id="start-h" data-cms="home.start.title" data-cms-label="[홈] 창업비용 요약 제목">우동 창업 네 가지 방법과 비용</h2>
+      <p>우동키노야 창업은 점포 크기와 기존 시설을 얼마나 살리느냐에 따라 네 가지로 나뉩니다.</p>
     </div>
-    <div style="--c:6/-1">
-      <dl class="hm-nums">
-        <div>
-          <dt data-cms="home.numbers.1.label" data-cms-label="[홈] 숫자카드1 - 라벨">면 연구 기간</dt>
-          <dd class="k-num is-m" data-cms="home.numbers.1.value" data-cms-label="[홈] 숫자카드1 - 숫자">13개월</dd>
-          <dd data-cms="home.numbers.1.desc" data-cms-label="[홈] 숫자카드1 - 설명">지금의 면 배합과 숙성 방식을 정하는 데 걸렸습니다.</dd>
-        </div>
-        <div>
-          <dt data-cms="home.numbers.2.label" data-cms-label="[홈] 숫자카드2 - 라벨">면 숙성 시간</dt>
-          <dd class="k-num is-m" data-cms="home.numbers.2.value" data-cms-label="[홈] 숫자카드2 - 숫자">48시간</dd>
-          <dd data-cms="home.numbers.2.desc" data-cms-label="[홈] 숫자카드2 - 설명">반죽한 뒤 48시간 동안 저온에서 숙성해야 지금의 쫄깃한 식감이 납니다.</dd>
-        </div>
-        <div>
-          <dt data-cms="home.numbers.3.label" data-cms-label="[홈] 숫자카드3 - 라벨">면 한 가닥의 길이</dt>
-          <dd class="k-num is-m" data-cms="home.numbers.3.value" data-cms-label="[홈] 숫자카드3 - 숫자">약 80cm</dd>
-          <dd data-cms="home.numbers.3.desc" data-cms-label="[홈] 숫자카드3 - 설명">한 팩씩 포장해 매장에 보내는 숙성면의 기준 길이입니다.</dd>
-        </div>
-      </dl>
-      <p class="k-note">본사 제공 자료 기준이며, 배합과 숙성 공정은 계속 관리하고 개선합니다.</p>
+    <div class="hm-start-a">
+      <div class="k-btns"><a class="k-btn" href="contact/" data-lk-open="short" data-lk-memo="홈 창업비용 요약" data-label="home_start">창업 상담 신청</a><a class="k-btn is-line" href="franchise/cost/" data-label="home_start">창업비용 보기</a></div>
+      <p>상담을 신청해도 계약 의무는 없습니다.</p>
+    </div>
+    <ul class="hm-sum">
+      <li><a href="#way-bar" data-way="0"><b data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</b><span>1인 바석 중심의 소형 매장</span><strong class="is-val" data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</strong><small>13~20석</small></a></li>
+      <li><a href="#way-hall" data-way="1"><b data-cms="home.model.2.title" data-cms-label="[홈] 창업모델2 제목">20~30평대 홀·바석 결합형</b><span>홀과 바석을 함께 둔 표준 매장</span><strong class="is-val" data-cms="cost.amount.30" data-cms-label="[창업비용] 20~30평대 홀·바석 결합형 금액">1억 2,485만원</strong><small>30평형 · 부가세 포함</small></a></li>
+      <li><a href="#way-renewal" data-way="2"><b data-cms="home.model.3.title" data-cms-label="[홈] 창업모델3 제목">리뉴얼</b><span>식당 자리를 얻어 고치는 경우</span><strong class="is-val" data-cms="cost.amount.renewal" data-cms-label="[창업비용] 리뉴얼 금액">7,200만~8,200만원</strong><small>사례 기준 · 점포비 별도</small></a></li>
+      <li><a href="#way-conversion" data-way="3"><b data-cms="home.model.4.title" data-cms-label="[홈] 창업모델4 제목">업종변경</b><span>운영 중인 식당을 바꾸는 경우</span><strong class="is-val" data-cms="cost.amount.conversion" data-cms-label="[창업비용] 업종변경 금액">약 4천만원</strong><small>사례 기준</small></a></li>
+    </ul>
+    <p class="k-note">본사가 공개한 참고 범위이며 확정 견적이 아닙니다. 금액에 포함되지 않는 것: 점포 보증금 · 권리금 · 현장별 별도공사</p>
+    <nav class="hm-go" aria-label="창업안내 페이지">
+      <ul class="k-chips"><li><a class="k-chip" href="franchise/">창업안내</a></li><li><a class="k-chip" href="franchise/faq/">창업 FAQ</a></li><li><a class="k-chip" href="blog/">창업 가이드</a></li></ul>
+      <ul class="k-chips"><li><a class="k-chip" href="franchise/conversion/" data-label="home_guide">업종변경 창업</a></li><li><a class="k-chip" href="franchise/beginner/" data-label="home_guide">초보 식당 창업</a></li><li><a class="k-chip" href="franchise/japanese/" data-label="home_guide">일식 창업</a></li><li><a class="k-chip" href="franchise/noodle/" data-label="home_guide">면요리 창업</a></li><li><a class="k-chip" href="franchise/apply/" data-label="home_guide">가맹 문의</a></li></ul>
+    </nav>
+  </div>
+</section>
+
+<section class="k-sec hm-trust" id="people">
+  <div class="container">
+    <div class="hm-creed">
+      <div class="k-h">
+        <h2 data-cms="home.creed.title" data-cms-label="[홈] 신념 제목">좋은 우동의 시작은<br> 결국 면입니다.</h2>
+        <p data-cms="home.creed.lead" data-cms-label="[홈] 신념 한 줄">메뉴를 늘리기보다 면을 연구합니다.</p>
+      </div>
+      <div class="hm-std">
+        <h3 data-cms="home.numbers.title" data-cms-label="[홈] 숫자 섹션 제목">우동키노야 면의 기준</h3>
+        <dl>
+      <div><dt data-cms="home.numbers.1.label" data-cms-label="[홈] 숫자카드1 - 라벨">면 연구 기간</dt><dd class="k-num is-m" data-cms="home.numbers.1.value" data-cms-label="[홈] 숫자카드1 - 숫자">13개월</dd><dd data-cms="home.numbers.1.desc" data-cms-label="[홈] 숫자카드1 - 설명">지금의 면 배합과 숙성 방식을 정하는 데 걸렸습니다.</dd></div>
+      <div><dt data-cms="home.numbers.2.label" data-cms-label="[홈] 숫자카드2 - 라벨">면 숙성 시간</dt><dd class="k-num is-m" data-cms="home.numbers.2.value" data-cms-label="[홈] 숫자카드2 - 숫자">48시간</dd><dd data-cms="home.numbers.2.desc" data-cms-label="[홈] 숫자카드2 - 설명">반죽한 뒤 48시간 동안 저온에서 숙성해야 지금의 쫄깃한 식감이 납니다.</dd></div>
+      <div><dt data-cms="home.numbers.3.label" data-cms-label="[홈] 숫자카드3 - 라벨">면 한 가닥의 길이</dt><dd class="k-num is-m" data-cms="home.numbers.3.value" data-cms-label="[홈] 숫자카드3 - 숫자">약 80cm</dd><dd data-cms="home.numbers.3.desc" data-cms-label="[홈] 숫자카드3 - 설명">한 팩씩 포장해 매장에 보내는 숙성면의 기준 길이입니다.</dd></div>
+    </dl>
+        <p class="k-note">본사 제공 자료 기준이며, 배합과 숙성 공정은 계속 관리하고 개선합니다.</p>
+      </div>
+      <a class="k-link" href="noodle/">키노야의 신념 보기</a>
+    </div>
+    <div class="hm-crew">
+      <div class="k-h">
+        <h2 data-cms="people.team.title" data-cms-label="[피플] 사람들 소개 제목">우동키노야를<br> 만드는 사람들</h2>
+        <p data-cms="people.team.intro" data-cms-label="[피플] 사람들 소개 문단">5년, 10년 이어 갈 브랜드를 만들기 위해 분야별 전문가가 함께 일합니다.</p>
+      </div>
+      <ul class="hm-team">
+      <li>
+        <span class="k-photo"><img src="images/people/kim-minchan.webp" srcset="images/people/kim-minchan-s.webp 400w, images/people/kim-minchan.webp 640w" sizes="(max-width: 760px) 31vw, (max-width: 1200px) 16vw, 110px" alt="김민찬 그룹 대표이사" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.1.image" data-cms-type="img" data-cms-label="[피플] 김민찬 사진"></span>
+        <h3 data-cms="people.profile.1.name" data-cms-label="[피플] 김민찬 이름">김민찬</h3>
+        <p class="hm-role" data-cms="people.profile.1.role" data-cms-label="[피플] 김민찬 직책">그룹 대표이사</p>
+        <p class="hm-did" data-cms="people.profile.1.short" data-cms-label="[피플] 김민찬 한 줄 경력(홈)">프랜차이즈 경력 15년</p>
+      </li>
+      <li>
+        <span class="k-photo" style="--z:1.9;--zo:52% 6%"><img src="images/people/yuk-seungjun.webp" srcset="images/people/yuk-seungjun-s.webp 400w, images/people/yuk-seungjun.webp 640w" sizes="(max-width: 760px) 58vw, (max-width: 1200px) 30vw, 220px" alt="육승준 구리본점 대표 겸 R&amp;D 본부장" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.2.image" data-cms-type="img" data-cms-label="[피플] 육승준 사진"></span>
+        <h3 data-cms="people.profile.2.name" data-cms-label="[피플] 육승준 이름">육승준</h3>
+        <p class="hm-role" data-cms="people.profile.2.role" data-cms-label="[피플] 육승준 직책">구리본점 대표 겸 R&amp;D 본부장</p>
+        <p class="hm-did" data-cms="people.profile.2.short" data-cms-label="[피플] 육승준 한 줄 경력(홈)">요리 경력 25년</p>
+      </li>
+      <li>
+        <span class="k-photo"><img src="images/people/lee-jeonggu.webp" srcset="images/people/lee-jeonggu-s.webp 400w, images/people/lee-jeonggu.webp 640w" sizes="(max-width: 760px) 31vw, (max-width: 1200px) 16vw, 110px" alt="이정구 가맹본부장" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.3.image" data-cms-type="img" data-cms-label="[피플] 이정구 사진"></span>
+        <h3 data-cms="people.profile.3.name" data-cms-label="[피플] 이정구 이름">이정구</h3>
+        <p class="hm-role" data-cms="people.profile.3.role" data-cms-label="[피플] 이정구 직책">가맹본부장</p>
+        <p class="hm-did" data-cms="people.profile.3.short" data-cms-label="[피플] 이정구 한 줄 경력(홈)">창업상권 분석지도사 1급</p>
+      </li>
+      <li>
+        <span class="k-photo"><img src="images/people/park-minho.webp" srcset="images/people/park-minho-s.webp 400w, images/people/park-minho.webp 640w" sizes="(max-width: 760px) 31vw, (max-width: 1200px) 16vw, 110px" alt="박민호 운영본부장" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.4.image" data-cms-type="img" data-cms-label="[피플] 박민호 사진"></span>
+        <h3 data-cms="people.profile.4.name" data-cms-label="[피플] 박민호 이름">박민호</h3>
+        <p class="hm-role" data-cms="people.profile.4.role" data-cms-label="[피플] 박민호 직책">운영본부장</p>
+        <p class="hm-did" data-cms="people.profile.4.short" data-cms-label="[피플] 박민호 한 줄 경력(홈)">프랜차이즈 운영관리 10년</p>
+      </li>
+      <li>
+        <span class="k-photo"><img src="images/people/lee-honggyu.webp" srcset="images/people/lee-honggyu-s.webp 400w, images/people/lee-honggyu.webp 640w" sizes="(max-width: 760px) 31vw, (max-width: 1200px) 16vw, 110px" alt="이홍규 상권분석 전문가" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.5.image" data-cms-type="img" data-cms-label="[피플] 이홍규 사진"></span>
+        <h3 data-cms="people.profile.5.name" data-cms-label="[피플] 이홍규 이름">이홍규</h3>
+        <p class="hm-role" data-cms="people.profile.5.role" data-cms-label="[피플] 이홍규 직책">상권분석 전문가</p>
+        <p class="hm-did" data-cms="people.profile.5.short" data-cms-label="[피플] 이홍규 한 줄 경력(홈)">대기업 리테일 점포개발</p>
+      </li>
+      <li>
+        <span class="k-photo"><img src="images/people/kim-hyeongseok.webp" srcset="images/people/kim-hyeongseok-s.webp 400w, images/people/kim-hyeongseok.webp 640w" sizes="(max-width: 760px) 31vw, (max-width: 1200px) 16vw, 110px" alt="김형석 마케팅 전문가" width="640" height="800" loading="lazy" decoding="async" data-cms="people.profile.6.image" data-cms-type="img" data-cms-label="[피플] 김형석 사진"></span>
+        <h3 data-cms="people.profile.6.name" data-cms-label="[피플] 김형석 이름">김형석</h3>
+        <p class="hm-role" data-cms="people.profile.6.role" data-cms-label="[피플] 김형석 직책">마케팅 전문가</p>
+        <p class="hm-did" data-cms="people.profile.6.short" data-cms-label="[피플] 김형석 한 줄 경력(홈)">마케팅 경력 10년</p>
+      </li>
+      </ul>
+      <a class="k-link" href="people/">함께하는 사람들 보기</a>
     </div>
   </div>
 </section>
 
-<!-- ============ 48시간 숙성면 ============ -->
+<section class="k-sec is-m is-cloth" id="proof">
+  <div class="container k-cols">
+    <div style="--c:1/7">
+      <div class="k-h">
+        <h2 data-cms="home.proof.title" data-cms-label="[홈] 비즈니스프루프 제목">작은 매장에서 나온<br> 일 최고매출 사례</h2>
+      </div>
+      <p class="k-t is-lead" data-cms="home.proof.quote" data-cms-label="[홈] 비즈니스프루프 인용문">27석 매장이 하루 3.5시간 영업해<br> 일 최고매출 300만원 이상을 기록했습니다.</p>
+      <p class="k-t">재료 손질을 줄이고 회전을 빠르게 한 것이 바탕이 됐습니다.</p>
+      <p class="k-num">3,805,700<small>원</small></p>
+      <p class="hm-by">8월 1일(토) 일 최고매출. <span>본사 제공 구리본점 POS 매출 자료</span></p>
+      <p class="k-note">위 수치는 본사가 제공한 구리본점의 과거 특정 기간 실적이며, 현재 영업시간이나 전 매장 평균 매출을 뜻하지 않고 매출을 보장하지 않습니다. 집계연도, 측정 기간, 당시 운영시간, POS 집계 범위, VAT 포함 여부는 본사 원자료로 확인해야 합니다.</p>
+      <div class="hm-links">
+        <a class="k-link" href="store/guri/">구리본점 보기</a>
+        <a class="k-link" href="franchise/">창업안내 보기</a>
+      </div>
+    </div>
+    <div class="hm-proof-r" style="--c:7/-1" data-shots>
+      <button type="button" class="k-shot" data-at="end" data-cap="구리본점 POS 월별 매출현황. 8월 1일 3,805,700원" style="--wh:auto 1080/500"><img src="images/store-guri-pos-flat.webp" alt="우동키노야 구리본점 실제 포스(POS) 월별 매출현황, 8월 1일 3,805,700원 기록" width="1080" height="500" loading="lazy" decoding="async" data-cms="franchise.proof.pos.img" data-cms-type="img" data-cms-label="[창업안내] 구리본점 실제 포스(POS) 매출 사진"></button>
+      <button type="button" class="k-shot hm-proof-s" data-cap="삶은 면의 물기 빼기" style="--wh:auto 1600/900"><img src="images/cook/drain.webp" alt="삶은 우동면을 한 손으로 들어 물기를 빼는 모습" width="1600" height="900" loading="lazy" decoding="async" data-cms="home.proof.bg" data-cms-type="img" data-cms-label="[홈] 비즈니스프루프 사진"></button>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec" id="model">
+  <div class="container">
+    <div class="k-h is-row">
+      <h2 data-cms="home.model.title" data-cms-label="[홈] 창업모델 섹션 제목">점포 상황에 맞춰 고르는<br> 네 가지 우동 창업 모델</h2>
+      <p>아래 금액은 본사가 공개한 참고 범위이며 확정 견적이 아닙니다.</p>
+    </div>
+    <div class="hm-bento">
+      <article class="hm-way" id="way-bar">
+        <span class="k-photo hm-way-p"><img src="images/home/bar-jeongja-l.webp" alt="주방을 둘러 바석을 놓은 정자역점 매장 안" width="536" height="402" loading="lazy" decoding="async"><i>정자역점</i></span>
+        <div class="hm-way-t">
+          <h3 id="way-bar-h" data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</h3>
+          <p class="hm-way-for">13~20석 1인 바석 중심의 소형 매장</p>
+          <p class="is-val"><b data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</b></p>
+          <dl class="hm-way-d"><div><dt>포함</dt><dd>가맹, 교육, 인테리어, 설비, 간판, 가구</dd></div><div><dt>운영 사례</dt><dd>정자역점 13평 22석 · <span class="nb">2026년 10월</span> <span class="nb">월매출 약 7,646만원</span><small>본사 제공 사례입니다. 전 매장 평균이 아니며 매출을 보장하지 않습니다.</small></dd></div></dl>
+          <details class="hm-way-m"><summary id="way-bar-m" aria-labelledby="way-bar-h way-bar-m">자세히 보기</summary>
+            <p class="k-t" data-cms="home.model.1.desc" data-cms-label="[홈] 창업모델1 설명">1~2인 손님이 많은 자리에 맞춘 바석 중심 소형 매장입니다. 주방과 홀을 붙여 동선을 줄이고 인건비와 초기 투자비 부담을 낮췄습니다.</p>
+            <a class="k-link" href="contact/" data-lk-open data-lk-memo="10평대 바석(다찌)형" data-label="home_way_bar">이 모델로 상담 신청</a>
+          </details>
+        </div>
+      </article>
+      <article class="hm-way" id="way-hall">
+        <span class="k-photo hm-way-p"><img src="images/store-guri-counter.webp" alt="구리본점 매장 안. 주방 앞에 길게 놓인 바석과 오른쪽 홀 테이블" width="960" height="720" loading="lazy" decoding="async"><i>구리본점</i></span>
+        <div class="hm-way-t">
+          <h3 id="way-hall-h" data-cms="home.model.2.title" data-cms-label="[홈] 창업모델2 제목">20~30평대 <span class="nb">홀·바석</span> 결합형</h3>
+          <p class="hm-way-for"><span class="nb">2·4인</span> 테이블과 1인 바석을 함께 두는 표준 매장</p>
+          <p class="is-val"><b data-cms="cost.amount.30" data-cms-label="[창업비용] 20~30평대 홀·바석 결합형 금액">1억 2,485만원</b><small><span>30평형 표준 견적<i> ·</i></span> <span>부가세 포함</span></small></p>
+          <dl class="hm-way-d"><div><dt>포함</dt><dd>가맹비, 교육비, 실내 인테리어, 주방설비, 집기, 간판, 홍보 준비</dd></div></dl>
+          <details class="hm-way-m"><summary id="way-hall-m" aria-labelledby="way-hall-h way-hall-m">자세히 보기</summary>
+            <p class="k-t" data-cms="home.model.2.desc" data-cms-label="[홈] 창업모델2 설명">2인·4인 홀 테이블과 1인 바석을 함께 둬 직장인과 가족, 혼자 온 손님을 모두 받는 표준 매장입니다.</p>
+            <a class="k-link" href="contact/" data-lk-open data-lk-memo="20~30평대 홀·바석 결합형" data-label="home_way_hall">이 모델로 상담 신청</a>
+          </details>
+        </div>
+      </article>
+      <article class="hm-way" id="way-renewal">
+        <span class="k-photo hm-way-p"><img src="images/case/renewal2-after.webp" alt="주방 위로 남색 노렌을 두른 일산차병원점 매장 안" width="553" height="328" loading="lazy" decoding="async"><i>일산차병원점</i></span>
+        <div class="hm-way-t">
+          <h3 id="way-renewal-h" data-cms="home.model.3.title" data-cms-label="[홈] 창업모델3 제목">리뉴얼</h3>
+          <p class="hm-way-for">식당이던 자리를 얻어 <span class="nb">바닥·천장·설비를</span> 살리는 경우</p>
+          <p class="is-val"><b data-cms="cost.amount.renewal" data-cms-label="[창업비용] 리뉴얼 금액">7,200만~8,200만원</b><small><span>리뉴얼 사례 기준<i> ·</i></span> <span>점포비 별도</span></small></p>
+          <div class="hm-way-l"><p>실제 오픈</p><dl><div><dt><img src="images/case/renewal1-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>건대점</span></dt><dd>7,400만원</dd></div><div><dt><img src="images/case/renewal2-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>일산차병원점</span></dt><dd>7,200만원</dd></div><div><dt><img src="images/case/renewal3-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>중앙대점<small>1인 바석 설치 포함</small></span></dt><dd>8,200만원</dd></div></dl></div>
+          <details class="hm-way-m"><summary id="way-renewal-m" aria-labelledby="way-renewal-h way-renewal-m">자세히 보기</summary>
+            <p class="k-t" data-cms="home.model.3.desc" data-cms-label="[홈] 창업모델3 설명">권리금 없는 점포나 기존 식당의 바닥·천장·설비를 최대한 살리고, 외관과 바석, 간판만 우동키노야에 맞게 고칩니다.</p>
+            <a class="k-link" href="contact/" data-lk-open data-lk-memo="리뉴얼 창업" data-label="home_way_renewal">이 모델로 상담 신청</a>
+          </details>
+        </div>
+      </article>
+      <article class="hm-way" id="way-conversion">
+        <span class="k-photo hm-way-p"><img src="images/case/hapjeong-after.webp" alt="업종을 바꾼 뒤 우동키노야 합정점" width="850" height="861" loading="lazy" decoding="async"><i>합정점, 바꾼 뒤</i><span class="hm-way-old"><img src="images/case/hapjeong-before.webp" alt="업종을 바꾸기 전 카레 전문점이던 합정점 자리" width="250" height="256" loading="lazy" decoding="async"><i>바꾸기 전</i></span></span>
+        <div class="hm-way-t">
+          <h3 id="way-conversion-h" data-cms="home.model.4.title" data-cms-label="[홈] 창업모델4 제목">업종변경</h3>
+          <p class="hm-way-for">지금 운영 중인 식당의 <span class="nb">주방·홀</span> 설비를 다시 쓰는 경우</p>
+          <p class="is-val"><b data-cms="cost.amount.conversion" data-cms-label="[창업비용] 업종변경 금액">약 4천만원</b><small><span>업종변경 사례 기준</span></small></p>
+          <div class="hm-way-l is-v"><p>업종변경 전후 월매출</p><dl><div><dt>합정점<small>이전 카레 전문점</small></dt><dd style="--w:42%"><i>전</i><b>4,000만원</b></dd><dd style="--w:100%"><i>후</i><b>9,500만원</b></dd></div><div><dt>금천구청역점<small>이전 개인 돈까스점</small></dt><dd style="--w:20%"><i>전</i><b>1,900만원</b></dd><dd style="--w:84%"><i>후</i><b>8,000만원</b></dd></div></dl><small>본사 제공 사례이며 매장마다 결과가 다릅니다. 전 매장 평균이 아니며 매출을 보장하지 않습니다.</small></div>
+          <details class="hm-way-m"><summary id="way-conversion-m" aria-labelledby="way-conversion-h way-conversion-m">자세히 보기</summary>
+            <p class="k-t" data-cms="home.model.4.desc" data-cms-label="[홈] 창업모델4 설명">지금 운영하는 매장 자리에서 주방과 홀 설비를 다시 쓰고, 필요한 부분만 바꿔 우동키노야로 문을 여는 방식입니다.</p>
+            <a class="k-link" href="contact/" data-lk-open data-lk-memo="업종변경 창업" data-label="home_way_conversion">이 모델로 상담 신청</a>
+          </details>
+        </div>
+      </article>
+      <div class="hm-up"><p>가맹 100호점까지 지원</p><dl><div><dt>가맹비</dt><dd style="--w:30%">30<small>%</small></dd></div><div><dt>교육비</dt><dd style="--w:40%">40<small>%</small></dd></div></dl></div>
+      <div class="hm-way-n">
+        <p class="k-note"><b>금액에 포함되지 않는 것</b> 점포 보증금&nbsp;· 권리금&nbsp;· 현장별 <button type="button" class="k-term" data-tip="점포마다 상태가 달라 견적에 따로 더하는 공사입니다. 전기증설, 가스, 냉난방, 외부 공사가 여기에 듭니다.">별도공사</button>(전기증설·가스·냉난방·외부 등). 계약 전 본사 견적서와 최신 <button type="button" class="k-term" data-tip="가맹본부가 계약 전에 예비 점주에게 주는 문서입니다. 가맹비, 계약 조건, 가맹점 현황이 적혀 있습니다.">정보공개서</button> 원본을 확인해야 합니다.</p>
+        <div class="hm-way-a"><p>상담을 신청해도 계약 의무는 없습니다.</p><div class="k-btns"><a class="k-btn" href="contact/" data-lk-open data-lk-memo="홈 창업 모델 안내" data-label="home_guide">창업 상담 신청</a><a class="k-btn is-line" href="franchise/cost/" data-label="home_guide">창업비용 보기</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="k-sec is-m" id="franchise-guide" aria-labelledby="fg-title">
+  <div class="container">
+    <div class="hm-duty">
+      <div class="hm-duty-p k-photo">
+        <img src="images/cook/duty.webp" srcset="images/cook/duty-s.webp 480w, images/cook/duty.webp 812w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 960px) 40vw, 400px" alt="레몬과 파를 올린 우동에서 면을 들어 올리는 모습" width="812" height="1016" loading="lazy" decoding="async" data-cms="home.duty.bg" data-cms-type="img" data-cms-label="[홈] 맡는 일 구역 사진 (영상이 나오기 전에 보임)">
+        <video class="hm-film" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" data-cms="home.duty.video" data-cms-label="[홈] 맡는 일 구역 영상 (MP4 주소. 비우면 사진만 보임)">
+          <source src="images/duty-film.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
+          <source src="images/duty-film.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="k-h"><h2 id="fg-title">우동 창업에서<br> 본사와 매장이 맡는 일</h2><p>매장에서는 반죽과 제면을 하지 않습니다. 본사가 보낸 면을 삶아 담는 일에 집중합니다.</p></div>
+      <div class="hm-roles">
+        <div><h3>본사가 맡는 일</h3><ul><li>제면, 48시간 숙성, 원팩 포장</li><li>육수·주요 식재료 표준화</li></ul></div>
+        <div><h3>매장이 맡는 일</h3><ul><li>면을 삶고, 국물을 붓고, 토핑을 올립니다</li><li>고객 응대와 매장 운영</li></ul></div>
+        <div><h3>교육과 지원</h3><ul><li><b>오픈 전</b> 상권분석, 입지검토, 손익분석</li><li><b>교육 2주</b> 조리교육, 매장운영교육, 현장실습. 점주 포함 2인</li><li><b>오픈 뒤</b> 슈퍼바이징, 운영관리, <span class="nb">품질·원가관리</span></li><li><b>수시로</b> 연구개발, 신메뉴, 마케팅, 물류</li><li><a class="k-link" href="blog/franchise-hq-support/">항목별로 보기</a></li></ul></div>
+      </div>
+    </div>
+    <p class="k-note">가맹본부 주식회사 고객감동 · 정보공개서 등록번호 20241121(최종 등록 2026년 9월 15일). 정보공개서 기준 금액은 <a href="franchise/cost/">창업비용 페이지</a>에 따로 정리했습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 창업 FAQ ============ -->
+<section class="k-sec is-m" id="faq-preview">
+  <div class="container k-cols">
+    <div style="--c:1/6">
+      <div class="k-h">
+        <h2 data-cms="home.faq.title" data-cms-label="[홈] FAQ 섹션 제목">창업 상담 전에<br> 많이 묻는 질문</h2>
+      </div>
+      <a class="k-link" href="franchise/faq/">창업 FAQ 보기</a>
+    </div>
+    <div class="faq-list" style="--c:6/-1">
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-1" data-cms="home.faq.1.q" data-cms-label="[홈] FAQ프리뷰 1 질문">
+          우동키노야는 매장에서 직접 면을 만들어야 하나요?
+          <span class="q-icon"></span>
+        </button></h3>
+        <div class="faq-a" id="faq-home-1">
+          <div class="faq-a-inner" data-cms="home.faq.1.a" data-cms-label="[홈] FAQ프리뷰 1 답변">아닙니다. 본사가 우동키노야 전용 완제 우동면을 표준화해 공급하므로 매장에서 매일 반죽하고 제면할 필요가 없습니다. 매장은 삶고 담는 조리만 맡습니다.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-2" data-cms="home.faq.2.q" data-cms-label="[홈] FAQ프리뷰 2 질문">
+          10평대 소형점포도 창업이 가능한가요?
+          <span class="q-icon"></span>
+        </button></h3>
+        <div class="faq-a" id="faq-home-2">
+          <div class="faq-a-inner" data-cms="home.faq.2.a" data-cms-label="[홈] FAQ프리뷰 2 답변">가능합니다. 우동키노야에는 바석(다찌)을 중심에 두고 조리 순서를 줄인 10평대 소형점포 모델이 있습니다. 투자비는 현장 조건에 따라 달라집니다.</div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-3" data-cms="home.faq.3.q" data-cms-label="[홈] FAQ프리뷰 3 질문">
+          본사가 매출을 보장하나요?
+          <span class="q-icon"></span>
+        </button></h3>
+        <div class="faq-a" id="faq-home-3">
+          <div class="faq-a-inner" data-cms="home.faq.3.a" data-cms-label="[홈] FAQ프리뷰 3 답변">
+            아닙니다. 매출은 상권, 평수, 좌석수, 임대조건, 영업시간, 점주 운영능력 등에 따라 달라질 수 있으며
+            본사는 특정 매출을 보장하지 않습니다.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hm-read">
+      <div class="hm-bar"><h3>창업 가이드</h3><a class="k-link" href="blog/">창업 가이드 보기</a></div>
+      <ul><li><a href="blog/udon-startup-cost/"><span class="k-photo"><img src="images/blog/udon-startup-cost-s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><b>우동 창업비용, 얼마나 들까? 10평대·30평형·리뉴얼 비교</b></a></li><li><a href="blog/business-conversion/"><span class="k-photo"><img src="images/blog/business-conversion-s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><b>업종전환 창업, 기존 식당을 우동 전문점으로 바꿀 때 확인할 5가지</b></a></li><li><a href="blog/udon-startup-guide/"><span class="k-photo"><img src="images/blog/udon-startup-guide-s.webp" alt="" width="640" height="360" loading="lazy" decoding="async"></span><b>우동창업, 처음 알아볼 때 확인할 순서 5가지</b></a></li></ul>
+    </div>
+  </div>
+</section>
+
 <section class="hm-noodle is-night" id="noodle" data-ground="dark">
   <div class="hm-noodle-p" data-noren>
     <img src="images/cook/noodle-48h.webp" srcset="images/cook/noodle-48h-s.webp 800w, images/cook/noodle-48h.webp 1920w" sizes="(max-width: 960px) 100vw, 62vw" alt="제면기에서 갓 썰려 나온 우동면이 가지런히 놓인 모습" width="1920" height="1076" loading="lazy" decoding="async" data-cms="home.noodle.bg" data-cms-type="img" data-cms-label="[홈] 누들 섹션 사진 (영상이 나오기 전에 보임)">
@@ -470,166 +694,6 @@
       <p class="k-t" data-cms="home.brandstory.p1" data-cms-label="[홈] 브랜드스토리 문단1">우동키노야는 도쿄의 단골 우동집에서 먹던 소박하고 맛있는 우동에서 시작했습니다. 그 맛을 직접 배우고 싶어 도쿄를 몇 번이나 찾아가 자가제면 기술을 익혔습니다.</p>
       <p class="k-t" data-cms="home.brandstory.p2" data-cms-label="[홈] 브랜드스토리 문단2">점포를 구할 때는 맛만 있으면 아무리 외진 곳이어도 상관없다고 자신했습니다. 하루 매출이 몇만원뿐이던 가게는 6개월 만에 하루 방문객이 100명을 넘었습니다. 오픈 1년이 되던 달에는 <b>하루&nbsp;3.5시간만 문을 여는, 간판조차 보이지 않는 작은 매장에 월&nbsp;4,000~5,000명이 찾아왔습니다</b>.</p>
       <a class="k-link" href="brand/">브랜드 이야기 보기</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 매출 사례 ============ -->
-<section class="k-sec is-m" id="proof">
-  <div class="container k-cols">
-    <div style="--c:1/7">
-      <div class="k-h">
-        <h2 data-cms="home.proof.title" data-cms-label="[홈] 비즈니스프루프 제목">작은 매장에서 나온<br> 일 최고매출 사례</h2>
-      </div>
-      <p class="k-t is-lead" data-cms="home.proof.quote" data-cms-label="[홈] 비즈니스프루프 인용문">27석 매장이 하루 3.5시간 영업해<br> 일 최고매출 300만원 이상을 기록했습니다.</p>
-      <p class="k-t">재료 손질을 줄이고 회전을 빠르게 한 것이 바탕이 됐습니다.</p>
-      <p class="k-num">3,805,700<small>원</small></p>
-      <p class="hm-by">8월 1일(토) 일 최고매출. <span>본사 제공 구리본점 POS 매출 자료</span></p>
-      <p class="k-note">위 수치는 본사가 제공한 구리본점의 과거 특정 기간 실적이며, 현재 영업시간이나 전 매장 평균 매출을 뜻하지 않고 매출을 보장하지 않습니다. 집계연도, 측정 기간, 당시 운영시간, POS 집계 범위, VAT 포함 여부는 본사 원자료로 확인해야 합니다.</p>
-      <div class="hm-links">
-        <a class="k-link" href="store/guri/">구리본점 보기</a>
-        <a class="k-link" href="franchise/">창업안내 보기</a>
-      </div>
-    </div>
-    <div class="hm-proof-r" style="--c:7/-1" data-shots>
-      <button type="button" class="k-shot" data-at="end" data-cap="구리본점 POS 월별 매출현황. 8월 1일 3,805,700원" style="--wh:auto 1080/500"><img src="images/store-guri-pos-flat.webp" alt="우동키노야 구리본점 실제 포스(POS) 월별 매출현황, 8월 1일 3,805,700원 기록" width="1080" height="500" loading="lazy" decoding="async" data-cms="franchise.proof.pos.img" data-cms-type="img" data-cms-label="[창업안내] 구리본점 실제 포스(POS) 매출 사진"></button>
-      <button type="button" class="k-shot hm-proof-s" data-cap="삶은 면의 물기 빼기" style="--wh:auto 1600/900"><img src="images/cook/drain.webp" alt="삶은 우동면을 한 손으로 들어 물기를 빼는 모습" width="1600" height="900" loading="lazy" decoding="async" data-cms="home.proof.bg" data-cms-type="img" data-cms-label="[홈] 비즈니스프루프 사진"></button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 네 가지 창업 모델(벤토 그리드): 금액·대상·사례·지원 내용은 빌드가 src/data.mjs 의 값으로 채운다(tools/ui/home.mjs). 칸을 누르면 자세한 내용 창이 열린다(js/ui-home.js) ============ -->
-<section class="k-sec" id="model">
-  <div class="container">
-    <div class="k-h is-row">
-      <h2 data-cms="home.model.title" data-cms-label="[홈] 창업모델 섹션 제목">점포 상황에 맞춰 고르는<br> 네 가지 우동 창업 모델</h2>
-      <p>우동키노야 창업은 점포 크기와 기존 시설을 얼마나 살리느냐에 따라 네 가지로 나뉩니다. 아래 금액은 본사가 공개한 참고 범위이며 확정 견적이 아닙니다.</p>
-    </div>
-    <div class="hm-bento">
-      <article class="hm-way" id="way-bar">
-        <span class="k-photo hm-way-p"><img src="images/home/bar-jeongja-l.webp" alt="주방을 둘러 바석을 놓은 정자역점 매장 안" width="536" height="402" loading="lazy" decoding="async"><i>정자역점</i></span>
-        <div class="hm-way-t">
-          <h3 id="way-bar-h" data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</h3>
-          <p class="hm-way-for">13~20석 1인 바석 중심의 소형 매장</p>
-          <p class="is-val"><b data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</b></p>
-          <dl class="hm-way-d"><div><dt>포함</dt><dd>가맹, 교육, 인테리어, 설비, 간판, 가구</dd></div><div><dt>운영 사례</dt><dd>정자역점 13평 22석 · <span class="nb">2026년 10월</span> <span class="nb">월매출 약 7,646만원</span><small>본사 제공 사례입니다. 전 매장 평균이 아니며 매출을 보장하지 않습니다.</small></dd></div></dl>
-          <details class="hm-way-m"><summary id="way-bar-m" aria-labelledby="way-bar-h way-bar-m">자세히 보기</summary>
-            <p class="k-t" data-cms="home.model.1.desc" data-cms-label="[홈] 창업모델1 설명">1~2인 손님이 많은 자리에 맞춘 바석 중심 소형 매장입니다. 주방과 홀을 붙여 동선을 줄이고 인건비와 초기 투자비 부담을 낮췄습니다.</p>
-            <a class="k-link" href="contact/" data-lk-open data-lk-memo="10평대 바석(다찌)형" data-label="home_way_bar">이 모델로 상담 신청</a>
-          </details>
-        </div>
-      </article>
-      <article class="hm-way" id="way-hall">
-        <span class="k-photo hm-way-p"><img src="images/store-guri-counter.webp" alt="구리본점 매장 안. 주방 앞에 길게 놓인 바석과 오른쪽 홀 테이블" width="960" height="720" loading="lazy" decoding="async"><i>구리본점</i></span>
-        <div class="hm-way-t">
-          <h3 id="way-hall-h" data-cms="home.model.2.title" data-cms-label="[홈] 창업모델2 제목">20~30평대 <span class="nb">홀·바석</span> 결합형</h3>
-          <p class="hm-way-for"><span class="nb">2·4인</span> 테이블과 1인 바석을 함께 두는 표준 매장</p>
-          <p class="is-val"><b data-cms="cost.amount.30" data-cms-label="[창업비용] 20~30평대 홀·바석 결합형 금액">1억 2,485만원</b><small><span>30평형 표준 견적<i> ·</i></span> <span>부가세 포함</span></small></p>
-          <dl class="hm-way-d"><div><dt>포함</dt><dd>가맹비, 교육비, 실내 인테리어, 주방설비, 집기, 간판, 홍보 준비</dd></div></dl>
-          <details class="hm-way-m"><summary id="way-hall-m" aria-labelledby="way-hall-h way-hall-m">자세히 보기</summary>
-            <p class="k-t" data-cms="home.model.2.desc" data-cms-label="[홈] 창업모델2 설명">2인·4인 홀 테이블과 1인 바석을 함께 둬 직장인과 가족, 혼자 온 손님을 모두 받는 표준 매장입니다.</p>
-            <a class="k-link" href="contact/" data-lk-open data-lk-memo="20~30평대 홀·바석 결합형" data-label="home_way_hall">이 모델로 상담 신청</a>
-          </details>
-        </div>
-      </article>
-      <article class="hm-way" id="way-renewal">
-        <span class="k-photo hm-way-p"><img src="images/case/renewal2-after.webp" alt="주방 위로 남색 노렌을 두른 일산차병원점 매장 안" width="553" height="328" loading="lazy" decoding="async"><i>일산차병원점</i></span>
-        <div class="hm-way-t">
-          <h3 id="way-renewal-h" data-cms="home.model.3.title" data-cms-label="[홈] 창업모델3 제목">리뉴얼</h3>
-          <p class="hm-way-for">식당이던 자리를 얻어 <span class="nb">바닥·천장·설비를</span> 살리는 경우</p>
-          <p class="is-val"><b data-cms="cost.amount.renewal" data-cms-label="[창업비용] 리뉴얼 금액">7,200만~8,200만원</b><small><span>리뉴얼 사례 기준<i> ·</i></span> <span>점포비 별도</span></small></p>
-          <div class="hm-way-l"><p>실제 오픈</p><dl><div><dt><img src="images/case/renewal1-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>건대점</span></dt><dd>7,400만원</dd></div><div><dt><img src="images/case/renewal2-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>일산차병원점</span></dt><dd>7,200만원</dd></div><div><dt><img src="images/case/renewal3-t.webp" alt="" width="192" height="144" loading="lazy" decoding="async"><span>중앙대점<small>1인 바석 설치 포함</small></span></dt><dd>8,200만원</dd></div></dl></div>
-          <details class="hm-way-m"><summary id="way-renewal-m" aria-labelledby="way-renewal-h way-renewal-m">자세히 보기</summary>
-            <p class="k-t" data-cms="home.model.3.desc" data-cms-label="[홈] 창업모델3 설명">권리금 없는 점포나 기존 식당의 바닥·천장·설비를 최대한 살리고, 외관과 바석, 간판만 우동키노야에 맞게 고칩니다.</p>
-            <a class="k-link" href="contact/" data-lk-open data-lk-memo="리뉴얼 창업" data-label="home_way_renewal">이 모델로 상담 신청</a>
-          </details>
-        </div>
-      </article>
-      <article class="hm-way" id="way-conversion">
-        <span class="k-photo hm-way-p"><img src="images/case/hapjeong-after.webp" alt="업종을 바꾼 뒤 우동키노야 합정점" width="850" height="861" loading="lazy" decoding="async"><i>합정점, 바꾼 뒤</i><span class="hm-way-old"><img src="images/case/hapjeong-before.webp" alt="업종을 바꾸기 전 카레 전문점이던 합정점 자리" width="250" height="256" loading="lazy" decoding="async"><i>바꾸기 전</i></span></span>
-        <div class="hm-way-t">
-          <h3 id="way-conversion-h" data-cms="home.model.4.title" data-cms-label="[홈] 창업모델4 제목">업종변경</h3>
-          <p class="hm-way-for">지금 운영 중인 식당의 <span class="nb">주방·홀</span> 설비를 다시 쓰는 경우</p>
-          <p class="is-val"><b data-cms="cost.amount.conversion" data-cms-label="[창업비용] 업종변경 금액">약 4천만원</b><small><span>업종변경 사례 기준</span></small></p>
-          <div class="hm-way-l is-v"><p>업종변경 전후 월매출</p><dl><div><dt>합정점<small>이전 카레 전문점</small></dt><dd style="--w:42%"><i>전</i><b>4,000만원</b></dd><dd style="--w:100%"><i>후</i><b>9,500만원</b></dd></div><div><dt>금천구청역점<small>이전 개인 돈까스점</small></dt><dd style="--w:20%"><i>전</i><b>1,900만원</b></dd><dd style="--w:84%"><i>후</i><b>8,000만원</b></dd></div></dl><small>본사 제공 사례이며 매장마다 결과가 다릅니다. 전 매장 평균이 아니며 매출을 보장하지 않습니다.</small></div>
-          <details class="hm-way-m"><summary id="way-conversion-m" aria-labelledby="way-conversion-h way-conversion-m">자세히 보기</summary>
-            <p class="k-t" data-cms="home.model.4.desc" data-cms-label="[홈] 창업모델4 설명">지금 운영하는 매장 자리에서 주방과 홀 설비를 다시 쓰고, 필요한 부분만 바꿔 우동키노야로 문을 여는 방식입니다.</p>
-            <a class="k-link" href="contact/" data-lk-open data-lk-memo="업종변경 창업" data-label="home_way_conversion">이 모델로 상담 신청</a>
-          </details>
-        </div>
-      </article>
-      <div class="hm-up"><p>가맹 100호점까지 지원</p><dl><div><dt>가맹비</dt><dd style="--w:30%">30<small>%</small></dd></div><div><dt>교육비</dt><dd style="--w:40%">40<small>%</small></dd></div></dl></div>
-      <div class="hm-way-n">
-        <p class="k-note"><b>금액에 포함되지 않는 것</b> 점포 보증금&nbsp;· 권리금&nbsp;· 현장별 <button type="button" class="k-term" data-tip="점포마다 상태가 달라 견적에 따로 더하는 공사입니다. 전기증설, 가스, 냉난방, 외부 공사가 여기에 듭니다.">별도공사</button>(전기증설·가스·냉난방·외부 등). 계약 전 본사 견적서와 최신 <button type="button" class="k-term" data-tip="가맹본부가 계약 전에 예비 점주에게 주는 문서입니다. 가맹비, 계약 조건, 가맹점 현황이 적혀 있습니다.">정보공개서</button> 원본을 확인해야 합니다.</p>
-        <div class="k-btns"><a class="k-btn" href="franchise/cost/" data-label="home_guide">창업비용 보기</a><a class="k-btn is-line" href="contact/" data-lk-open data-label="home_guide">창업 상담 신청</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 창업 안내(2026-12-02): 내용은 빌드가 src/data.mjs 의 공개 금액·사례로 채우고(tools/build.mjs), 금액 줄은 위 벤토 그리드로 옮긴다(tools/ui/home.mjs) -->
-<section class="k-sec is-join" id="franchise-guide" aria-labelledby="fg-title">
-  <div class="container">
-    <div class="hm-duty">
-      <div class="hm-duty-p k-photo">
-        <img src="images/cook/duty.webp" srcset="images/cook/duty-s.webp 480w, images/cook/duty.webp 812w" sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 960px) 40vw, 400px" alt="레몬과 파를 올린 우동에서 면을 들어 올리는 모습" width="812" height="1016" loading="lazy" decoding="async" data-cms="home.duty.bg" data-cms-type="img" data-cms-label="[홈] 맡는 일 구역 사진 (영상이 나오기 전에 보임)">
-        <video class="hm-film" muted loop playsinline webkit-playsinline preload="none" aria-hidden="true" tabindex="-1" data-cms="home.duty.video" data-cms-label="[홈] 맡는 일 구역 영상 (MP4 주소. 비우면 사진만 보임)">
-          <source src="images/duty-film.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'>
-          <source src="images/duty-film.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="k-h"><h2 id="fg-title">우동 창업에서<br> 본사와 매장이 맡는 일</h2><p>매장에서는 반죽과 제면을 하지 않습니다. 본사가 보낸 면을 삶아 담는 일에 집중합니다.</p></div>
-      <div class="hm-roles">
-        <div><h3>본사가 맡는 일</h3><ul><li>제면, 48시간 숙성, 원팩 포장</li><li>육수·주요 식재료 표준화</li></ul></div>
-        <div><h3>매장이 맡는 일</h3><ul><li>면을 삶고, 국물을 붓고, 토핑을 올립니다</li><li>고객 응대와 매장 운영</li></ul></div>
-        <div><h3>교육과 지원</h3><ul><li><b>오픈 전</b> 상권분석, 입지검토, 손익분석</li><li><b>교육 2주</b> 조리교육, 매장운영교육, 현장실습. 점주 포함 2인</li><li><b>오픈 뒤</b> 슈퍼바이징, 운영관리, <span class="nb">품질·원가관리</span></li><li><b>수시로</b> 연구개발, 신메뉴, 마케팅, 물류</li><li><a class="k-link" href="blog/franchise-hq-support/">항목별로 보기</a></li></ul></div>
-      </div>
-    </div>
-    <nav class="hm-more" aria-labelledby="hm-more-h"><h3 id="hm-more-h">상황별 창업 안내</h3><ul class="k-chips"><li><a class="k-chip" href="franchise/conversion/" data-label="home_guide">업종변경 창업</a></li><li><a class="k-chip" href="franchise/beginner/" data-label="home_guide">초보 식당 창업</a></li><li><a class="k-chip" href="franchise/japanese/" data-label="home_guide">일식 창업</a></li><li><a class="k-chip" href="franchise/noodle/" data-label="home_guide">면요리 창업</a></li><li><a class="k-chip" href="franchise/apply/" data-label="home_guide">가맹 문의</a></li></ul></nav>
-    <p class="k-note">가맹본부 주식회사 고객감동 · 정보공개서 등록번호 20241121(최종 등록 2026년 9월 15일). 정보공개서 기준 금액은 <a href="franchise/cost/">창업비용 페이지</a>에 따로 정리했습니다.</p>
-  </div>
-</section>
-
-<!-- ============ 창업 FAQ ============ -->
-<section class="k-sec is-m" id="faq-preview">
-  <div class="container k-cols">
-    <div style="--c:1/6">
-      <div class="k-h">
-        <h2 data-cms="home.faq.title" data-cms-label="[홈] FAQ 섹션 제목">창업 상담 전에<br> 많이 묻는 질문</h2>
-      </div>
-      <a class="k-link" href="franchise/faq/">창업 FAQ 보기</a>
-    </div>
-    <div class="faq-list" style="--c:6/-1">
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-1" data-cms="home.faq.1.q" data-cms-label="[홈] FAQ프리뷰 1 질문">
-          우동키노야는 매장에서 직접 면을 만들어야 하나요?
-          <span class="q-icon"></span>
-        </button></h3>
-        <div class="faq-a" id="faq-home-1">
-          <div class="faq-a-inner" data-cms="home.faq.1.a" data-cms-label="[홈] FAQ프리뷰 1 답변">아닙니다. 본사가 우동키노야 전용 완제 우동면을 표준화해 공급하므로 매장에서 매일 반죽하고 제면할 필요가 없습니다. 매장은 삶고 담는 조리만 맡습니다.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-2" data-cms="home.faq.2.q" data-cms-label="[홈] FAQ프리뷰 2 질문">
-          10평대 소형점포도 창업이 가능한가요?
-          <span class="q-icon"></span>
-        </button></h3>
-        <div class="faq-a" id="faq-home-2">
-          <div class="faq-a-inner" data-cms="home.faq.2.a" data-cms-label="[홈] FAQ프리뷰 2 답변">가능합니다. 우동키노야에는 바석(다찌)을 중심에 두고 조리 순서를 줄인 10평대 소형점포 모델이 있습니다. 투자비는 현장 조건에 따라 달라집니다.</div>
-        </div>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-h"><button class="faq-q" aria-expanded="false" aria-controls="faq-home-3" data-cms="home.faq.3.q" data-cms-label="[홈] FAQ프리뷰 3 질문">
-          본사가 매출을 보장하나요?
-          <span class="q-icon"></span>
-        </button></h3>
-        <div class="faq-a" id="faq-home-3">
-          <div class="faq-a-inner" data-cms="home.faq.3.a" data-cms-label="[홈] FAQ프리뷰 3 답변">
-            아닙니다. 매출은 상권, 평수, 좌석수, 임대조건, 영업시간, 점주 운영능력 등에 따라 달라질 수 있으며
-            본사는 특정 매출을 보장하지 않습니다.
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -800,18 +864,18 @@
 <script src="js/menu-catalog.js?v=82eef4a7"></script>
 <script src="js/home-full.js?v=cacce4d1"></script>
 <script src="js/home-copy.js?v=88be0b5b"></script>
-<script src="js/home-model.js?v=566276c9"></script>
+<script src="js/home-model.js?v=e73d925f"></script>
 <script src="js/home-store-rows.js?v=a7cec42a"></script>
 <script src="js/noodle-order.js?v=66b826ed"></script>
 <script src="js/home-runtime.js?v=9ac4a17b"></script>
 <script src="js/menu-rows.js?v=8e969c96"></script>
-<script src="js/main.js?v=f03168a5"></script>
+<script src="js/main.js?v=dc41d280"></script>
 <script src="js/cms.js?v=f0ac8f2b"></script>
 <script src="js/pointer-motion.js?v=a3a3d48a"></script>
 <script src="js/home-premium.js?v=bd312449"></script>
 <script src="js/hero-sequence.js?v=d142b533"></script>
 <script src="js/search-model.js?v=b0269b4a"></script>
 <script src="js/search-sync.js?v=c6bf9104"></script>
-<script src="js/lead-kit.js?v=78a65cfe"></script>
+<script src="js/lead-kit.js?v=6d0efbd7"></script>
 </body>
 </html>

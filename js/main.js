@@ -55,7 +55,7 @@ if (document.querySelector('.hero > .hero-video') && !document.getElementById('h
 if (document.getElementById('nav') && !document.getElementById('nav-state-script')) {
   var navStateScript = document.createElement('script');
   navStateScript.id = 'nav-state-script';
-  navStateScript.src = new URL('nav-state.js?v=216df2a0', document.currentScript.src).href;
+  navStateScript.src = new URL('nav-state.js?v=9c5530ab', document.currentScript.src).href;
   navStateScript.async = true;
   document.head.appendChild(navStateScript);
 }

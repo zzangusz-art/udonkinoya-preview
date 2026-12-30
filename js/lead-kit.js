@@ -4,7 +4,7 @@
  *    (tables/consultations → 관리자 '상담 신청', 알림 메일)로 보낸다.
  * 3) 창업비용 도우미: [data-cost-helper] 자리에 모델별 공개 금액을 보여 주고 상담으로 이어 준다.
  * 4) 전환 측정: 전화 클릭·상담 버튼·상담 창 열림·접수 완료를 gtag/dataLayer 이벤트로 보내고, 운영 서버(/api/t)에도 숫자만 보낸다(쿠키 없음).
- * 7) 하단 상담 바: 창업안내(/franchise/ 와 그 아래 쪽)에서만 화면 아래에 늘 보인다(2026-12-24).
+ * 7) 하단 상담 바: 창업안내(/franchise/ 와 그 아래 페이지)와 홈(PC)에서 화면 아래에 늘 보인다(2026-12-24, 홈은 2026-12-30).
  * 5) 미리보기(window.KINOYA_PREVIEW): 모든 폼 제출을 막고 안내만 띄운다 — 운영 DB·메일로 아무것도 나가지 않는다.
  * 금액·문구는 src/data.mjs 와 사이트 게시 내용 그대로다. 바뀌면 둘 다 고친다.
  */
@@ -356,7 +356,7 @@
    * 휴대폰: 화면을 가리지 않게 붙박이 버튼은 숨기고, 하단 메뉴의 '창업 상담'이 같은 창을 연다(전화는 하단 메뉴 '전화').
    * 창(dialog)을 못 쓰는 오래된 브라우저는 원래대로 상담 페이지로 간다. */
   var modals = {};
-  function openModal(label, focusForm, kind, memo) { // kind 'short' = 하단 상담 바에서 여는 세 칸짜리 창, memo = 어디서 열었는지(접수 내용의 '관심')
+  function openModal(label, focusForm, kind, memo) { // kind 'short' = 하단 상담 바와 홈 비용 요약에서 여는 세 칸짜리 창, memo = 어디서 열었는지(접수 내용의 '관심')
     var K = window.KUI; kind = kind || 'full';
     if (!K || !window.HTMLDialogElement) { location.href = path('contact/'); return; }
     var m = modals[kind], short = kind === 'short';
@@ -369,6 +369,7 @@
       bind(m.body.querySelector('[data-lead-form]'));
     }
     if (m.el.open) return;
+    if (short) { var lh = m.body.querySelector('[data-lead-form]'); lh.setAttribute('data-form', memo && label ? label : 'consult_bar'); lh.setAttribute('data-tag', '[' + (memo || '하단 상담 바') + ']'); } // 같은 창을 여러 자리에서 여니, 접수 내용에 어느 자리였는지 남긴다
     var mf = m.body.querySelector('[data-lk-form]'); if (mf && mf.elements.memo) setMemo(mf, memo, short ? pageMemo() : '바로 상담 창');
     // 고른 모델(또는 업종변경 안내 페이지)에 맞는 상담 구분을 미리 골라 둔다
     var ty = /업종변경|업종전환/.test(memo || '') || (!memo && /\/franchise\/conversion\//.test(location.pathname)) ? '업종전환' : /리뉴얼|바석|결합형/.test(memo || '') || (!memo && /\/franchise\/beginner\//.test(location.pathname)) ? '신규창업' : '';
@@ -392,10 +393,10 @@
     if (!a || !window.KUI || !window.HTMLDialogElement) return;
     e.preventDefault(); openPrivacy();
   });
-  function pageMemo() { // 어느 쪽에서 남겼는지: 본문 폼의 관심 메모 → 없으면 쪽 제목
+  function pageMemo() { // 어느 페이지에서 남겼는지: 본문 폼의 관심 메모 → 홈 → 없으면 페이지 제목
     var h = document.querySelector('main [data-lead-form]');
     var t = document.querySelector('main h1');
-    return (h && h.getAttribute('data-memo')) || (t ? t.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '');
+    return (h && h.getAttribute('data-memo')) || (document.documentElement.hasAttribute('data-home-layout') ? '홈' : t ? t.textContent.replace(/\s+/g, ' ').trim().slice(0, 40) : '');
   }
   function dock() {
     if (!window.HTMLDialogElement || document.querySelector('.lk-dock')) return;
@@ -420,13 +421,14 @@
   }
 
   /* ---------- 7) 하단 상담 바 (2026-12-24) ----------
-   * 창업안내(/franchise/ 와 그 아래 쪽)에서만 화면 아래에 늘 보인다.
+   * 창업안내(/franchise/ 와 그 아래 페이지)와 홈에서 화면 아래에 늘 보인다. 홈은 PC 에서만, 첫 화면 영상을 지난 뒤부터 보인다.
    * 넓은 화면: 전화번호와 세 칸(성함·연락처·희망 지역)이 한 줄. 900px 이하: 하단 메뉴 자리에 [비용][전화][상담 신청] 세 버튼.
    * 본문 상담 폼이 화면에 들어오면 내려가 있고, 닫거나 접수하면 이번 방문 동안 접혀 오른쪽 버튼(.lk-dock)으로 돌아간다. */
   var BAR_OFF = 'kinoya_bar_off';
   function bar() {
     if (!window.HTMLDialogElement || !window.IntersectionObserver || document.querySelector('.lk-bar')) return;
-    if (!/\/franchise\//.test(location.pathname) || /\/(en|ja)\//.test(location.pathname)) return;
+    var home = document.documentElement.hasAttribute('data-home-layout') && window.matchMedia('(min-width: 901px)').matches; // 홈은 PC 에서만. 휴대폰 홈은 매장 찾기·메뉴가 든 아래 메뉴를 그대로 둔다
+    if (!(home || /\/franchise\//.test(location.pathname)) || /\/(en|ja)\//.test(location.pathname)) return;
     var html = document.documentElement, b = document.createElement('div');
     b.className = 'lk-bar';
     b.setAttribute('role', 'region');

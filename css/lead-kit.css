@@ -96,6 +96,7 @@ html.lk-dock-on .floating-cta{ display:none !important; }
   html.lk-bar-folded .lk-bar{ display:none; }
   html.lk-bar-on:not(.lk-bar-folded){ scroll-padding-bottom:96px; }
   html.lk-bar-on:not(.lk-bar-folded) .lk-dock{ display:none; }
+  html[data-home-layout].lk-bar-on:not(.k-past) .lk-dock{ display:flex; } /* 홈은 영상을 지난 뒤에 상담 줄이 나오므로, 영상 위에서는 오른쪽 버튼을 그대로 둔다 */
   html.lk-bar-on:not(.lk-bar-folded) .footer::after{ content:''; display:block; height:78px; }
   html.lk-bar-on:not(.lk-bar-folded) body .atelier-tools{ bottom:98px; }
 }

@@ -100,6 +100,8 @@
       const w = e.target.closest('.hm-way'), s = w && $('summary', w), now = String(getSelection()); if (!w || (e.target.closest('a,button,summary') && !e.target.closest('summary')) || (e.detail && now.trim() && now !== was)) return; // 이 칸의 글을 긁어 고르는 중이면 열지 않는다. 다른 곳에 골라 둔 글은 상관없다
       e.preventDefault(); s.focus({ preventScroll: true }); way(ways.indexOf(w));
     });
+    // 영상 바로 다음의 비용 요약: 칸을 누르면 그 모델의 창이 열린다(스크립트가 없으면 아래 창업 모델 칸으로 내려간다)
+    $$('[data-way]').forEach((a) => { a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); a.focus({ preventScroll: true }); way(+a.dataset.way); }); });
   }
   // 월매출 막대는 화면에 들어올 때 자란다
   if (!K.calm.matches && 'IntersectionObserver' in window && bento.getBoundingClientRect().top > innerHeight) {

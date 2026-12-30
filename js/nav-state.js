@@ -18,7 +18,7 @@
   const page = route(new URL(document.baseURI));
   const home = page === '';
   const sectionRoutes = {
-    social:'@social', numbers:'brand', 'brand-story':'brand', noodle:'noodle',
+    start:'franchise', social:'@social', numbers:'brand', 'brand-story':'brand', noodle:'noodle',
     proof:'franchise', system:'franchise', turnover:'franchise', model:'franchise',
     support:'franchise', 'franchise-guide':'franchise', 'partner-logos-section':'franchise', stores:'store',
     people:'people', 'menu-preview':'menu', 'faq-preview':'franchise/faq', 'news-full':'news', 'resources-full':'resources', final:'contact', 'partner-contact':'contact'
