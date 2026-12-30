@@ -30,7 +30,7 @@ html:root:root:root{
   --k-paper:#fff; --k-cloth:#f6f1e6; --k-mist:#f4f6fa; --k-mist-2:#e9edf4;
   --k-line:#dfe2ea; --k-line-2:#c6cbd8; --k-line-cloth:#ddd5c3; --k-field:#7f8799;
   --k-on:#fff; --k-on-2:#c9d4e6; --k-line-on:rgb(255 255 255/.16);
-  --k-cream:#fcf0d8; --k-gold:#e6cf9e; --k-seal:#c4202c; --k-wood:#8a5a24;
+  --k-cream:#fcf0d8; --k-gold:#e6cf9e; --k-seal:#c4202c; --k-won:var(--k-seal); --k-wood:#8a5a24;
   --k-r-p:4px; --k-r-s:8px; --k-r:12px; --k-r-l:20px;
   --t-display:clamp(34px,3.9vw,56px); --t-turn:clamp(29px,3.1vw,44px); --t-h2:clamp(24px,2.25vw,32px); --t-h3:clamp(19px,1.55vw,22px); --t-lead:clamp(18px,1.4vw,20px); --t-body:clamp(16px,1.2vw,17px); --t-small:15px; --t-label:14px; --t-fig:clamp(48px,5vw,72px);
   --s-xl:clamp(88px,10vw,144px); --s-l:clamp(64px,6.7vw,96px); --s-m:clamp(44px,4.5vw,64px); --k-gut:clamp(20px,4vw,58px);
@@ -591,6 +591,9 @@ html:root:root .k-h.is-turn > h2,html:root:root h2.k-h.is-turn{ font-size:var(--
 :is(.sec-navy,.k-night,.is-night) :is(.k-h > p,.k-t){ color:var(--k-on-2) } :is(.sec-navy,.k-night,.is-night) :is(.k-t strong,.k-t.is-lead){ color:#fff }
 .k-label{ display:block; margin:0 0 6px; font-size:var(--t-label); font-weight:600; line-height:1.5; color:var(--k-ink-3) } :is(.sec-navy,.k-night,.is-night) .k-label{ color:var(--k-on-2) }
 .k-num{ display:block; margin:0; font-size:var(--t-fig); font-weight:800; line-height:1.05; letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap } .k-num small{ margin-left:.08em; font-size:.42em; font-weight:700; letter-spacing:-.02em } html:root:root:root body .k-num{ line-height:1.05!important } .k-num.is-m{ font-size:clamp(34px,3.4vw,48px) } .k-num.is-s{ font-size:clamp(26px,2.4vw,34px) } :is(.k-night,.is-night) .k-num{ color:var(--k-gold) }
+/* 굴러 올라가는 숫자(js/ui-kit.js 의 spin): 제 글자는 투명하게 자리만 지키고, 0~9 를 세로로 두 번 적은 띠가 그 위를 지나 제 값에 선다. 다 서면 원래 글자로 돌아온다 */
+.k-dgs{ white-space:nowrap } .k-dg{ position:relative; display:inline-block; overflow-y:clip; clip-path:inset(0 -.08em); -webkit-mask:linear-gradient(transparent,#000 13%,#000 94%,transparent); mask:linear-gradient(transparent,#000 13%,#000 94%,transparent); mask-clip:no-clip; -webkit-text-fill-color:transparent }
+.k-dg::before{ content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9"; content:"0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9" / ""; position:absolute; left:0; top:0; white-space:pre; -webkit-text-fill-color:currentcolor; transform:translateY(calc((var(--n) + 10) * -1lh)); animation:k-dg 1.5s cubic-bezier(.2,.85,.25,1) calc(var(--i) * 50ms) backwards } @keyframes k-dg{ from{ transform:translateY(0) } }
 .k-note{ max-width:46em; margin:14px 0 0; font-size:var(--t-small); line-height:1.65; color:var(--k-ink-3) } :is(.sec-navy,.k-night,.is-night) .k-note{ color:var(--k-on-2) } .k-sec.is-cloth .k-note{ color:#5a6172 }
 .k-btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:24px }
 .k-btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:0 24px; border:0; border-radius:12px; background:var(--k-ai); color:#fff; font:700 17px/1.25 var(--font); letter-spacing:-.02em; text-align:center; text-decoration:none; cursor:pointer; transition:background-color .18s,box-shadow .18s,transform .08s }

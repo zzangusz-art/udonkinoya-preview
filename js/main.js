@@ -28,7 +28,7 @@ if (!window.KinoyaRuntimeReady) {
     var script=document.createElement('script');
     // Run the runtime after the bridge so its first table read can reach Firebase.
     script.async = false;
-    script.src=new URL('site-runtime.js?v=800b5289',curSrc).href;
+    script.src=new URL('site-runtime.js?v=f13524c7',curSrc).href;
     script.onload=function(){resolve(window.KinoyaRuntime);};script.onerror=function(){reject(new Error('공통 API를 불러오지 못했습니다.'));};document.head.append(script);
   });
 }
@@ -124,6 +124,7 @@ function initKinoyaPage() {
   function fetch(url,options){return window.KinoyaRuntimeReady.then(function(R){return R.fetch(url,options);});}
 
   /* ---------- Autoplay loop videos ---------- */
+  function away(v) { var r = v.getBoundingClientRect(); return r.bottom < 0 || r.top > window.innerHeight; } // 화면 밖 영상은 쉬게 둔다
   function keepAutoplayVideosRunning() {
     document.querySelectorAll('video[autoplay]').forEach(function (v) {
       v.muted = true;
@@ -132,7 +133,7 @@ function initKinoyaPage() {
       v.playsInline = true;
       v.setAttribute('playsinline', '');
       v.setAttribute('webkit-playsinline', '');
-      if (v.paused) {
+      if (v.paused && !away(v)) {
         var p = v.play();
         if (p && typeof p.catch === 'function') p.catch(function () {});
       }
@@ -144,7 +145,7 @@ function initKinoyaPage() {
           if (p2 && typeof p2.catch === 'function') p2.catch(function () {});
         });
         v.addEventListener('pause', function () {
-          if (!document.hidden && !v.controls) {
+          if (!document.hidden && !v.controls && !away(v)) {
             var p3 = v.play();
             if (p3 && typeof p3.catch === 'function') p3.catch(function () {});
           }

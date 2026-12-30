@@ -5,6 +5,7 @@
   const root = new URL('../', document.currentScript.src);
   document.documentElement.dataset.kinoyaMotionPaused = 'false';
 
+  const away = (v) => { const r = v.getBoundingClientRect(); return r.bottom < 0 || r.top > innerHeight; }; // 화면 밖 영상은 쉬게 둔다
   function ensureVideosPlaying() {
     document.querySelectorAll('video[autoplay]').forEach(video => {
       video.muted = true;
@@ -13,7 +14,7 @@
       video.playsInline = true;
       video.setAttribute('playsinline', '');
       video.setAttribute('webkit-playsinline', '');
-      if (video.paused) {
+      if (video.paused && !away(video)) {
         const play = video.play();
         if (play && typeof play.catch === 'function') play.catch(() => {});
       }
@@ -25,7 +26,7 @@
           if (p && typeof p.catch === 'function') p.catch(() => {});
         });
         video.addEventListener('pause', () => {
-          if (!document.hidden && document.documentElement.dataset.kinoyaMotionPaused !== 'true') {
+          if (!document.hidden && !away(video) && document.documentElement.dataset.kinoyaMotionPaused !== 'true') {
             const p = video.play();
             if (p && typeof p.catch === 'function') p.catch(() => {});
           }

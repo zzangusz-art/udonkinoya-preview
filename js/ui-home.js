@@ -1,5 +1,5 @@
 /* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다.
- * 0) 숙성면 구역 영상  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
+ * 0) 숙성면·맡는 일 구역 영상  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
@@ -13,16 +13,15 @@
   const saved = (key) => (rows[key] && rows[key].value != null ? String(rows[key].value).trim() : '');
   const text = (html) => one('<i>' + html.replace(/<br\s*\/?>/gi, '\n') + '</i>').textContent;
 
-  /* ── 0) 숙성면 구역 영상: 화면 가까이 왔을 때 받아서 틀고, 벗어나거나 다른 탭으로 가면 멈춘다. 기기에서 '동작 줄이기'나 데이터 절약을 켰으면 재생 버튼을 누르기 전까지 사진만 보인다 ── */
-  const film = $('.hm-film');
-  if (film) {
+  /* ── 0) 숙성면·맡는 일 구역 영상: 화면 가까이 왔을 때 받아서 틀고, 벗어나거나 다른 탭으로 가면 멈춘다. 기기에서 '동작 줄이기'나 데이터 절약을 켰으면 재생 버튼을 누르기 전까지 사진만 보인다 ── */
+  $$('.hm-film').forEach((film) => {
     const net = navigator.connection, b = one('<button type="button" class="hm-film-b"></button>'); let want = !K.calm.matches && !(net && net.saveData), near = false;
     const paint = () => { b.innerHTML = icon(want ? 'pause' : 'play'); b.setAttribute('aria-label', want ? '영상 멈춤' : '영상 재생'); };
-    const run = () => { if (!want || !near || D.hidden || film.hidden) { film.pause(); return; } film.muted = true; const p = film.play(); if (p && p.catch) p.catch(() => {}); };
+    const run = () => { if (!want || !near || D.hidden || film.hidden) { film.pause(); return; } film.muted = true; const p = film.play(); if (p && p.catch) p.catch((e) => { if (e.name === 'NotAllowedError') { want = false; paint(); } }); }; // 저전력 모드처럼 자동재생이 막힌 기기에서는 재생 버튼으로 바꿔 둔다
     film.addEventListener('playing', () => film.classList.add('is-on')); film.addEventListener('emptied', () => { film.classList.remove('is-on'); setTimeout(run); }); // 관리자에서 다른 영상으로 바꾸면 그 영상으로 다시 튼다
     b.onclick = () => { want = !want; paint(); run(); }; K.calm.addEventListener('change', () => { want = !K.calm.matches; paint(); run(); }); D.addEventListener('visibilitychange', run);
     new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; run(); }, { rootMargin: '200px 0px' }).observe(film.parentElement); film.after(b); paint();
-  }
+  });
 
   /* ── 1) 저절로 넘어가는 줄 ── */
   const dishes = $('.hm-dishes'), shops = $('.hm-shop-l');
@@ -77,7 +76,7 @@
   const extra = () => { const n = bare($('.hm-way-n .k-note', bento)); $$('.k-term', n).forEach((b) => b.replaceWith(b.textContent)); return n; };
   function way(at) {
     const d = K.dialog({
-      cls: 'hm-dlg hm-dlg--way', title: ' ', body: `<div class="hm-dlg-in"><div class="hm-dlg-p"></div><div class="hm-dlg-t"><div aria-live="polite"></div><div class="hm-dlg-m"></div>
+      cls: 'hm-dlg hm-dlg--way', title: ' ', body: `<div class="hm-dlg-in"><div class="hm-dlg-p"></div><div class="hm-dlg-t"><div class="hm-dlg-v"></div><p class="visually-hidden" aria-live="polite"></p><div class="hm-dlg-m"></div>
         <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 모델">${icon('left')}</button><a class="k-btn" data-lk-open data-k-close>이 모델로 상담 신청</a><button type="button" data-go="1" aria-label="다음 모델">${icon('right')}</button></div></div></div>`,
       onOpen: (x) => x.el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }),
     });
@@ -85,13 +84,14 @@
     function show() {
       const w = ways[at], a = $('.hm-way-m a', w), more = $('.hm-way-d,.hm-way-l', w);
       d.title($('h3', w).textContent); $('.hm-dlg-p', box).replaceChildren(bare($('.hm-way-p', w)));
-      $('[aria-live]', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more), extra());
+      $('.hm-dlg-v', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more), extra()); $('.hm-dlg-m', box).classList.add('is-wait');
       ask.href = a.href; ask.dataset.lkMemo = a.dataset.lkMemo; ask.dataset.label = a.dataset.label; box.scrollTop = 0;
     }
-    const go = (n) => { at = (at + n + ways.length) % ways.length; show(); };
+    const play = () => { const m = $('.hm-dlg-m', box); void m.offsetWidth; m.classList.remove('is-wait'); $$('.is-val b,.hm-way-l dd b', box).forEach(K.spin); }; // 창을 열거나 다음 모델로 넘기면 막대와 금액이 다시 움직인다
+    const go = (n) => { at = (at + n + ways.length) % ways.length; show(); $('p[aria-live]', box).textContent = [...$('.hm-dlg-v', box).children].map((e) => e.textContent).join(' '); play(); }; // 읽어 줄 글은 따로 둔다. 굴러가는 숫자를 그대로 읽히면 한 자리씩 끊긴다
     box.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b) go(+b.dataset.go); });
     ask.addEventListener('click', () => d.el.close()); // 먼저 닫아 두어야 상담 창을 닫은 뒤 초점이 이 칸으로 돌아온다
-    show(); d.open();
+    show(); d.open(); play();
   }
   if (window.HTMLDialogElement) {
     $$('summary', bento).forEach((s) => s.setAttribute('aria-haspopup', 'dialog'));
@@ -103,7 +103,7 @@
   }
   // 월매출 막대는 화면에 들어올 때 자란다
   if (!K.calm.matches && 'IntersectionObserver' in window && bento.getBoundingClientRect().top > innerHeight) {
-    const bars = $('.hm-way-l.is-v', bento), io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); bento.classList.remove('is-wait'); } }, { rootMargin: '0px 0px -12% 0px' }); bento.classList.add('is-wait'); io.observe(bars);
+    const bars = $('.hm-way-l.is-v', bento), io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); bento.classList.remove('is-wait'); $$('dd b', bars).forEach(K.spin); } }, { rootMargin: '0px 0px -12% 0px' }); bento.classList.add('is-wait'); io.observe(bars);
   }
 
   /* ── 3) 매장 찾기: 적는 대로 판 안에서 고른다. Enter 는 매장 찾기 페이지로(폼 그대로). 찾는 규칙은 그 페이지(js/ui-store.js)와 같게 두어 매장 수가 어긋나지 않는다 ── */
