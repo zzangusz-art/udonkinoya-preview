@@ -183,6 +183,7 @@
     p.hidden = !m; p.querySelector('b').textContent = m ? m[1] : '';
     p.querySelector('button').onclick = function () { form.elements.memo.value = base || ''; p.hidden = true; };
   }
+  function typeOf(t) { return /업종변경|업종전환/.test(t) ? '업종전환' : /리뉴얼|바석|결합형/.test(t) ? '신규창업' : ''; } // 고른 모델에 맞는 상담 구분
   function pickType(form, v) { var r = v && form.querySelector('[name="startup_type"][value="' + v + '"]'); if (r) r.checked = true; }
   // 휴대폰에서 한 단계씩: 화면 나눔은 css/ui-kit.css 가 640px 이하에서만 한다. 넓은 화면은 세 단계가 모두 펼쳐져 있다
   var narrow = window.matchMedia('(max-width:640px)');
@@ -291,11 +292,11 @@
       var f = form.elements;
       var v = checkLead(form);
       if (!v) return;
-      var typeEl = form.querySelector('[name="startup_type"]:checked');
+      var typeEl = form.querySelector('[name="startup_type"]:checked'), pick = form.querySelector('.lk-pick:not([hidden]) b'); // 세 칸짜리 폼에는 상담 구분이 없어, 화면에 보이는 관심 모델로 적는다
       busy = true; var old = form.querySelector('.lk-fail'); if (old) old.remove();
       var btn = form.querySelector('.lk-submit');
       btn.disabled = true; btn.textContent = '보내는 중…';
-      deliver(v, { type: typeEl ? typeEl.value : '미정', budget: f.budget ? f.budget.value : '', memo: f.memo.value, tag: host.getAttribute('data-tag') || '[빠른 상담 폼]', form: host.getAttribute('data-form') || 'quick_consult' })
+      deliver(v, { type: typeEl ? typeEl.value : (pick && typeOf(pick.textContent)) || '미정', budget: f.budget ? f.budget.value : '', memo: f.memo.value, tag: host.getAttribute('data-tag') || '[빠른 상담 폼]', form: host.getAttribute('data-form') || 'quick_consult' })
         .then(function (ok) { if (ok) { toast(''); finish(v); } else failed(form); })
         .finally(function () { busy = false; btn.disabled = false; btn.textContent = '창업 상담 신청'; });
     });
@@ -356,7 +357,7 @@
    * 휴대폰: 화면을 가리지 않게 붙박이 버튼은 숨기고, 하단 메뉴의 '창업 상담'이 같은 창을 연다(전화는 하단 메뉴 '전화').
    * 창(dialog)을 못 쓰는 오래된 브라우저는 원래대로 상담 페이지로 간다. */
   var modals = {};
-  function openModal(label, focusForm, kind, memo) { // kind 'short' = 하단 상담 바와 홈 비용 요약에서 여는 세 칸짜리 창, memo = 어디서 열었는지(접수 내용의 '관심')
+  function openModal(label, focusForm, kind, memo, tag) { // kind 'short' = 하단 상담 바와 홈의 상담 버튼에서 여는 세 칸짜리 창, memo = 고른 모델이나 연 자리(접수 내용의 '관심'), tag = 누른 자리
     var K = window.KUI; kind = kind || 'full';
     if (!K || !window.HTMLDialogElement) { location.href = path('contact/'); return; }
     var m = modals[kind], short = kind === 'short';
@@ -369,10 +370,10 @@
       bind(m.body.querySelector('[data-lead-form]'));
     }
     if (m.el.open) return;
-    if (short) { var lh = m.body.querySelector('[data-lead-form]'); lh.setAttribute('data-form', memo && label ? label : 'consult_bar'); lh.setAttribute('data-tag', '[' + (memo || '하단 상담 바') + ']'); } // 같은 창을 여러 자리에서 여니, 접수 내용에 어느 자리였는지 남긴다
+    if (short) { var lh = m.body.querySelector('[data-lead-form]'); lh.setAttribute('data-form', label || 'consult_bar'); lh.setAttribute('data-tag', '[' + (tag || memo || '하단 상담 바') + ']'); } // 같은 창을 여러 자리에서 여니, 접수 내용에 어느 자리였는지 남긴다
     var mf = m.body.querySelector('[data-lk-form]'); if (mf && mf.elements.memo) setMemo(mf, memo, short ? pageMemo() : '바로 상담 창');
     // 고른 모델(또는 업종변경 안내 페이지)에 맞는 상담 구분을 미리 골라 둔다
-    var ty = /업종변경|업종전환/.test(memo || '') || (!memo && /\/franchise\/conversion\//.test(location.pathname)) ? '업종전환' : /리뉴얼|바석|결합형/.test(memo || '') || (!memo && /\/franchise\/beginner\//.test(location.pathname)) ? '신규창업' : '';
+    var ty = memo ? typeOf(memo) : /\/franchise\/conversion\//.test(location.pathname) ? '업종전환' : /\/franchise\/beginner\//.test(location.pathname) ? '신규창업' : '';
     if (mf) pickType(mf, ty);
     m.open();
     track('consult_modal_open', { label: label || '' });
@@ -416,7 +417,9 @@
       if (!t) return;
       if (t.hasAttribute('data-lk-call') && !finePointer) return; // 휴대폰: tel: 그대로
       e.preventDefault();
-      openModal(t.getAttribute('data-label') || (t.hasAttribute('data-lk-open') ? 'dock_form' : 'bottom_nav'), !t.hasAttribute('data-lk-call'), t.getAttribute('data-lk-open'), t.getAttribute('data-lk-memo'));
+      // 홈에서는 어느 상담 버튼이든 세 칸짜리 창을 연다. 예산과 상담 구분까지 적는 폼은 홈 맨 아래와 창업 상담 페이지에 있다
+      var home = document.documentElement.hasAttribute('data-home-layout'), spot = home && (t.closest('.mobile-bottom-nav') ? '홈 아래 메뉴' : t.closest('.lk-dock') ? '홈 오른쪽 버튼' : '');
+      openModal(t.getAttribute('data-label') || (t.hasAttribute('data-lk-open') ? 'dock_form' : 'bottom_nav'), !t.hasAttribute('data-lk-call'), t.getAttribute('data-lk-open') || (home ? 'short' : ''), t.getAttribute('data-lk-memo'), t.getAttribute('data-lk-tag') || spot);
     });
   }
 

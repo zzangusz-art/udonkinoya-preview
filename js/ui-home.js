@@ -77,7 +77,7 @@
   function way(at) {
     const d = K.dialog({
       cls: 'hm-dlg hm-dlg--way', title: ' ', body: `<div class="hm-dlg-in"><div class="hm-dlg-p"></div><div class="hm-dlg-t"><div class="hm-dlg-v"></div><p class="visually-hidden" aria-live="polite"></p><div class="hm-dlg-m"></div>
-        <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 모델">${icon('left')}</button><a class="k-btn" data-lk-open data-k-close>이 모델로 상담 신청</a><button type="button" data-go="1" aria-label="다음 모델">${icon('right')}</button></div></div></div>`,
+        <div class="hm-dlg-nav"><button type="button" data-go="-1" aria-label="이전 모델">${icon('left')}</button><a class="k-btn" data-lk-open data-lk-tag="홈 창업 모델" data-k-close>이 모델로 상담 신청</a><button type="button" data-go="1" aria-label="다음 모델">${icon('right')}</button></div></div></div>`,
       onOpen: (x) => x.el.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') go(-1); if (e.key === 'ArrowRight') go(1); }),
     });
     const box = d.body, ask = $('.k-btn', box); $('.k-dlg-t', d.el).setAttribute('aria-live', 'polite'); // 다음 모델로 넘기면 이름도 읽어 준다

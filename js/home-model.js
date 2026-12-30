@@ -5,8 +5,8 @@
   'use strict';
   const modelRoot = new URL('../', document.currentScript.src);
   const titles = {header:'상단 로고 · 메뉴',top:'메인 영상 · 히어로',start:'창업비용 요약 · 상담',social:'소셜미디어',numbers:'숫자로 보는 키노야','brand-story':'브랜드 이야기',noodle:'키노야의 신념과 경쟁력',proof:'창업안내 전체',system:'운영 시스템',turnover:'회전율',model:'창업비용 · 창업모델',support:'본사 지원',stores:'매장 카드','partner-logos-section':'협력사',people:'신념 · 사람들','menu-preview':'메뉴소개','faq-preview':'FAQ 전체','news-full':'뉴스','resources-full':'자료실',final:'창업상담',footer:'푸터 · 연락처',floating:'플로팅 상담',bottom:'모바일 하단 메뉴',meta:'검색 · 공유 정보'};
-  // 2026-12-30: 홈 순서(첫 화면 → 창업비용 요약 → 신념·사람들 → 매출 사례 → 창업 모델 → 본사·매장이 맡는 일 → 창업 FAQ → 숙성면 → 메뉴 → 매장 → 브랜드 → 영상 → 협력사 → 상담). 창업 상담 신청이 홈의 첫째 목적이라 창업 안내와 본사 소개를 앞에 둔다. site/index.html 의 순서와 같아야 한다. 홈에 없는 구역은 건너뜀
-  const MENU_ORDER = ['top','start','people','proof','model','franchise-guide','faq-preview','noodle','menu-preview','stores','brand-story','social','partner-logos-section','numbers','system','turnover','support','news-full','resources-full','final'];
+  // 2026-12-30: 홈 순서(첫 화면 → 창업비용 요약 → 신념·사람들 → 창업 모델 → 매출 사례 → 본사·매장이 맡는 일 → 창업 FAQ → 숙성면 → 메뉴 → 매장 → 브랜드 → 영상 → 협력사 → 상담). 창업 상담 신청이 홈의 첫째 목적이라 창업 안내와 본사 소개를 앞에 둔다. site/index.html 의 순서와 같아야 한다. 홈에 없는 구역은 건너뜀
+  const MENU_ORDER = ['top','start','people','model','proof','franchise-guide','faq-preview','noodle','menu-preview','stores','brand-story','social','partner-logos-section','numbers','system','turnover','support','news-full','resources-full','final'];
   const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
   function resolveLayout(layout, ids) {
     layout = layout && typeof layout === 'object' ? layout : {};

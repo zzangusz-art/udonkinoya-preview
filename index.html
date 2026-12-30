@@ -232,11 +232,11 @@
 <link rel="stylesheet" href="css/clean.css?v=0d073415">
 <link rel="stylesheet" href="css/guide-links.css?v=e7538378">
 <link rel="stylesheet" href="css/refresh.css?v=1e378b85">
-<link rel="stylesheet" href="css/ui-kit.css?v=9a20cdc7">
+<link rel="stylesheet" href="css/ui-kit.css?v=6422903f">
 <script>(function(c){c.add('k-js');try{sessionStorage.kn||(sessionStorage.kn=1,c.add('k-first'))}catch(e){}setTimeout(function(){window.KUI||c.remove('k-js')},4000)})(document.documentElement.classList)</script>
 <script src="js/ui-kit.js?v=fbf1a40f" defer></script>
-<link rel="stylesheet" href="css/ui-home.css?v=38fbac41">
-<script src="js/ui-home.js?v=939402a2" defer></script>
+<link rel="stylesheet" href="css/ui-home.css?v=c4d71505">
+<script src="js/ui-home.js?v=bd1e23d9" defer></script>
 </head>
 <body class="kinoya-home">
 <div class="kinoya-preview-bar">미리보기 화면 · 운영 반영 전 · 상담 접수 안 됨</div>
@@ -327,23 +327,19 @@
   </div>
 </section>
 
-<!-- ============ 네 가지 창업 모델(벤토 그리드): 금액·대상·사례·지원 내용은 빌드가 src/data.mjs 의 값으로 채운다(tools/ui/home.mjs). 칸을 누르면 자세한 내용 창이 열린다(js/ui-home.js) ============ -->
-<!-- ============ 키노야의 신념: 48시간 숙성면(영상) + 면의 기준 숫자 ============ -->
-<!-- ============ 함께하는 사람들: 사진·이름·직책·소개는 people/ 페이지와 같은 관리자 항목이라 한 번 고치면 두 곳이 함께 바뀐다 ============ -->
-<!-- ============ 매출 사례 ============ -->
-<!-- 창업 안내(2026-12-02): 내용은 빌드가 src/data.mjs 의 공개 금액·사례로 채우고(tools/build.mjs), 금액 줄은 위 벤토 그리드로 옮긴다(tools/ui/home.mjs) -->
+<!-- ============ 창업비용 요약: 금액은 창업 모델 칸과 같은 관리자 항목이고, 빌드가 채운다(tools/ui/home.mjs). 칸을 누르면 그 모델의 창이 열린다 ============ -->
 <section class="k-sec is-cloth hm-start" id="start" aria-labelledby="start-h">
   <div class="container">
     <div class="k-h">
-      <h2 id="start-h" data-cms="home.start.title" data-cms-label="[홈] 창업비용 요약 제목">우동 창업 네 가지 방법과 비용</h2>
-      <p>우동키노야 창업은 점포 크기와 기존 시설을 얼마나 살리느냐에 따라 네 가지로 나뉩니다.</p>
+      <h2 id="start-h" data-cms="home.start.title" data-cms-label="[홈] 창업비용 요약 제목">우동키노야 창업비용</h2>
+      <p data-cms="home.start.lead" data-cms-label="[홈] 창업비용 요약 한 줄">창업비용은 매장 평수, 시공 여부, 점포 상태에 따라 달라집니다.</p>
     </div>
     <div class="hm-start-a">
       <div class="k-btns"><a class="k-btn" href="contact/" data-lk-open="short" data-lk-memo="홈 창업비용 요약" data-label="home_start">창업 상담 신청</a><a class="k-btn is-line" href="franchise/cost/" data-label="home_start">창업비용 보기</a></div>
       <p>상담을 신청해도 계약 의무는 없습니다.</p>
     </div>
     <ul class="hm-sum">
-      <li><a href="#way-bar" data-way="0"><b data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</b><span>1인 바석 중심의 소형 매장</span><strong class="is-val" data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</strong><small>13~20석</small></a></li>
+      <li><a href="#way-bar" data-way="0"><b data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</b><span>1인 바석 중심의 소형 매장</span><strong class="is-val" data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</strong><small>본사 지원 적용 금액</small></a></li>
       <li><a href="#way-hall" data-way="1"><b data-cms="home.model.2.title" data-cms-label="[홈] 창업모델2 제목">20~30평대 홀·바석 결합형</b><span>홀과 바석을 함께 둔 표준 매장</span><strong class="is-val" data-cms="cost.amount.30" data-cms-label="[창업비용] 20~30평대 홀·바석 결합형 금액">1억 2,485만원</strong><small>30평형 · 부가세 포함</small></a></li>
       <li><a href="#way-renewal" data-way="2"><b data-cms="home.model.3.title" data-cms-label="[홈] 창업모델3 제목">리뉴얼</b><span>식당 자리를 얻어 고치는 경우</span><strong class="is-val" data-cms="cost.amount.renewal" data-cms-label="[창업비용] 리뉴얼 금액">7,200만~8,200만원</strong><small>사례 기준 · 점포비 별도</small></a></li>
       <li><a href="#way-conversion" data-way="3"><b data-cms="home.model.4.title" data-cms-label="[홈] 창업모델4 제목">업종변경</b><span>운영 중인 식당을 바꾸는 경우</span><strong class="is-val" data-cms="cost.amount.conversion" data-cms-label="[창업비용] 업종변경 금액">약 4천만원</strong><small>사례 기준</small></a></li>
@@ -356,6 +352,7 @@
   </div>
 </section>
 
+<!-- ============ 키노야의 신념(면의 기준 숫자)과 함께하는 사람들. 사진·이름·직책은 people/ 페이지와 같은 관리자 항목이라 한 번 고치면 두 곳이 함께 바뀐다 ============ -->
 <section class="k-sec hm-trust" id="people">
   <div class="container">
     <div class="hm-creed">
@@ -377,7 +374,7 @@
     <div class="hm-crew">
       <div class="k-h">
         <h2 data-cms="people.team.title" data-cms-label="[피플] 사람들 소개 제목">우동키노야를<br> 만드는 사람들</h2>
-        <p data-cms="people.team.intro" data-cms-label="[피플] 사람들 소개 문단">5년, 10년 이어 갈 브랜드를 만들기 위해 분야별 전문가가 함께 일합니다.</p>
+        <p data-cms="people.team.promise" data-cms-label="[피플] 사람들 약속">사장님이 장사에 집중하시게 돕겠습니다.</p>
       </div>
       <ul class="hm-team">
       <li>
@@ -422,34 +419,12 @@
   </div>
 </section>
 
-<section class="k-sec is-m is-cloth" id="proof">
-  <div class="container k-cols">
-    <div style="--c:1/7">
-      <div class="k-h">
-        <h2 data-cms="home.proof.title" data-cms-label="[홈] 비즈니스프루프 제목">작은 매장에서 나온<br> 일 최고매출 사례</h2>
-      </div>
-      <p class="k-t is-lead" data-cms="home.proof.quote" data-cms-label="[홈] 비즈니스프루프 인용문">27석 매장이 하루 3.5시간 영업해<br> 일 최고매출 300만원 이상을 기록했습니다.</p>
-      <p class="k-t">재료 손질을 줄이고 회전을 빠르게 한 것이 바탕이 됐습니다.</p>
-      <p class="k-num">3,805,700<small>원</small></p>
-      <p class="hm-by">8월 1일(토) 일 최고매출. <span>본사 제공 구리본점 POS 매출 자료</span></p>
-      <p class="k-note">위 수치는 본사가 제공한 구리본점의 과거 특정 기간 실적이며, 현재 영업시간이나 전 매장 평균 매출을 뜻하지 않고 매출을 보장하지 않습니다. 집계연도, 측정 기간, 당시 운영시간, POS 집계 범위, VAT 포함 여부는 본사 원자료로 확인해야 합니다.</p>
-      <div class="hm-links">
-        <a class="k-link" href="store/guri/">구리본점 보기</a>
-        <a class="k-link" href="franchise/">창업안내 보기</a>
-      </div>
-    </div>
-    <div class="hm-proof-r" style="--c:7/-1" data-shots>
-      <button type="button" class="k-shot" data-at="end" data-cap="구리본점 POS 월별 매출현황. 8월 1일 3,805,700원" style="--wh:auto 1080/500"><img src="images/store-guri-pos-flat.webp" alt="우동키노야 구리본점 실제 포스(POS) 월별 매출현황, 8월 1일 3,805,700원 기록" width="1080" height="500" loading="lazy" decoding="async" data-cms="franchise.proof.pos.img" data-cms-type="img" data-cms-label="[창업안내] 구리본점 실제 포스(POS) 매출 사진"></button>
-      <button type="button" class="k-shot hm-proof-s" data-cap="삶은 면의 물기 빼기" style="--wh:auto 1600/900"><img src="images/cook/drain.webp" alt="삶은 우동면을 한 손으로 들어 물기를 빼는 모습" width="1600" height="900" loading="lazy" decoding="async" data-cms="home.proof.bg" data-cms-type="img" data-cms-label="[홈] 비즈니스프루프 사진"></button>
-    </div>
-  </div>
-</section>
-
+<!-- ============ 네 가지 창업 모델(벤토 그리드): 금액·대상·사례·지원 내용은 빌드가 src/data.mjs 의 값으로 채운다(tools/ui/home.mjs). 칸을 누르면 자세한 내용 창이 열린다(js/ui-home.js) ============ -->
 <section class="k-sec" id="model">
   <div class="container">
     <div class="k-h is-row">
       <h2 data-cms="home.model.title" data-cms-label="[홈] 창업모델 섹션 제목">점포 상황에 맞춰 고르는<br> 네 가지 우동 창업 모델</h2>
-      <p>아래 금액은 본사가 공개한 참고 범위이며 확정 견적이 아닙니다.</p>
+      <p>우동키노야 창업은 점포 크기와 기존 시설을 얼마나 살리느냐에 따라 네 가지로 나뉩니다. 아래 금액은 본사가 공개한 참고 범위이며 확정 견적이 아닙니다.</p>
     </div>
     <div class="hm-bento">
       <article class="hm-way" id="way-bar">
@@ -457,7 +432,7 @@
         <div class="hm-way-t">
           <h3 id="way-bar-h" data-cms="home.model.1.title" data-cms-label="[홈] 창업모델1 제목">10평대 바석(다찌)형</h3>
           <p class="hm-way-for">13~20석 1인 바석 중심의 소형 매장</p>
-          <p class="is-val"><b data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</b></p>
+          <p class="is-val"><b data-cms="cost.amount.10" data-cms-label="[창업비용] 10평대 바석(다찌)형 금액">약 8천만원 전후</b><small><span>본사 지원 적용 금액</span></small></p>
           <dl class="hm-way-d"><div><dt>포함</dt><dd>가맹, 교육, 인테리어, 설비, 간판, 가구</dd></div><div><dt>운영 사례</dt><dd>정자역점 13평 22석 · <span class="nb">2026년 10월</span> <span class="nb">월매출 약 7,646만원</span><small>본사 제공 사례입니다. 전 매장 평균이 아니며 매출을 보장하지 않습니다.</small></dd></div></dl>
           <details class="hm-way-m"><summary id="way-bar-m" aria-labelledby="way-bar-h way-bar-m">자세히 보기</summary>
             <p class="k-t" data-cms="home.model.1.desc" data-cms-label="[홈] 창업모델1 설명">1~2인 손님이 많은 자리에 맞춘 바석 중심 소형 매장입니다. 주방과 홀을 붙여 동선을 줄이고 인건비와 초기 투자비 부담을 낮췄습니다.</p>
@@ -513,6 +488,31 @@
   </div>
 </section>
 
+<!-- ============ 매출 사례 ============ -->
+<section class="k-sec is-m is-cloth" id="proof">
+  <div class="container k-cols">
+    <div style="--c:1/7">
+      <div class="k-h">
+        <h2 data-cms="home.proof.title" data-cms-label="[홈] 비즈니스프루프 제목">작은 매장에서 나온<br> 일 최고매출 사례</h2>
+      </div>
+      <p class="k-t is-lead" data-cms="home.proof.quote" data-cms-label="[홈] 비즈니스프루프 인용문">27석 매장이 하루 3.5시간 영업해<br> 일 최고매출 300만원 이상을 기록했습니다.</p>
+      <p class="k-t">재료 손질을 줄이고 회전을 빠르게 한 것이 바탕이 됐습니다.</p>
+      <p class="k-num">3,805,700<small>원</small></p>
+      <p class="hm-by">8월 1일(토) 일 최고매출. <span>본사 제공 구리본점 POS 매출 자료</span></p>
+      <p class="k-note">위 수치는 본사가 제공한 구리본점의 과거 특정 기간 실적이며, 현재 영업시간이나 전 매장 평균 매출을 뜻하지 않고 매출을 보장하지 않습니다. 집계연도, 측정 기간, 당시 운영시간, POS 집계 범위, VAT 포함 여부는 본사 원자료로 확인해야 합니다.</p>
+      <div class="hm-links">
+        <a class="k-link" href="store/guri/">구리본점 보기</a>
+        <a class="k-link" href="franchise/">창업안내 보기</a>
+      </div>
+    </div>
+    <div class="hm-proof-r" style="--c:7/-1" data-shots>
+      <button type="button" class="k-shot" data-at="end" data-cap="구리본점 POS 월별 매출현황. 8월 1일 3,805,700원" style="--wh:auto 1080/500"><img src="images/store-guri-pos-flat.webp" alt="우동키노야 구리본점 실제 포스(POS) 월별 매출현황, 8월 1일 3,805,700원 기록" width="1080" height="500" loading="lazy" decoding="async" data-cms="franchise.proof.pos.img" data-cms-type="img" data-cms-label="[창업안내] 구리본점 실제 포스(POS) 매출 사진"></button>
+      <button type="button" class="k-shot hm-proof-s" data-cap="삶은 면의 물기 빼기" style="--wh:auto 1600/900"><img src="images/cook/drain.webp" alt="삶은 우동면을 한 손으로 들어 물기를 빼는 모습" width="1600" height="900" loading="lazy" decoding="async" data-cms="home.proof.bg" data-cms-type="img" data-cms-label="[홈] 비즈니스프루프 사진"></button>
+    </div>
+  </div>
+</section>
+
+<!-- 창업 안내(2026-12-02): 내용은 빌드가 src/data.mjs 의 공개 금액·사례로 채우고(tools/build.mjs), 금액 줄은 위 비용 요약과 벤토 그리드로 옮긴다(tools/ui/home.mjs) -->
 <section class="k-sec is-m" id="franchise-guide" aria-labelledby="fg-title">
   <div class="container">
     <div class="hm-duty">
@@ -864,7 +864,7 @@
 <script src="js/menu-catalog.js?v=82eef4a7"></script>
 <script src="js/home-full.js?v=cacce4d1"></script>
 <script src="js/home-copy.js?v=88be0b5b"></script>
-<script src="js/home-model.js?v=e73d925f"></script>
+<script src="js/home-model.js?v=82484fc4"></script>
 <script src="js/home-store-rows.js?v=a7cec42a"></script>
 <script src="js/noodle-order.js?v=66b826ed"></script>
 <script src="js/home-runtime.js?v=9ac4a17b"></script>
@@ -876,6 +876,6 @@
 <script src="js/hero-sequence.js?v=d142b533"></script>
 <script src="js/search-model.js?v=b0269b4a"></script>
 <script src="js/search-sync.js?v=c6bf9104"></script>
-<script src="js/lead-kit.js?v=6d0efbd7"></script>
+<script src="js/lead-kit.js?v=504a6dbe"></script>
 </body>
 </html>
