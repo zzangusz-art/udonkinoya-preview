@@ -1,10 +1,10 @@
 /* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다.
- * 0) 숙성면·맡는 일 구역 영상  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 본사·매장이 맡는 일 아코디언  5) 유튜브 줄과 재생 창 */
+ * 0) 숙성면·맡는 일 구역 영상, 족자  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 매출 사례의 큰 문구  5) 유튜브 줄과 재생 창 */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
   const $ = (s, r) => (r || D).querySelector(s), $$ = (s, r) => [...(r || D).querySelectorAll(s)];
-  const { esc, icon, one, base } = K, small = matchMedia('(max-width: 760px)');
+  const { esc, icon, one, base } = K;
 
   if (!D.getElementById('menu-preview')) return; // 영문·일문 홈은 여기까지
   let rows = {}; // 관리자에서 고친 값
@@ -22,6 +22,12 @@
     b.onclick = () => { want = !want; paint(); run(); }; K.calm.addEventListener('change', () => { want = !K.calm.matches; paint(); run(); }); D.addEventListener('visibilitychange', run);
     new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; run(); }, { rootMargin: '200px 0px' }).observe(film.parentElement); film.after(b); paint();
   });
+
+  // 숙성면 영상 위에 거는 족자: 화면에 들어오면 위에서 내려온다. 이미 보이는 자리에서 새로 고쳤으면 그대로 걸려 있다
+  const hang = $('.hm-scroll');
+  if (hang && !K.calm.matches && 'IntersectionObserver' in window && hang.getBoundingClientRect().top > innerHeight * .9) {
+    hang.classList.add('is-up'); const io = new IntersectionObserver((v) => { if (v.some((e) => e.isIntersecting)) { io.disconnect(); hang.classList.remove('is-up'); } }, { rootMargin: '0px 0px -30% 0px' }); io.observe(hang.parentElement);
+  }
 
   /* ── 1) 저절로 넘어가는 줄 ── */
   const dishes = $('.hm-dishes'), shops = $('.hm-shop-l');
@@ -68,7 +74,7 @@
     e.preventDefault(); dish(list.indexOf(a));
   });
 
-  /* 창업 모델 칸: 누르면 그 칸의 사진·금액·설명·사례를 한 창에서 보여 준다. 화살표로 네 가지를 차례로 견줘 본다.
+  /* 창업 모델 창: 창업비용의 한 줄을 누르면 아래 창업 모델 칸의 사진·금액·설명·사례를 한 창에서 보여 준다. 화살표로 네 가지를 차례로 견줘 본다.
    * 글은 화면에 있는 것을 그때그때 옮겨 담으므로 관리자에서 고친 값이 그대로 나온다 */
   const bento = $('.hm-bento'), ways = $$('.hm-way', bento);
   const bare = (e) => { const c = e.cloneNode(true); [c, ...$$('*', c)].forEach((x) => ['id', 'data-cms', 'data-cms-label'].forEach((n) => x.removeAttribute(n))); return c; };
@@ -82,7 +88,7 @@
     });
     const box = d.body, ask = $('.k-btn', box); $('.k-dlg-t', d.el).setAttribute('aria-live', 'polite'); // 다음 모델로 넘기면 이름도 읽어 준다
     function show() {
-      const w = ways[at], a = $('.hm-way-m a', w), more = $('.hm-way-d,.hm-way-l', w);
+      const w = ways[at], a = $('.hm-way-go', w), more = $('.hm-way-d,.hm-way-l', w);
       d.title($('h3', w).textContent); $('.hm-dlg-p', box).replaceChildren(bare($('.hm-way-p', w)));
       $('.hm-dlg-v', box).replaceChildren(...['.is-val', '.k-t'].map((s) => bare($(s, w)))); $('.hm-dlg-m', box).replaceChildren(bare(more), extra()); $('.hm-dlg-m', box).classList.add('is-wait');
       ask.href = a.href; ask.dataset.lkMemo = a.dataset.lkMemo; ask.dataset.label = a.dataset.label; box.scrollTop = 0;
@@ -94,13 +100,7 @@
     show(); d.open(); play();
   }
   if (window.HTMLDialogElement) {
-    $$('summary', bento).forEach((s) => s.setAttribute('aria-haspopup', 'dialog'));
-    let was = ''; bento.addEventListener('pointerdown', () => { was = String(getSelection()); });
-    bento.addEventListener('click', (e) => {
-      const w = e.target.closest('.hm-way'), s = w && $('summary', w), now = String(getSelection()); if (!w || (e.target.closest('a,button,summary') && !e.target.closest('summary')) || (e.detail && now.trim() && now !== was)) return; // 이 칸의 글을 긁어 고르는 중이면 열지 않는다. 다른 곳에 골라 둔 글은 상관없다
-      e.preventDefault(); s.focus({ preventScroll: true }); way(ways.indexOf(w));
-    });
-    // 영상 바로 다음의 비용 요약: 칸을 누르면 그 모델의 창이 열린다(스크립트가 없으면 아래 창업 모델 칸으로 내려간다)
+    // 스크립트가 없으면 아래 창업 모델 칸으로 내려간다
     $$('[data-way]').forEach((a) => { a.setAttribute('aria-haspopup', 'dialog'); a.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); a.focus({ preventScroll: true }); way(+a.dataset.way); }); });
   }
   // 월매출 막대는 화면에 들어올 때 자란다
@@ -150,17 +150,10 @@
   form.addEventListener('submit', (e) => { if (!input.value.trim()) { e.preventDefault(); input.focus(); } });
   if (input.value) draw(); // 뒤로 가기로 돌아왔을 때 적었던 글이 남아 있으면 이어서 보여 준다
 
-  /* ── 4) 본사·매장이 맡는 일: 휴대폰에서는 이름만 두고 접는다. 넓은 화면으로 바뀌면 다시 펼친다 ── */
-  const roles = $('#franchise-guide .hm-roles');
-  const fold = () => {
-    roles.classList.toggle('is-fold', small.matches);
-    [...roles.children].forEach((d) => {
-      const h = $('h3', d), u = $('ul', d), on = $('details', d);
-      if (small.matches && !on) { const x = one('<details class="k-acc"><summary></summary><div></div></details>'); x.firstChild.append(h); x.lastChild.append(u); d.append(x); }
-      if (!small.matches && on) { d.append(h, u); on.remove(); }
-    });
-  };
-  if (roles) { fold(); small.addEventListener('change', fold); }
+  /* ── 4) 매출 사례의 큰 문구: 좌석 수, 영업시간, 매출을 굵게 키운다. 관리자에서 굵은 글씨 없이 고쳐 저장했어도 세 가지를 찾아 같은 모양으로 만든다 ── */
+  const claim = $('.hm-claim > p');
+  const strong = () => { if (!claim || $('b,strong', claim)) return; claim.innerHTML = claim.innerHTML.replace(/\d+석 매장|하루 [\d.]+시간 영업|일 최고매출 [\d,]+만\s?원(?: 이상)?/g, '<b>$&</b>'); };
+  strong(); D.addEventListener('kinoya:cms-ready', strong); D.addEventListener('home-cms-loaded', () => setTimeout(strong));
 
   /* ── 5) 유튜브: 구역이 가까워지면 목록을 받는다. 받는 동안은 자리 표시, 못 받으면 채널 안내 한 줄 ── */
   const social = $('#social'), shortBox = $('#shorts-section'), videoBox = $('#videos-section');

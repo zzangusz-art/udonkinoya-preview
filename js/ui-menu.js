@@ -23,7 +23,6 @@
     if (form && form.classList.contains('ct-f')) contact(form);
     const list = D.querySelector('.fq .faq-list');
     if (list) faq(list);
-    if (form || matchMedia('(max-width:640px)').matches) D.querySelectorAll('.qa-brief .k-acc[open]').forEach((d) => { d.open = false; }); // 휴대폰과 상담 쪽에서는 접어 두고 시작한다
   });
 
   /* ── 메뉴 창: 사진 있는 메뉴를 누르면 크게. 주소는 #dish-분류-키, 뒤로 가기로 닫힌다 ── */

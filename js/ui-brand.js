@@ -1,5 +1,5 @@
 /* 브랜드스토리 · 키노야의 신념과 경쟁력 · 우동키노야 사람들 화면. 공통 도구는 js/ui-kit.js(window.KUI) 를 쓴다.
- * 글과 사진은 HTML 에 있고, 여기서는 스크롤에 맞춰 사진을 바꾸고 긴 글과 인물 소개를 여닫는다. */
+ * 글과 사진은 HTML 에 있고, 여기서는 스크롤에 맞춰 사진을 바꾸고 인물 소개 창을 연다. */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
@@ -43,22 +43,6 @@
     const ask = () => { if (!raf) raf = requestAnimationFrame(run); }, redo = () => { draw(); ask(); };
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', redo); wide.addEventListener('change', redo); K.calm.addEventListener('change', ask);
     new ResizeObserver(redo).observe(walk); if (D.fonts && D.fonts.ready) D.fonts.ready.then(redo); redo();
-  }
-
-  /* ── 긴 이야기: 세 번째 문단 뒤를 접어 두고 '이어서 읽기'로 편다. 브라우저의 '페이지에서 찾기'로도 열린다 ── */
-  function more(box) {
-    const btn = K.one(`<button type="button" class="k-link br-more-b" aria-expanded="false" aria-controls="${box.id}">이어서 읽기</button>`); let open = false;
-    const rest = () => { let n = 0; const all = [...box.children], i = all.findIndex((e) => e.localName === 'p' && ++n > 2); return i < 0 ? [] : all.slice(i); };
-    const set = () => { const r = rest(); r.forEach((e) => (open ? e.removeAttribute('hidden') : e.setAttribute('hidden', 'until-found'))); btn.hidden = !r.length; btn.setAttribute('aria-expanded', String(open)); btn.firstChild.data = open ? '접기' : '이어서 읽기'; };
-    const turn = (to, quiet) => {
-      if (to === open) return; const h0 = box.offsetHeight, y0 = btn.getBoundingClientRect().top; open = to; set(); try { history.replaceState({ ...(history.state || {}), brMore: to }, ''); } catch (e) {}
-      if (!to) { scrollBy({ top: btn.getBoundingClientRect().top - y0, behavior: 'instant' }); return; } // 접어도 버튼이 눈앞에 그대로 있게
-      if (quiet || K.calm.matches || !box.animate) return;
-      box.animate([{ height: h0 + 'px', overflow: 'clip' }, { height: box.offsetHeight + 'px', overflow: 'clip' }], { duration: 320, easing: 'cubic-bezier(.22,1,.36,1)' });
-    };
-    btn.addEventListener('click', () => turn(!open)); box.addEventListener('beforematch', () => turn(true, true));
-    open = !!(history.state && history.state.brMore); // 새로 고치거나 뒤로 와도 펼친 채로
-    box.after(btn); set(); box.dataset.on = ''; D.addEventListener('kinoya:cms-ready', set); // 관리자에서 고친 글로 바뀐 뒤에도 같은 자리에서 접는다
   }
 
   /* ── 우동키노야 사람들: 누르면 큰 사진과 소개. 분야 버튼, 화살표, 사진 밀기로 다른 사람을 본다 ── */
@@ -105,7 +89,6 @@
   K.ready(() => {
     drawOnce([...D.querySelectorAll('[data-draw]')]);
     const walk = D.querySelector('.nd-walk'); if (walk) noodle(walk);
-    const story = D.getElementById('br-more'); if (story) more(story);
     const cards = [...D.querySelectorAll('.pp-one')]; if (cards.length) people(cards);
   });
 })();

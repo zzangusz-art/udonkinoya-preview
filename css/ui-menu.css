@@ -7,7 +7,7 @@ html:root:root:root body .mn .menu-catalog{ display:block; min-width:0 }
 html:root:root:root body .mn-c{ margin:0; padding:clamp(48px,5.4vw,76px) 0 0; border:0; background:none; scroll-margin-top:0 }
 html:root:root:root body .mn-h{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 16px; margin:0 0 28px }
 html:root:root:root body .mn-h h3{ margin:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:var(--k-ink) }
-html:root:root:root body .mn-h p{ margin:0; font-size:var(--t-body); line-height:1.6; color:var(--k-ink-2); opacity:1 }
+.mn-h .k-ja{ flex:1 0 100%; margin:0 } html:root:root:root body .mn-h p{ margin:0; font-size:var(--t-body); line-height:1.6; color:var(--k-ink-2); opacity:1 }
 
 html:root:root:root body .mn-card{ position:relative; display:flex; flex-direction:column; min-width:0; margin:0; padding:0; border:0!important; border-radius:0!important; background:none!important; box-shadow:none; overflow:visible; transform:none; transition:transform .08s }
 html:root:root:root body .mn-ph{ position:relative; overflow:hidden; border-radius:var(--k-r-p); background:var(--k-cloth) }
@@ -90,10 +90,10 @@ html:root:root:root body .mn-note a{ color:var(--k-ai-2); font-weight:600; text-
   html:root:root:root body .mn-grid{ gap:26px 12px }
   html:root:root:root body .mn-card.is-big{ grid-column:1/-1 }
   html:root:root:root body .mn-list .mn-card{ min-height:48px; padding:6px 0 } html:root:root:root body .mn-card.is-big .mn-ph{ aspect-ratio:3/2 }
-  /* 작은 칸은 이름과 값만 두고, 설명은 눌러서 뜨는 메뉴 창에서 읽는다 */
+  /* 작은 칸도 설명까지 그대로 보인다 */
   html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-body{ display:flex; flex-wrap:wrap; align-content:flex-start; padding-top:9px } html:root:root:root body .mn-grid .mn-card:not(.is-big) :is(h4,.menu-catalog-description,.menu-catalog-price:has(br)){ flex:0 0 100%; min-width:0 }
   html:root:root:root body .mn-grid .mn-card:not(.is-big) h4{ font-size:17px; line-height:1.4 }
-  html.k-js:root:root:root body .mn-grid .mn-card:not(.is-big):has(.has-menu-photo) .menu-catalog-description{ display:none }
+  html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-description{ font-size:15px; line-height:1.55; text-wrap:pretty }
   html:root:root:root body .mn-grid .mn-card:not(.is-big) .mn-temp{ order:3; margin-top:3px; white-space:nowrap } /* 글자를 키우거나 값이 길면 다음 줄로 내려간다 */
   html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-price{ order:2; margin-top:3px; text-align:left }
   html:root:root:root body .mn-grid .mn-card:not(.is-big) .menu-catalog-price:has(br){ font-size:14px; line-height:1.65; letter-spacing:-.035em }
@@ -101,7 +101,7 @@ html:root:root:root body .mn-note a{ color:var(--k-ai-2); font-weight:600; text-
   html:root:root main > .section-jump .section-jump-links a{ padding:0 11px }
 }
 
-/* 많이 묻는 질문: 접고 펴는 줄(메뉴 쪽은 넓은 화면에서 펼쳐 둔다) */
+/* 많이 묻는 질문: 접고 펴는 줄(메뉴 쪽은 펼쳐 두고, 상담 쪽은 접어 둔다) */
 html:root:root:root body .qa-brief .qa-item.k-acc{ padding:0; border-bottom:0 } html:root:root:root body .qa-brief .qa-item.k-acc:last-child{ border-bottom:1px solid var(--k-line) }
 html:root:root:root body .qa-item.k-acc > summary h3{ margin:0; color:inherit } html:root:root:root body .qa-item.k-acc > p{ margin:0; padding:0 38px 24px 0 }
 @media (max-width:640px){ html:root:root:root body .qa-item.k-acc > summary{ min-height:64px } html:root:root:root body .qa-item.k-acc > summary h3{ font-size:17px; font-weight:600 } html:root:root:root body .qa-item.k-acc > p{ padding:0 0 20px } }
@@ -304,7 +304,7 @@ html:root:root:root body main:has(> .mn) > .section-jump .section-jump-links a{ 
 @media (max-width:360px){ .ct-opts.is-s label > span{ padding-inline:2px } .ct-opts.is-s b{ white-space:nowrap } .ct-opts:not(.is-s) label > span{ padding-inline:12px } }
 @media (min-width:961px){ html[lang="ja"]:root:root:root body main:has(> .ct-form) > .page-header p{ max-width:25em } }
 html[lang="ja"]:root:root:root body main:has(> .mn-duo) .page-header h1{ max-width:11em } /* 제목 폭이 칸과 거의 같아 글꼴이 오기 전후로 한 줄과 두 줄을 오가던 것을 두 줄로 고정 */
-/* 휴대폰 글자 크기를 1.5배 넘게 키운 화면(ui-kit.js 가 html.k-big 을 붙인다): 고르기 버튼은 한 줄에 하나, 단계 이름과 가격은 칸에 맞춘다 */
+/* 휴대폰 글자 크기를 1.35배 넘게 키운 화면(ui-kit.js 가 html.k-big 을 붙인다): 고르기 버튼은 한 줄에 하나, 단계 이름과 가격은 칸에 맞춘다 */
 html.k-big .ct-opts,html.k-big .ct-opts.is-s{ grid-template-columns:minmax(0,1fr) } html.k-big .ct-opts.is-s label > span{ align-items:flex-start; padding-inline:14px } html.k-big .ct-steps button{ font-size:11px }
 @media (max-width:760px){ html.k-big:root:root:root:root .has-strips .ph-photo.is-strips figcaption{ font-size:8px } html.k-big .has-strips .ph-photo figcaption :is(a,span){ overflow-wrap:normal } }
 html.k-big .mn-d-w > div{ flex-wrap:wrap; gap:0 16px } html.k-big .mn-d-w dd{ overflow-wrap:normal }

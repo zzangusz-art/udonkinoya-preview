@@ -39,6 +39,7 @@ html:root:root:root{
   --k-head:76px; --k-edge:calc(max(0px,(100% - 1280px)/2) + var(--k-gut)); --k-side:max(12px,calc(var(--k-edge) - 22px));
   --k-shadow:0 1px 2px rgb(19 30 69/.06),0 12px 32px -12px rgb(19 30 69/.24); --k-float:0 0 0 1px rgb(22 28 44/.1),0 2px 6px rgb(19 30 69/.05),0 14px 30px -14px rgb(19 30 69/.34);
 
+  --k-sumi:#56607a; --k-min:'Noto Serif JP','Yu Mincho',YuMincho,'Hiragino Mincho ProN','Hiragino Mincho Pro',serif;
   --font:'Noto Sans KR',KF,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif; --disp:var(--font); --serif:var(--font);
   --navy:var(--k-night); --navy-deep:#0d1532; --navy-soft:var(--k-night-2); --ivory:var(--k-cloth); --ivory-2:#efe8d9; --off-white:#fff; --ink-black:var(--k-ink);
   --wood:var(--k-ai); --wood-light:var(--k-ai-2); --broth:var(--k-ai); --noodle:var(--k-gold);
@@ -272,7 +273,7 @@ html:root:root .lk-bar-form button{ border-radius:12px; background:var(--k-cream
 html:root:root .lk-bar-form button:hover{ background:#fff }
 html:root:root .lk-bar-ok input{ accent-color:var(--k-cream) }
 html:root:root .lk-bar-x{ margin-right:0; border-radius:12px }
-@media (min-width:901px){ html.lk-bar-on:not(.lk-bar-folded):root:root .footer::after{ height:88px } html.lk-bar-on:not(.lk-bar-folded):root:root body .atelier-tools{ bottom:98px } }
+@media (min-width:901px){ html.lk-bar-on:not(.lk-bar-folded):root:root .footer::after{ height:88px } html.lk-bar-on:not(.lk-bar-folded):root:root body .atelier-tools{ bottom:98px } html[data-home-layout].lk-bar-on:not(.k-past):root:root body .atelier-tools{ bottom:22px } } /* 홈은 영상을 지나야 상담 줄이 나온다. 그 전에 미리 올려 두면 오른쪽 상담 버튼을 가린다 */
 @media (max-width:900px){
   html:root:root .lk-bar{ width:auto; left:0; right:0; bottom:0; border-radius:0; box-shadow:0 -14px 28px -18px rgb(10 16 40/.5) }
   html:root:root .lk-bar-m{ padding:6px 10px calc(6px + env(safe-area-inset-bottom,0px)); gap:6px }
@@ -422,6 +423,7 @@ html:root:root body .faq-a{ padding:0 44px 0 0; transition:max-height .24s var(-
 html:root:root body .faq-a-inner{ max-width:40em; padding:0 0 24px; font-size:var(--t-body); line-height:1.75; color:var(--k-ink-2)!important; opacity:1 }
 html:root:root body .faq-a-inner a{ color:var(--k-ai-2); text-underline-offset:4px } html:root:root body .faq-a-inner .faq-meta{ margin-top:12px; padding-top:0; border:0; font-size:15px; color:var(--k-ink-3)!important }
 html:root:root:root body :is(.sec-navy,.k-night) :is(.faq-q,.faq-item.is-open .faq-q){ color:#fff } html:root:root:root body :is(.sec-navy,.k-night) .faq-item{ border-bottom-color:var(--k-line-on)!important } html:root:root:root body :is(.sec-navy,.k-night) .faq-list{ border-top-color:rgb(255 255 255/.5) } html:root:root:root body :is(.sec-navy,.k-night) .faq-a-inner{ color:var(--k-on-2)!important } html:root:root:root body :is(.sec-navy,.k-night) .faq-a-inner a{ color:var(--k-cream) } html:root:root:root body :is(.sec-navy,.k-night) .faq-item.is-open .q-icon{ color:#fff }
+html:root:root body .faq-item.is-open > .faq-a:not([style]){ max-height:none } /* 처음부터 열어 둔 답은 연 뒤에 늘어나지 않게 */
 html:not(.k-js):root:root body .faq-a{ max-height:none; visibility:visible } /* 스크립트가 꺼지면 답을 모두 펴 둔다 */
 @media (max-width:640px){ html:root:root body .faq-q{ min-height:64px; padding:16px 0; gap:14px } html:root:root body .faq-a{ padding:0 } }
 /* details 로 만든 펼치기. 여는 줄에 이름과 값을 함께 적을 수 있다 */
@@ -589,11 +591,19 @@ html:root:root body .qa-brief .qa-item{ padding:22px 0; border-top:1px solid var
    k-rail 넘겨 보는 줄  k-tile 사진 한 칸  k-shot 누르면 큰 사진  k-media 끝까지 찬 사진  k-pair 전후  k-btn·k-link·k-chip 누르는 것 */
 .k-sec{ padding-block:var(--s-l); background:#fff; color:var(--k-ink) } .k-sec.is-m{ padding-block:var(--s-m) } .k-sec.is-xl{ padding-block:var(--s-xl) } .k-sec.is-join{ padding-top:0 } .k-sec.is-cloth{ --k-line:var(--k-line-cloth); --k-line-2:#cdc3ac; background:var(--k-cloth) } .k-sec.is-night,.k-night{ background:var(--k-night-2); color:#fff }
 .k-cols{ display:grid; grid-template-columns:minmax(0,1fr); gap:28px 24px } @media (min-width:961px){ .k-cols{ grid-template-columns:repeat(12,minmax(0,1fr)) } .k-cols > *{ grid-column:var(--c,1/-1) } .k-stick{ position:sticky; top:calc(var(--k-head) + 40px); align-self:start } }
-.k-h{ max-width:46rem; margin:0 0 clamp(24px,2.8vw,40px); text-align:left } html:root:root .k-h > :is(h2,h3),html:root:root h2.k-h{ margin-top:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:inherit } html:root:root .k-h > :is(h2,h3){ margin-bottom:0 } .k-h > p{ margin:12px 0 0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink-2) }
+.k-h{ max-width:46rem; margin:0 0 clamp(24px,2.8vw,40px); text-align:left } html:root:root .k-h > :is(h2,h3),html:root:root .k-h.is-row > div > h2,html:root:root h2.k-h{ margin-top:0; font-size:var(--t-h2); font-weight:700; line-height:1.38; letter-spacing:-.03em; color:inherit } html:root:root .k-h > :is(h2,h3),html:root:root .k-h.is-row > div > h2{ margin-bottom:0 } .k-h > p{ margin:12px 0 0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink-2) }
 html:root:root .k-h.is-turn > h2,html:root:root h2.k-h.is-turn{ font-size:var(--t-turn); font-weight:800; line-height:1.3; letter-spacing:-.04em }
 .k-h.is-row{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px 32px; max-width:none } .k-h.is-row > :first-child{ max-width:46rem }
 .k-t{ max-width:36em; margin:0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink-2) } .k-t + .k-t{ margin-top:1em } .k-t strong{ font-weight:600; color:var(--k-ink) } .k-t.is-lead{ font-size:var(--t-lead); font-weight:500; line-height:1.7; color:var(--k-ink) }
 :is(.sec-navy,.k-night,.is-night) :is(.k-h > p,.k-t){ color:var(--k-on-2) } :is(.sec-navy,.k-night,.is-night) :is(.k-t strong,.k-t.is-lead){ color:#fff }
+/* 제목 위 일본어 한 줄(명조)과 우리말 풀이. 국문 페이지에만 있고 글은 tools/ja.mjs 에 모아 둔다. 글꼴이 오기 전에는 기기에 있는 명조로 보인다 */
+.k-ja{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 14px; margin:0 0 clamp(8px,.85vw,14px); color:var(--k-sumi) } .k-ja > span,[data-ja]{ font-family:var(--k-min); font-weight:500 } .k-ja > span{ font-size:clamp(20px,1.8vw,26px); line-height:1.5; letter-spacing:.06em } .k-ja > small{ font-size:15px; font-weight:500; line-height:1.5; letter-spacing:-.01em; color:var(--k-ink-3) } :is(.sec-navy,.k-night,.is-night,.k-close,.has-photo) .k-ja{ color:var(--k-gold) } :is(.sec-navy,.k-night,.is-night,.k-close,.has-photo) .k-ja > small{ color:var(--k-on-2) }
+/* 붉은 이름표: 로고에 붙은 '木の屋'. 한 페이지에 한두 번만 쓴다 */
+.k-seal{ display:inline-block; padding:.42em .26em .34em; border-radius:3px; background:var(--k-seal); color:#fff; font-size:18px; font-style:normal; line-height:1; letter-spacing:.08em; writing-mode:vertical-rl }
+/* 길게 읽는 글: 기사처럼 한 줄기로 내려 읽는다. is-pull 은 크게 세우는 한 문장 */
+:is(.k-read,.k-read-b) > p{ max-width:29em; margin:0; font-size:var(--t-lead); line-height:1.85; letter-spacing:-.015em; color:#2a3040 } :is(.k-read,.k-read-b) > p + p{ margin-top:1.3em } :is(.k-read,.k-read-b) > p b{ font-weight:700; color:var(--k-ink) } :is(.k-read,.k-read-b) > .is-pull{ max-width:22em; margin-block:1.5em; font-size:clamp(22px,2vw,28px); font-weight:700; line-height:1.58; letter-spacing:-.04em; color:var(--k-wood); text-wrap:pretty } .k-read > .k-note{ max-width:46em; font-size:var(--t-small); line-height:1.65; letter-spacing:0; color:#5a6172 } html:root:root body :is(.k-read,.k-read-b) > h3{ margin:2.2em 0 .7em; font-size:clamp(21px,1.9vw,26px); font-weight:700; line-height:1.45; letter-spacing:-.035em; color:var(--k-ink) } html:root:root body .k-read > h3:first-child{ margin-top:0 } .k-read > .k-read-p:is(figure){ max-width:580px; margin:clamp(32px,3.4vw,48px) 0 }
+/* atelier.css 가 모든 문단의 줄 높이를 1.75 로 못 박아 두어, 읽는 글은 여기서 다시 적는다: 본문은 넉넉하게, 크게 세운 문장은 한 덩어리로 */
+html body :is(.k-read,.k-read-b) > p{ line-height:1.85!important } html body :is(.k-read,.k-read-b) > .is-pull{ line-height:1.5!important } html body .k-read > .k-note{ line-height:1.65!important }
 .k-label{ display:block; margin:0 0 6px; font-size:var(--t-label); font-weight:600; line-height:1.5; color:var(--k-ink-3) } :is(.sec-navy,.k-night,.is-night) .k-label{ color:var(--k-on-2) }
 .k-num{ display:block; margin:0; font-size:var(--t-fig); font-weight:800; line-height:1.05; letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap } .k-num small{ margin-left:.08em; font-size:.42em; font-weight:700; letter-spacing:-.02em } html:root:root:root body .k-num{ line-height:1.05!important } .k-num.is-m{ font-size:clamp(34px,3.4vw,48px) } .k-num.is-s{ font-size:clamp(26px,2.4vw,34px) } :is(.k-night,.is-night) .k-num{ color:var(--k-gold) }
 /* 굴러 올라가는 숫자(js/ui-kit.js 의 spin): 제 글자는 투명하게 자리만 지키고, 0~9 를 세로로 두 번 적은 띠가 그 위를 지나 제 값에 선다. 다 서면 원래 글자로 돌아온다 */

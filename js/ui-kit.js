@@ -770,7 +770,7 @@
   function big() {
     const t = '우동키노야 1551-8748', x = D.createElement('canvas').getContext('2d'), s = D.createElement('span'); if (!x) return; x.font = '20px sans-serif';
     s.textContent = t; s.setAttribute('aria-hidden', 'true'); s.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;white-space:nowrap;letter-spacing:0;font:20px/1 sans-serif'; D.body.append(s);
-    H.classList.toggle('k-big', s.offsetWidth / x.measureText(t).width > 1.5); s.remove();
+    H.classList.toggle('k-big', s.offsetWidth / x.measureText(t).width > 1.35); s.remove();
   }
 
   window.KUI = { dialog, photos, toast, copy, json, num, skel, skelAll, ink, spy, scroller, rail, tabs, reveal, lens, noren, tally, spin, mark, check, search, alt, place, icon, esc, one, frag, ready, calm, fine, base: BASE, lang: L, words: W, get open() { return stack.length; } };
