@@ -596,8 +596,8 @@ html:root:root .k-h.is-turn > h2,html:root:root h2.k-h.is-turn{ font-size:var(--
 .k-h.is-row{ display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:14px 32px; max-width:none } .k-h.is-row > :first-child{ max-width:46rem }
 .k-t{ max-width:36em; margin:0; font-size:var(--t-body); line-height:1.75; color:var(--k-ink-2) } .k-t + .k-t{ margin-top:1em } .k-t strong{ font-weight:600; color:var(--k-ink) } .k-t.is-lead{ font-size:var(--t-lead); font-weight:500; line-height:1.7; color:var(--k-ink) }
 :is(.sec-navy,.k-night,.is-night) :is(.k-h > p,.k-t){ color:var(--k-on-2) } :is(.sec-navy,.k-night,.is-night) :is(.k-t strong,.k-t.is-lead){ color:#fff }
-/* 제목 위 일본어 한 줄(명조)과 우리말 풀이. 국문 페이지에만 있고 글은 tools/ja.mjs 에 모아 둔다. 글꼴이 오기 전에는 기기에 있는 명조로 보인다 */
-.k-ja{ display:flex; flex-wrap:wrap; align-items:baseline; gap:0 14px; margin:0 0 clamp(8px,.85vw,14px); color:var(--k-sumi) } .k-ja > span,[data-ja]{ font-family:var(--k-min); font-weight:500 } .k-ja > span{ font-size:clamp(20px,1.8vw,26px); line-height:1.5; letter-spacing:.06em } .k-ja > small{ font-size:15px; font-weight:500; line-height:1.5; letter-spacing:-.01em; color:var(--k-ink-3) } :is(.sec-navy,.k-night,.is-night,.k-close,.has-photo) .k-ja{ color:var(--k-gold) } :is(.sec-navy,.k-night,.is-night,.k-close,.has-photo) .k-ja > small{ color:var(--k-on-2) }
+/* 제목 위 일본어 한 줄(명조). 국문 페이지에만 있고 글은 tools/ja.mjs 에 모아 둔다. 글꼴이 오기 전에는 기기에 있는 명조로 보인다 */
+.k-ja{ display:flex; margin:0 0 clamp(8px,.85vw,14px); color:var(--k-sumi) } .k-ja > span,[data-ja]{ font-family:var(--k-min); font-weight:500 } .k-ja > span{ font-size:clamp(20px,1.8vw,26px); line-height:1.5; letter-spacing:.06em } :is(.sec-navy,.k-night,.is-night,.k-close,.has-photo) .k-ja{ color:var(--k-gold) }
 /* 붉은 이름표: 로고에 붙은 '木の屋'. 한 페이지에 한두 번만 쓴다 */
 .k-seal{ display:inline-block; padding:.42em .26em .34em; border-radius:3px; background:var(--k-seal); color:#fff; font-size:18px; font-style:normal; line-height:1; letter-spacing:.08em; writing-mode:vertical-rl }
 /* 길게 읽는 글: 기사처럼 한 줄기로 내려 읽는다. is-pull 은 크게 세우는 한 문장 */
