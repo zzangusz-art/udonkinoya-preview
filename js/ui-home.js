@@ -1,5 +1,5 @@
 /* 홈 화면. 공통 도구는 js/ui-kit.js(window.KUI)를 쓴다.
- * 0) 숙성면·맡는 일 구역 영상, 족자  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 매출 사례의 큰 문구  5) 유튜브 줄과 재생 창 */
+ * 0) 숙성면·맡는 일 구역 영상  1) 저절로 이어서 흐르는 메뉴·매장 사진 줄(빠르기는 관리자에서 정한다)  2) 메뉴 창과 창업 모델 창  3) 매장 찾기 판  4) 매출 사례의 큰 문구  5) 유튜브 줄과 재생 창 */
 (function () {
   'use strict';
   const K = window.KUI, D = document; if (!K) return;
@@ -22,12 +22,6 @@
     b.onclick = () => { want = !want; paint(); run(); }; K.calm.addEventListener('change', () => { want = !K.calm.matches; paint(); run(); }); D.addEventListener('visibilitychange', run);
     new IntersectionObserver((v) => { near = v[v.length - 1].isIntersecting; run(); }, { rootMargin: '200px 0px' }).observe(film.parentElement); film.after(b); paint();
   });
-
-  // 숙성면 영상 위에 거는 족자: 화면에 들어오면 위에서 내려온다. 이미 보이는 자리에서 새로 고쳤으면 그대로 걸려 있다
-  const hang = $('.hm-scroll');
-  if (hang && !K.calm.matches && 'IntersectionObserver' in window && hang.getBoundingClientRect().top > innerHeight * .9) {
-    hang.classList.add('is-up'); const io = new IntersectionObserver((v) => { if (v.some((e) => e.isIntersecting)) { io.disconnect(); hang.classList.remove('is-up'); } }, { rootMargin: '0px 0px -30% 0px' }); io.observe(hang.parentElement);
-  }
 
   /* ── 1) 저절로 넘어가는 줄 ── */
   const dishes = $('.hm-dishes'), shops = $('.hm-shop-l');
